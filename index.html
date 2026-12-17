@@ -4,268 +4,460 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QUORUM INVEST | LOCKHEED MARTIN</title>
-<meta name="description" content="Prezentare informativă Lockheed Martin și simulare orientativă pe trei luni.">
+<title>Quorum Invest | Lockheed Martin</title>
+<meta name="description" content="Prezentare Quorum Invest dedicată companiei Lockheed Martin și industriei aerospațiale.">
 
 <style>
-:root{
- --bg:#080d0c;
- --panel:#101916;
- --panel2:#15221d;
- --green:#a4c66b;
- --lime:#d0e69a;
- --gold:#c5a96b;
- --white:#eef3eb;
- --muted:#9ba99e;
- --border:rgba(164,198,107,.2);
+:root {
+  --bg: #080e12;
+  --panel: #111d23;
+  --panel2: #17272e;
+  --green: #b6e36a;
+  --green2: #83b83e;
+  --white: #f1f5f2;
+  --muted: #9aa9a8;
+  --line: rgba(182,227,106,.22);
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- background:var(--bg);
- color:var(--white);
- font-family:Arial,Helvetica,sans-serif;
- line-height:1.65;
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
 }
-a{text-decoration:none;color:inherit}
-header{
- position:sticky;top:0;z-index:20;
- background:rgba(5,11,9,.94);
- backdrop-filter:blur(16px);
- border-bottom:1px solid var(--border);
+
+a { color: inherit; text-decoration: none; }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(8,14,18,.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
 }
-.nav{
- max-width:1250px;margin:auto;padding:17px 25px;
- display:flex;align-items:center;justify-content:space-between;
- gap:20px;
+
+.nav {
+  max-width: 1200px;
+  margin: auto;
+  padding: 17px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
 }
-.logo{font-size:21px;font-weight:900;letter-spacing:3px}
-.logo span{color:var(--green)}
-nav{display:flex;gap:23px;flex-wrap:wrap}
-nav a{
- color:var(--muted);font-size:10px;
- letter-spacing:1.5px;text-transform:uppercase;
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 3px;
 }
-nav a:hover{color:var(--lime)}
-.hero{
- min-height:740px;
- display:flex;align-items:center;
- position:relative;
- overflow:hidden;
- background:
- linear-gradient(90deg,rgba(5,11,9,.98),rgba(5,11,9,.78) 48%,rgba(5,11,9,.24)),
- linear-gradient(0deg,#080d0c,transparent 35%),
- url("https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=2200&q=90")
- center/cover;
+
+.logo span { color: var(--green); }
+
+.nav-links {
+  display: flex;
+  gap: 23px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--muted);
 }
-.hero:after{
- content:"";
- position:absolute;inset:0;
- background-image:
- linear-gradient(rgba(164,198,107,.035) 1px,transparent 1px),
- linear-gradient(90deg,rgba(164,198,107,.035) 1px,transparent 1px);
- background-size:50px 50px;
- pointer-events:none;
+
+.nav-links a:hover { color: var(--green); }
+
+.hero {
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(5,12,16,.98), rgba(5,12,16,.72), rgba(5,12,16,.45)),
+    url("https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=2000&q=85");
+  background-position: center;
+  background-size: cover;
 }
-.hero-content{
- position:relative;z-index:2;
- max-width:1250px;width:100%;margin:auto;
- padding:110px 25px;
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(182,227,106,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(182,227,106,.035) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
-.kicker{
- color:var(--green);font-size:10px;
- letter-spacing:4px;text-transform:uppercase;
- font-weight:bold;
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  width: 100%;
+  margin: auto;
+  padding: 90px 24px;
 }
-.hero h1{
- max-width:850px;
- font-size:clamp(43px,7vw,85px);
- line-height:1.02;letter-spacing:-2px;
- margin:25px 0;
- text-transform:uppercase;
+
+.eyebrow {
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 11px;
+  font-weight: bold;
+  margin-bottom: 22px;
 }
-.hero h1 span{color:var(--lime)}
-.hero p{max-width:620px;color:#c3cdc2;font-size:16px}
-.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
-.btn{
- display:inline-flex;align-items:center;justify-content:center;
- padding:14px 23px;border:1px solid transparent;
- font-size:11px;font-weight:bold;letter-spacing:1.5px;
- text-transform:uppercase;transition:.25s;cursor:pointer;
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 82px);
+  line-height: 1.02;
+  max-width: 850px;
+  text-transform: uppercase;
+  letter-spacing: -2px;
 }
-.btn-main{background:var(--green);color:#10170d}
-.btn-main:hover{background:var(--lime);transform:translateY(-3px)}
-.btn-line{border-color:var(--green);color:var(--lime)}
-.btn-line:hover{background:rgba(164,198,107,.1)}
-.hero-status{
- position:absolute;right:35px;bottom:32px;z-index:3;
- border:1px solid var(--border);
- background:rgba(5,11,9,.8);
- padding:14px 20px;font-size:10px;
- letter-spacing:2px;color:var(--green);
+
+.hero h1 span { color: var(--green); }
+
+.hero p {
+  max-width: 610px;
+  color: #c0cbca;
+  margin-top: 25px;
+  font-size: 17px;
 }
-.hero-status i{
- display:inline-block;width:7px;height:7px;
- background:var(--green);border-radius:50%;
- margin-right:9px;
+
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 35px;
 }
-section{padding:95px 25px}
-.container{max-width:1250px;margin:auto}
-.section-head{max-width:750px;margin-bottom:42px}
-.section-head h2{
- font-size:clamp(30px,4vw,48px);
- line-height:1.15;margin:13px 0;
- text-transform:uppercase;
+
+.btn {
+  padding: 14px 22px;
+  border: 1px solid var(--green);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: .2s;
 }
-.section-head h2 span{color:var(--green)}
-.section-head p{color:var(--muted);font-size:14px}
-.section-no{
- color:var(--green);font-size:10px;
- letter-spacing:3px;font-weight:bold;
+
+.btn.primary {
+  background: var(--green);
+  color: #10170c;
 }
-.intro-grid{
- display:grid;grid-template-columns:1fr 1fr;
- gap:50px;align-items:center;
+
+.btn:hover { transform: translateY(-3px); }
+
+.section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 90px 24px;
 }
-.intro-copy p{color:var(--muted);margin:15px 0;font-size:14px}
-.intro-image{
- min-height:430px;position:relative;
- border:1px solid var(--border);
- background:
- linear-gradient(0deg,rgba(5,11,9,.35),transparent),
- url("https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=1300&q=90")
- center/cover;
+
+.section-label {
+  color: var(--green);
+  letter-spacing: 3px;
+  font-size: 11px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
 }
-.image-caption{
- position:absolute;bottom:20px;left:20px;
- padding:12px 17px;background:rgba(5,11,9,.88);
- border-left:3px solid var(--green);
- font-size:10px;letter-spacing:2px;
+
+.section h2 {
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.1;
+  margin-bottom: 18px;
+  text-transform: uppercase;
 }
-.dark{background:#0b1310}
-.grid{
- display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+
+.intro {
+  max-width: 760px;
+  color: var(--muted);
+  margin-bottom: 40px;
 }
-.card{
- background:linear-gradient(145deg,#17221c,#0d1511);
- border:1px solid var(--border);
- padding:25px;border-radius:3px;
- transition:.25s;
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: -35px;
+  position: relative;
+  z-index: 3;
+  max-width: 1152px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 24px;
 }
-.card:hover{transform:translateY(-5px);border-color:var(--green)}
-.card-icon{font-size:27px;margin-bottom:15px}
-.card h3{font-size:16px;margin-bottom:10px}
-.card p{font-size:12px;color:var(--muted)}
-.segment-image{
- height:175px;background-position:center;background-size:cover;
- border-bottom:1px solid var(--border);
+
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 25px;
 }
-.segment-card{padding:0;overflow:hidden}
-.segment-body{padding:21px}
-.segment-body .section-no{font-size:9px}
-.segment-body h3{margin:8px 0}
-.stats{
- background:
- linear-gradient(rgba(5,11,9,.93),rgba(5,11,9,.96)),
- url("https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1800&q=85")
- center/cover;
+
+.stat strong {
+  display: block;
+  color: var(--green);
+  font-size: 27px;
+  margin-bottom: 5px;
 }
-.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.stat{
- background:rgba(15,25,19,.85);
- border:1px solid var(--border);
- padding:28px 20px;text-align:center;
+
+.stat span {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
-.stat strong{
- display:block;color:var(--lime);
- font-size:clamp(25px,4vw,39px);
+
+.aircraft-section {
+  background: #0c151a;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
-.stat span{font-size:11px;color:var(--muted)}
-.note{font-size:10px;color:var(--muted);margin-top:18px}
-.capital-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.capital{
- position:relative;overflow:hidden;
- background:linear-gradient(145deg,#17241b,#0d1511);
- border:1px solid var(--border);
- padding:29px 25px;
+
+.aircraft-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 38px;
 }
-.capital:before{
- content:"";position:absolute;top:0;left:0;
- width:100%;height:3px;background:var(--green);
+
+.aircraft {
+  position: relative;
+  overflow: hidden;
+  min-height: 260px;
+  background: linear-gradient(135deg, #1a2a30, #10191e);
+  border: 1px solid var(--line);
+  padding: 30px;
+  transition: .25s;
 }
-.capital .plan{
- color:var(--green);font-size:10px;
- letter-spacing:2px;font-weight:bold;
+
+.aircraft:hover {
+  transform: translateY(-5px);
+  border-color: var(--green);
 }
-.capital h3{font-size:14px;margin-top:12px}
-.amount{
- font-size:36px;font-weight:800;
- color:var(--lime);margin:9px 0;
+
+.aircraft-number {
+  color: var(--green);
+  font-size: 11px;
+  letter-spacing: 3px;
 }
-.capital .period{
- color:var(--gold);font-size:11px;
- letter-spacing:1px;margin-bottom:17px;
+
+.aircraft h3 {
+  font-size: 30px;
+  margin: 13px 0 8px;
+  text-transform: uppercase;
 }
-.capital ul{list-style:none;margin:17px 0}
-.capital li{
- color:var(--muted);font-size:12px;
- padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);
+
+.aircraft p {
+  max-width: 480px;
+  color: var(--muted);
+  font-size: 14px;
 }
-.capital li:before{content:"▸ ";color:var(--green)}
-.capital .description{
- font-size:11px;color:var(--muted);margin-top:14px;
+
+.aircraft-tag {
+  display: inline-block;
+  margin-top: 22px;
+  border: 1px solid var(--line);
+  padding: 7px 10px;
+  color: var(--green);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
-.calculator{
- max-width:800px;margin:50px auto 0;
- padding:32px;background:#111b15;
- border:1px solid var(--border);
+
+.aircraft-symbol {
+  position: absolute;
+  right: 20px;
+  bottom: 8px;
+  font-size: 82px;
+  opacity: .10;
+  transform: rotate(-15deg);
 }
-.calculator h3{font-size:25px;margin:12px 0 22px}
-label{display:block;color:var(--muted);font-size:12px;margin:17px 0 7px}
-input,select,textarea{
- width:100%;padding:14px;
- background:#080e0b;color:white;
- border:1px solid #39483c;border-radius:2px;
- font:inherit;
+
+.business-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 35px;
 }
-input:focus,select:focus,textarea:focus{outline:1px solid var(--green)}
-.result{
- margin-top:24px;padding:22px;
- background:rgba(164,198,107,.07);
- border:1px solid var(--border);
+
+.business-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 27px;
 }
-.result small{color:var(--muted);font-size:11px}
-.result strong{display:block;color:var(--lime);font-size:32px;margin:7px 0}
-.result p{color:var(--muted);font-size:12px}
-.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px}
-.contact-panel,.contact-form{
- background:var(--panel);border:1px solid var(--border);
- padding:30px;
+
+.business-card .icon {
+  color: var(--green);
+  font-size: 27px;
+  margin-bottom: 16px;
 }
-.contact-panel h3{font-size:27px;margin:14px 0}
-.contact-panel p{color:var(--muted);font-size:13px;margin:10px 0}
-.contact-form button{width:100%;margin-top:20px}
-.form-note{font-size:10px;color:var(--muted);margin-top:12px}
-footer{
- background:#040806;border-top:1px solid var(--border);
- padding:38px 25px;text-align:center;
+
+.business-card h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
 }
-footer p{font-size:10px;color:#7f8d82;max-width:900px;margin:9px auto}
-footer .logo{margin-bottom:13px}
-footer a{color:var(--green)}
-@media(max-width:900px){
- .grid{grid-template-columns:repeat(2,1fr)}
- .intro-grid{grid-template-columns:1fr}
- .intro-image{min-height:320px}
+
+.business-card p {
+  color: var(--muted);
+  font-size: 14px;
 }
-@media(max-width:650px){
- .nav{flex-direction:column}
- nav{justify-content:center;gap:13px}
- .hero{min-height:660px}
- .hero-status{right:15px;bottom:15px}
- section{padding:70px 18px}
- .grid,.stat-grid,.capital-grid,.contact-grid{grid-template-columns:1fr}
- .calculator{padding:22px}
+
+.invest-section {
+  background: linear-gradient(135deg, #101c20, #0a1115);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.invest-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 35px;
+}
+
+.invest-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 30px;
+}
+
+.invest-card.featured {
+  border-color: var(--green);
+  background: linear-gradient(145deg, #1c2a23, #111c20);
+}
+
+.invest-card .amount {
+  color: var(--green);
+  font-size: 32px;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+.invest-card h3 {
+  font-size: 17px;
+  text-transform: uppercase;
+}
+
+.invest-card p, .invest-card li {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.invest-card ul {
+  padding-left: 18px;
+  margin-top: 18px;
+}
+
+.invest-card li { margin: 8px 0; }
+
+.calculator {
+  margin-top: 45px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 30px;
+}
+
+.calculator label {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 18px 0 8px;
+}
+
+.calculator select, .calculator input {
+  width: 100%;
+  padding: 14px;
+  color: var(--white);
+  background: #071014;
+  border: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.calculate-btn {
+  margin-top: 20px;
+  padding: 14px 22px;
+  background: var(--green);
+  color: #10170c;
+  border: 0;
+  cursor: pointer;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.result {
+  margin-top: 20px;
+  padding: 18px;
+  background: #081116;
+  border-left: 3px solid var(--green);
+  color: var(--muted);
+}
+
+.result strong {
+  display: block;
+  color: var(--green);
+  font-size: 25px;
+}
+
+.contact {
+  background: #0c151a;
+  border-top: 1px solid var(--line);
+}
+
+.contact-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 35px;
+  max-width: 760px;
+  margin-top: 30px;
+}
+
+.contact-panel p {
+  color: var(--muted);
+  margin: 10px 0;
+}
+
+.contact-panel a { color: var(--green); }
+
+footer {
+  padding: 35px 24px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+footer p { margin: 8px 0; }
+
+.footer-logo {
+  color: var(--white);
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.footer-logo span { color: var(--green); }
+
+@media(max-width: 800px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .business-grid { grid-template-columns: 1fr; }
+  .invest-grid { grid-template-columns: 1fr; }
+  .nav { align-items: flex-start; flex-direction: column; }
+}
+
+@media(max-width: 600px) {
+  .aircraft-grid { grid-template-columns: 1fr; }
+  .hero { min-height: 560px; }
+  .hero h1 { font-size: 43px; }
+  .stats { margin-top: 0; padding-top: 20px; }
+  .section { padding: 65px 20px; }
 }
 </style>
 </head>
@@ -273,375 +465,310 @@ footer a{color:var(--green)}
 <body>
 
 <header>
- <div class="nav">
-  <a class="logo" href="#home">QUORUM <span>INVEST</span></a>
-  <nav>
-   <a href="#despre">Companie</a>
-   <a href="#domenii">Domenii</a>
-   <a href="#rezultate">Date</a>
-   <a href="#capital">Capital</a>
-   <a href="#contact">Contact</a>
+  <nav class="nav">
+    <a class="logo" href="#top">QUORUM <span>INVEST</span></a>
+    <div class="nav-links">
+      <a href="#despre">DESPRE</a>
+      <a href="#avioane">AERONAVE</a>
+      <a href="#activitate">ACTIVITATE</a>
+      <a href="#investitie">SCENARII</a>
+      <a href="#contact">CONTACT</a>
+    </div>
   </nav>
- </div>
 </header>
 
-<main>
+<main id="top">
 
-<section class="hero" id="home">
- <div class="hero-content">
-  <div class="kicker">Quorum Invest / Aerospace Intelligence</div>
-  <h1>ENGINEERED FOR <span>THE FUTURE.</span></h1>
-  <p>
-   O prezentare dedicată Lockheed Martin, companie globală
-   din industria aerospațială și a tehnologiilor avansate.
-   Explorează activitatea, structura și reperele financiare ale companiei.
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">QUORUM INVEST / AEROSPACE & DEFENSE</div>
+    <h1>Tehnologie.<br><span>Putere.</span><br>Inovație.</h1>
+    <p>
+      O prezentare a companiei Lockheed Martin și a rolului său
+      în industria aerospațială, apărare și tehnologiile avansate.
+    </p>
+    <div class="hero-buttons">
+      <a class="btn primary" href="#avioane">Explorează aeronavele</a>
+      <a class="btn" href="#investitie">Vezi scenariile</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat">
+    <strong>1912</strong>
+    <span>Origini istorice</span>
+  </div>
+  <div class="stat">
+    <strong>Aerospace</strong>
+    <span>Industrie</span>
+  </div>
+  <div class="stat">
+    <strong>Global</strong>
+    <span>Prezență internațională</span>
+  </div>
+  <div class="stat">
+    <strong>Innovation</strong>
+    <span>Cercetare și dezvoltare</span>
+  </div>
+</div>
+
+<section class="section" id="despre">
+  <div class="section-label">01 / Compania</div>
+  <h2>Despre Lockheed Martin</h2>
+  <p class="intro">
+    <strong>Lockheed Martin Corporation</strong> este o companie americană
+    din domeniul aerospațial și al apărării. Activitatea sa include
+    dezvoltarea aeronavelor, sistemelor spațiale, tehnologiilor
+    de securitate și soluțiilor avansate pentru clienți instituționali.
   </p>
-  <div class="actions">
-   <a href="#despre" class="btn btn-main">Explorează compania</a>
-   <a href="#capital" class="btn btn-line">Analizează capitalul</a>
-  </div>
- </div>
- <div class="hero-status"><i></i> COMPANY PROFILE / NYSE: LMT</div>
-</section>
-
-<section id="despre">
- <div class="container intro-grid">
-  <div class="intro-copy">
-   <div class="section-no">01 / COMPANY OVERVIEW</div>
-   <div class="section-head">
-    <h2>Tehnologie. <span>Precizie. Inovație.</span></h2>
-   </div>
-   <p>
-    Lockheed Martin Corporation este o companie americană
-    din industria aerospațială și de securitate, cu sediul
-    în Bethesda, Maryland.
-   </p>
-   <p>
-    Activitatea companiei include dezvoltarea și integrarea
-    unor sisteme complexe pentru aviație, apărare, tehnologie
-    spațială și servicii de securitate.
-   </p>
-   <p>
-    Acțiunile companiei sunt listate la Bursa din New York
-    sub simbolul bursier LMT.
-   </p>
-   <a href="https://www.lockheedmartin.com/" target="_blank"
-      rel="noopener" class="btn btn-main">Website oficial</a>
-  </div>
-  <div class="intro-image">
-   <div class="image-caption">AEROSPACE SYSTEMS / GLOBAL TECHNOLOGY</div>
-  </div>
- </div>
-</section>
-
-<section class="dark" id="domenii">
- <div class="container">
-  <div class="section-head">
-   <div class="section-no">02 / BUSINESS SEGMENTS</div>
-   <h2>Patru segmente. <span>Un ecosistem tehnologic.</span></h2>
-   <p>
-    Structura operațională a companiei acoperă domenii
-    esențiale ale industriei aerospațiale și de securitate.
-   </p>
-  </div>
-
-  <div class="grid">
-   <article class="card segment-card">
-    <div class="segment-image" style="background-image:url('https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=900&q=85')"></div>
-    <div class="segment-body">
-     <div class="section-no">01 / AERONAUTICS</div>
-     <h3>Aeronautică</h3>
-     <p>Dezvoltarea, producția și susținerea sistemelor și aeronavelor avansate.</p>
-    </div>
-   </article>
-
-   <article class="card segment-card">
-    <div class="segment-image" style="background-image:url('https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=900&q=85')"></div>
-    <div class="segment-body">
-     <div class="section-no">02 / MISSILES & FIRE CONTROL</div>
-     <h3>Sisteme și control</h3>
-     <p>Tehnologii de senzori, integrare și control pentru sisteme complexe.</p>
-    </div>
-   </article>
-
-   <article class="card segment-card">
-    <div class="segment-image" style="background-image:url('https://images.unsplash.com/photo-1516849841032-87cbac4d88f7?auto=format&fit=crop&w=900&q=85')"></div>
-    <div class="segment-body">
-     <div class="section-no">03 / ROTARY & MISSION SYSTEMS</div>
-     <h3>Sisteme integrate</h3>
-     <p>Tehnologii maritime, comunicații, senzori și sisteme de misiune.</p>
-    </div>
-   </article>
-
-   <article class="card segment-card">
-    <div class="segment-image" style="background-image:url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=900&q=85')"></div>
-    <div class="segment-body">
-     <div class="section-no">04 / SPACE</div>
-     <h3>Tehnologie spațială</h3>
-     <p>Sateliți, infrastructură orbitală și sisteme pentru explorarea spațiului.</p>
-    </div>
-   </article>
-  </div>
- </div>
-</section>
-
-<section class="stats" id="rezultate">
- <div class="container">
-  <div class="section-head">
-   <div class="section-no">03 / FINANCIAL INTELLIGENCE</div>
-   <h2>Repere <span>financiare.</span></h2>
-   <p>Indicatori publicați de companie pentru anul fiscal 2025.</p>
-  </div>
-
-  <div class="stat-grid">
-   <div class="stat">
-    <strong>75 mld. $</strong>
-    <span>Vânzări anuale 2025</span>
-   </div>
-   <div class="stat">
-    <strong>5 mld. $</strong>
-    <span>Profit net 2025</span>
-   </div>
-   <div class="stat">
-    <strong>194 mld. $</strong>
-    <span>Backlog la finalul anului 2025</span>
-   </div>
-  </div>
-
-  <p class="note">
-   Sursă: Lockheed Martin, raportarea financiară pentru anul 2025.
-   Backlog reprezintă valoarea comenzilor contractate care urmează
-   să fie executate și nu este echivalent cu venitul sau profitul.
-   Datele istorice nu garantează rezultate viitoare.
+  <p class="intro">
+    Compania este cunoscută pentru programe aeronautice importante,
+    inclusiv avioane de luptă și aeronave militare de transport.
+    Activitatea sa se desfășoară într-un sector influențat de contracte
+    guvernamentale, bugete de apărare și evoluții tehnologice.
   </p>
-  <p class="note">
-   <a href="https://investors.lockheedmartin.com/" target="_blank" rel="noopener">
-    Investor Relations – Lockheed Martin
-   </a>
+</section>
+
+<section class="aircraft-section" id="avioane">
+  <div class="section">
+    <div class="section-label">02 / Aeronautică</div>
+    <h2>Modele de avioane</h2>
+    <p class="intro">
+      Patru dintre cele mai cunoscute aeronave asociate cu
+      Lockheed Martin și programele sale aeronautice.
+    </p>
+
+    <div class="aircraft-grid">
+
+      <article class="aircraft">
+        <div class="aircraft-number">MODEL 01 / FIFTH GENERATION</div>
+        <div class="aircraft-symbol">✈</div>
+        <h3>F-35 Lightning II</h3>
+        <p>
+          Aeronavă multirol de generația a cincea, dezvoltată
+          pentru misiuni aeriene și cooperare între forțele
+          aeriene, navale și terestre.
+        </p>
+        <span class="aircraft-tag">Multirol / Stealth</span>
+      </article>
+
+      <article class="aircraft">
+        <div class="aircraft-number">MODEL 02 / AIR SUPERIORITY</div>
+        <div class="aircraft-symbol">✈</div>
+        <h3>F-22 Raptor</h3>
+        <p>
+          Avion de superioritate aeriană, proiectat pentru
+          performanță avansată și integrarea tehnologiilor
+          moderne de aviație militară.
+        </p>
+        <span class="aircraft-tag">Superioritate aeriană</span>
+      </article>
+
+      <article class="aircraft">
+        <div class="aircraft-number">MODEL 03 / MULTIROLE</div>
+        <div class="aircraft-symbol">✈</div>
+        <h3>F-16 Fighting Falcon</h3>
+        <p>
+          Aeronavă multirol utilizată de numeroase forțe aeriene
+          din întreaga lume. Este unul dintre cele mai cunoscute
+          programe de aviație militară.
+        </p>
+        <span class="aircraft-tag">Avion multirol</span>
+      </article>
+
+      <article class="aircraft">
+        <div class="aircraft-number">MODEL 04 / TACTICAL AIRCRAFT</div>
+        <div class="aircraft-symbol">✈</div>
+        <h3>F-15 Eagle</h3>
+        <p>
+          Familie de aeronave de luptă proiectată pentru
+          performanțe ridicate și misiuni de apărare aeriană.
+          Programul are o istorie îndelungată.
+        </p>
+        <span class="aircraft-tag">Aviație militară</span>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="activitate">
+  <div class="section-label">03 / Domenii de activitate</div>
+  <h2>Tehnologie și infrastructură</h2>
+  <p class="intro">
+    Activitatea companiei acoperă mai multe sectoare tehnologice
+    importante pentru industria aerospațială.
   </p>
- </div>
+
+  <div class="business-grid">
+    <div class="business-card">
+      <div class="icon">✈</div>
+      <h3>Aeronautică</h3>
+      <p>
+        Proiectarea, dezvoltarea și susținerea aeronavelor
+        militare și a sistemelor aeronautice.
+      </p>
+    </div>
+
+    <div class="business-card">
+      <div class="icon">◉</div>
+      <h3>Sisteme spațiale</h3>
+      <p>
+        Programe spațiale, tehnologii pentru sateliți
+        și soluții pentru explorarea spațiului.
+      </p>
+    </div>
+
+    <div class="business-card">
+      <div class="icon">⌁</div>
+      <h3>Securitate și tehnologie</h3>
+      <p>
+        Soluții tehnologice integrate, sisteme de informații
+        și infrastructură avansată.
+      </p>
+    </div>
+  </div>
 </section>
 
-<section id="capital">
- <div class="container">
-  <div class="section-head">
-   <div class="section-no">04 / CAPITAL PLANNING</div>
-   <h2>Planificare pe <span>3 luni.</span></h2>
-   <p>
-    Trei exemple de capital pentru o simulare orientativă
-    pe un orizont de 90 de zile. Sumele reprezintă valori
-    ipotetice de analiză, nu produse sau oferte de investiții.
-   </p>
-  </div>
-
-  <div class="capital-grid">
-
-   <article class="capital">
-    <div class="plan">TIER 01 / START</div>
-    <h3>Capital de referință</h3>
-    <div class="amount">7.500 $</div>
-    <div class="period">ORIZONT: 3 LUNI / 90 ZILE</div>
-    <ul>
-     <li>Capital inițial: 7.500 USD</li>
-     <li>Perioadă analizată: 90 zile</li>
-     <li>Valoare de referință pentru simulări</li>
-     <li>Urmărirea evoluției acțiunii LMT</li>
-     <li>Revizuirea ipotezelor la finalul perioadei</li>
-    </ul>
-    <p class="description">
-     Exemplu pentru analiza unui capital inițial mai redus.
+<section class="invest-section" id="investitie">
+  <div class="section">
+    <div class="section-label">04 / Analiză financiară</div>
+    <h2>Scenarii de capital</h2>
+    <p class="intro">
+      Exemple orientative de capital analizat pe un interval
+      ipotetic de trei luni. Valorile de mai jos reprezintă
+      sume de referință, nu oferte de investiții.
     </p>
-   </article>
 
-   <article class="capital">
-    <div class="plan">TIER 02 / ADVANCED</div>
-    <h3>Capital intermediar</h3>
-    <div class="amount">10.000 $</div>
-    <div class="period">ORIZONT: 3 LUNI / 90 ZILE</div>
-    <ul>
-     <li>Capital inițial: 10.000 USD</li>
-     <li>Perioadă analizată: 90 zile</li>
-     <li>Valoare de referință pentru simulări</li>
-     <li>Analiza rezultatelor trimestriale</li>
-     <li>Revizuirea evoluției la finalul perioadei</li>
-    </ul>
-    <p class="description">
-     Exemplu pentru analiza unui buget intermediar.
-    </p>
-   </article>
+    <div class="invest-grid">
 
-   <article class="capital">
-    <div class="plan">TIER 03 / EXTENDED</div>
-    <h3>Capital extins</h3>
-    <div class="amount">15.000 $</div>
-    <div class="period">ORIZONT: 3 LUNI / 90 ZILE</div>
-    <ul>
-     <li>Capital inițial: 15.000 USD</li>
-     <li>Perioadă analizată: 90 zile</li>
-     <li>Valoare de referință pentru simulări</li>
-     <li>Analiza mai multor scenarii ipotetice</li>
-     <li>Evaluare la finalul celor 90 de zile</li>
-    </ul>
-    <p class="description">
-     Exemplu pentru analiza unui buget mai extins.
-    </p>
-   </article>
+      <div class="invest-card">
+        <h3>Capital A</h3>
+        <div class="amount">$7.500</div>
+        <p>Scenariu orientativ de analiză.</p>
+        <ul>
+          <li>Orizont analizat: 3 luni</li>
+          <li>Monitorizarea evoluției acțiunii</li>
+          <li>Analiza rezultatelor financiare</li>
+          <li>Evaluarea riscului de piață</li>
+        </ul>
+      </div>
 
+      <div class="invest-card featured">
+        <h3>Capital B</h3>
+        <div class="amount">$10.000</div>
+        <p>Scenariu orientativ de analiză.</p>
+        <ul>
+          <li>Orizont analizat: 3 luni</li>
+          <li>Urmărirea evoluției sectorului</li>
+          <li>Analiza contractelor și comenzilor</li>
+          <li>Evaluarea indicatorilor financiari</li>
+        </ul>
+      </div>
+
+      <div class="invest-card">
+        <h3>Capital C</h3>
+        <div class="amount">$15.000</div>
+        <p>Scenariu orientativ de analiză.</p>
+        <ul>
+          <li>Orizont analizat: 3 luni</li>
+          <li>Analiza performanței companiei</li>
+          <li>Monitorizarea pieței bursiere</li>
+          <li>Evaluarea expunerii la risc</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="calculator">
+      <h3>Calculator orientativ</h3>
+      <p style="color:var(--muted);font-size:13px;margin-top:8px;">
+        Selectează un capital și introdu o variație ipotetică
+        pentru a calcula valoarea matematică rezultată.
+      </p>
+
+      <label for="capital">Capital inițial</label>
+      <select id="capital">
+        <option value="7500">$7.500</option>
+        <option value="10000">$10.000</option>
+        <option value="15000">$15.000</option>
+      </select>
+
+      <label for="variation">Variație ipotetică (%)</label>
+      <input id="variation" type="number" value="5" step="0.5">
+
+      <button class="calculate-btn" onclick="calculate()">Calculează</button>
+
+      <div class="result" id="result">
+        <span>Valoare calculată</span>
+        <strong>$7.875,00</strong>
+        <span>Exemplu matematic pentru o variație ipotetică de 5%.</span>
+      </div>
+    </div>
   </div>
-
-  <div class="calculator">
-   <div class="section-no">INTERACTIVE / SIMULATOR</div>
-   <h3>Simulator financiar – 90 de zile</h3>
-
-   <label for="capital">Selectează capitalul inițial</label>
-   <select id="capital">
-    <option value="7500">7.500 USD</option>
-    <option value="10000">10.000 USD</option>
-    <option value="15000">15.000 USD</option>
-   </select>
-
-   <label for="variation">Variație ipotetică pe perioada de 3 luni (%)</label>
-   <input id="variation" type="number" value="10" min="-100" max="500" step="1">
-
-   <div class="result">
-    <small>Valoare matematică rezultată după scenariul introdus</small>
-    <strong id="total">$8,250.00</strong>
-    <p id="difference">Diferență ipotetică: +$750.00</p>
-    <p>Orizont selectat: 90 de zile</p>
-   </div>
-
-   <p class="note">
-    Rezultatul este o simulare matematică bazată exclusiv pe procentul
-    introdus. Nu reprezintă o prognoză de randament sau o ofertă
-    de investiții. Evoluția reală poate fi pozitivă sau negativă.
-   </p>
-  </div>
- </div>
 </section>
 
-<section class="dark" id="contact">
- <div class="container">
-  <div class="section-head">
-   <div class="section-no">05 / CONTACT CENTER</div>
-   <h2>Inițiază o <span>conversație.</span></h2>
-   <p>
-    Pentru întrebări privind această prezentare informativă,
-    folosește formularul de contact.
-   </p>
-  </div>
-
-  <div class="contact-grid">
-   <div class="contact-panel">
-    <div class="section-no">CONTACT PERSON</div>
-    <h3>Radu Simion Bogdan</h3>
-    <p>Reprezentant de contact – Quorum Invest</p>
-    <p>Prezentare: Lockheed Martin / NYSE: LMT</p>
-    <p>Orizont de simulare: 90 de zile</p>
-   </div>
-
-   <form class="contact-form" id="contactForm">
-    <h3>Solicitare de informații</h3>
-
-    <label for="firstName">Prenume</label>
-    <input id="firstName" type="text" placeholder="Prenumele tău" required>
-
-    <label for="lastName">Nume</label>
-    <input id="lastName" type="text" placeholder="Numele tău" required>
-
-    <label for="email">Email</label>
-    <input id="email" type="email" placeholder="nume@email.com" required>
-
-    <label for="message">Mesaj</label>
-    <textarea id="message" rows="4" placeholder="Scrie mesajul tău..."></textarea>
-
-    <button class="btn btn-main" type="submit">Trimite solicitarea</button>
-    <p class="form-note">
-     Formularul deschide aplicația de email a vizitatorului.
-     Datele nu sunt stocate automat pe acest site.
+<section class="contact" id="contact">
+  <div class="section">
+    <div class="section-label">05 / Contact</div>
+    <h2>Quorum Invest</h2>
+    <p class="intro">
+      Pentru informații despre această prezentare și despre
+      activitatea Quorum Invest, poți utiliza datele de contact
+      de mai jos.
     </p>
-   </form>
+
+    <div class="contact-panel">
+      <h3>Radu Simion Bogdan</h3>
+      <p>Persoană de contact – Quorum Invest</p>
+      <p>Website: radusimionquorum.github.io</p>
+      <p>Email: <a href="mailto:ADRESA_TA_DE_EMAIL">ADRESA_TA_DE_EMAIL</a></p>
+    </div>
   </div>
- </div>
 </section>
 
 </main>
 
 <footer>
- <div class="logo">QUORUM <span>INVEST</span></div>
- <p>
-  Prezentare independentă. Quorum Invest nu este afiliat,
-  sponsorizat sau aprobat de Lockheed Martin Corporation.
- </p>
- <p>
-  Acest material are scop informativ și nu reprezintă o ofertă
-  de cumpărare sau vânzare de instrumente financiare și nici
-  consultanță de investiții. Investițiile implică riscuri,
-  inclusiv posibilitatea pierderii capitalului.
- </p>
- <p>© 2026 QUORUM INVEST. ALL RIGHTS RESERVED.</p>
+  <div class="footer-logo">QUORUM <span>INVEST</span></div>
+  <p>Prezentare independentă realizată de Quorum Invest.</p>
+  <p>
+    Quorum Invest nu este afiliat, sponsorizat sau aprobat
+    de Lockheed Martin Corporation.
+  </p>
+  <p>
+    Această pagină are scop informativ și nu reprezintă
+    consultanță financiară, ofertă sau recomandare de investiții.
+    Investițiile în acțiuni implică riscuri, inclusiv pierderea
+    capitalului investit.
+  </p>
+  <p>© 2026 Quorum Invest. Toate drepturile rezervate.</p>
 </footer>
 
 <script>
-const capitalInput=document.getElementById("capital");
-const variationInput=document.getElementById("variation");
-const total=document.getElementById("total");
-const difference=document.getElementById("difference");
+function calculate() {
+  const capital = Number(document.getElementById("capital").value);
+  const variation = Number(document.getElementById("variation").value);
 
-function calculate(){
- const initial=Number(capitalInput.value);
- const percent=Number(variationInput.value);
+  if (!Number.isFinite(variation)) {
+    document.getElementById("result").innerHTML =
+      "Introdu o variație numerică validă.";
+    return;
+  }
 
- if(!Number.isFinite(percent)||percent < -100||percent > 500){
-  total.textContent="Valoare invalidă";
-  difference.textContent="Introdu o variație între -100% și 500%.";
-  return;
- }
+  const finalValue = capital * (1 + variation / 100);
+  const formatted = finalValue.toLocaleString("en-US", {
+    style: "currency",
+    currency: "USD"
+  });
 
- const result=initial*(1+percent/100);
- const diff=result-initial;
-
- total.textContent=result.toLocaleString("en-US",{
-  style:"currency",currency:"USD",maximumFractionDigits:2
- });
-
- difference.textContent="Diferență ipotetică: "+
- (diff>=0?"+":"")+
- diff.toLocaleString("en-US",{
-  style:"currency",currency:"USD",maximumFractionDigits:2
- });
+  document.getElementById("result").innerHTML =
+    "<span>Valoare matematică rezultată</span>" +
+    "<strong>" + formatted + "</strong>" +
+    "<span>Calcul ipotetic pentru o variație de " +
+    variation + "%, fără comisioane sau taxe.</span>";
 }
-
-capitalInput.addEventListener("change",calculate);
-variationInput.addEventListener("input",calculate);
-calculate();
-
-document.getElementById("contactForm").addEventListener("submit",function(e){
- e.preventDefault();
-
- // Înlocuiește cu adresa ta reală de email.
- const recipient="ADRESA_TA_DE_EMAIL";
-
- if(recipient==="ADRESA_TA_DE_EMAIL"){
-  alert("Înlocuiește ADRESA_TA_DE_EMAIL cu adresa ta reală.");
-  return;
- }
-
- const first=document.getElementById("firstName").value.trim();
- const last=document.getElementById("lastName").value.trim();
- const email=document.getElementById("email").value.trim();
- const message=document.getElementById("message").value.trim();
-
- const subject=encodeURIComponent("Solicitare Quorum Invest - Lockheed Martin");
- const body=encodeURIComponent(
-  "Prenume: "+first+
-  "\nNume: "+last+
-  "\nEmail: "+email+
-  "\nMesaj: "+message
- );
-
- window.location.href="mailto:"+recipient+
-  "?subject="+subject+"&body="+body;
-});
 </script>
 
 </body>
