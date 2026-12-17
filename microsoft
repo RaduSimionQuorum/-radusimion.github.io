@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quorum Invest | Microsoft</title>
+<meta name="description" content="Prezentare informativă Microsoft și oportunități de analiză investițională.">
+<style>
+:root {
+  --bg: #080b10;
+  --panel: #111820;
+  --panel2: #151f29;
+  --blue: #39a7ff;
+  --blue2: #0877d1;
+  --white: #f4f7fb;
+  --muted: #a7b2c0;
+  --border: rgba(255,255,255,.09);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  line-height: 1.65;
+}
+a { color: inherit; text-decoration: none; }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(8,11,16,.94);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
+}
+.nav {
+  max-width: 1180px;
+  margin: auto;
+  padding: 17px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.logo { font-size: 23px; font-weight: 800; letter-spacing: 1px; }
+.logo span { color: var(--blue); }
+nav { display: flex; gap: 24px; flex-wrap: wrap; }
+nav a { color: var(--muted); font-size: 13px; }
+nav a:hover { color: var(--blue); }
+.hero {
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(5,9,15,.97), rgba(5,9,15,.75), rgba(5,9,15,.35)),
+    url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=2000&q=85") center/cover;
+}
+.hero-content { max-width: 1180px; width: 100%; margin: auto; padding: 90px 24px; }
+.eyebrow {
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
+h1 { font-size: clamp(42px, 7vw, 76px); line-height: 1.08; margin: 20px 0; max-width: 800px; }
+h1 span { color: var(--blue); }
+.hero p { color: #c2ccd8; max-width: 650px; font-size: 17px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+.btn {
+  display: inline-block;
+  padding: 13px 23px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 14px;
+  transition: .2s;
+}
+.btn-primary { background: var(--blue2); color: white; }
+.btn-primary:hover { background: #168de8; transform: translateY(-2px); }
+.btn-outline { border: 1px solid rgba(255,255,255,.3); }
+.btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+section { padding: 85px 24px; }
+.container { max-width: 1180px; margin: auto; }
+.section-head { max-width: 720px; margin-bottom: 38px; }
+.section-head h2 { font-size: clamp(30px, 4vw, 43px); margin: 10px 0; }
+.section-head p { color: var(--muted); }
+.blue { color: var(--blue); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 40px;
+  align-items: center;
+}
+.about-grid p { color: var(--muted); margin: 14px 0; }
+.about-image {
+  min-height: 350px;
+  border-radius: 14px;
+  background: url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1100&q=85") center/cover;
+  border: 1px solid var(--border);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 26px;
+  border-radius: 12px;
+  transition: .25s;
+}
+.card:hover { transform: translateY(-5px); border-color: var(--blue); }
+.card .symbol { font-size: 28px; margin-bottom: 14px; }
+.card h3 { margin-bottom: 10px; font-size: 19px; }
+.card p { color: var(--muted); font-size: 14px; }
+.stats { background: #0c121a; }
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.stat {
+  padding: 30px 20px;
+  text-align: center;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 12px;
+}
+.stat strong { display: block; font-size: clamp(25px, 4vw, 38px); color: var(--blue); }
+.stat span { color: var(--muted); font-size: 13px; }
+.stat-note { color: var(--muted); font-size: 12px; margin-top: 18px; }
+.invest { background: linear-gradient(180deg,#0b1119,#080b10); }
+.capital-card { text-align: center; }
+.capital-card .amount { color: var(--blue); font-size: 31px; font-weight: bold; margin: 12px 0; }
+.capital-card small { color: var(--muted); }
+.calculator {
+  max-width: 760px;
+  margin: 45px auto 0;
+  padding: 30px;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+.calculator label { display: block; margin: 18px 0 7px; color: var(--muted); }
+input, select, textarea {
+  width: 100%;
+  padding: 14px;
+  color: white;
+  background: #080e15;
+  border: 1px solid #293847;
+  border-radius: 7px;
+  font: inherit;
+}
+input:focus, select:focus, textarea:focus { outline: 1px solid var(--blue); }
+.result {
+  margin-top: 22px;
+  padding: 20px;
+  background: #0a1a29;
+  border: 1px solid rgba(57,167,255,.25);
+  border-radius: 8px;
+}
+.result strong { color: var(--blue); font-size: 27px; display: block; }
+.result p { color: var(--muted); font-size: 12px; }
+.contact-grid {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 35px;
+}
+.contact-info, .contact-form {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 30px;
+}
+.contact-info p { color: var(--muted); margin: 12px 0; }
+.contact-form label { display: block; margin: 13px 0 6px; font-size: 13px; color: var(--muted); }
+.contact-form button {
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+  margin-top: 18px;
+  font-size: 15px;
+}
+footer {
+  padding: 35px 24px;
+  background: #05080c;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+footer p { color: var(--muted); font-size: 12px; margin: 7px auto; max-width: 850px; }
+footer .logo { margin-bottom: 12px; }
+@media(max-width:800px) {
+  .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .cards, .stat-grid { grid-template-columns: 1fr; }
+  nav { gap: 12px; justify-content: center; }
+  .nav { flex-direction: column; }
+  .hero { min-height: 560px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#home">QUORUM <span>INVEST</span></a>
+    <nav>
+      <a href="#despre">Despre Microsoft</a>
+      <a href="#avantaje">Domenii</a>
+      <a href="#rezultate">Rezultate</a>
+      <a href="#capital">Capital</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">Analiză de companie · NASDAQ: MSFT</div>
+    <h1>Tehnologie care <span>transformă</span> viitorul.</h1>
+    <p>
+      Descoperă Microsoft, una dintre cele mai importante companii
+      tehnologice din lume, cu activitate în cloud computing,
+      inteligență artificială, productivitate și servicii digitale.
+    </p>
+    <div class="buttons">
+      <a href="#despre" class="btn btn-primary">Descoperă compania</a>
+      <a href="#contact" class="btn btn-outline">Contactează-ne</a>
+    </div>
+  </div>
+</section>
+
+<section id="despre">
+  <div class="container about-grid">
+    <div>
+      <div class="eyebrow">Despre companie</div>
+      <h2>Un ecosistem global de <span class="blue">tehnologie</span></h2>
+      <p>
+        Fondată în 1975, Microsoft dezvoltă software, servicii cloud,
+        dispozitive și soluții digitale utilizate de persoane,
+        companii și instituții din întreaga lume.
+      </p>
+      <p>
+        Compania are un portofoliu diversificat, care include Windows,
+        Microsoft 365, Azure, LinkedIn, GitHub, Xbox și soluții
+        de inteligență artificială.
+      </p>
+      <p>
+        Acțiunile Microsoft sunt tranzacționate la bursa NASDAQ
+        sub simbolul bursier MSFT.
+      </p>
+      <a href="https://www.microsoft.com/" target="_blank" rel="noopener" class="btn btn-primary">Website Microsoft</a>
+    </div>
+    <div class="about-image"></div>
+  </div>
+</section>
+
+<section id="avantaje">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Domenii de activitate</div>
+      <h2>Un portofoliu construit pentru <span class="blue">era digitală</span></h2>
+      <p>
+        Microsoft activează în mai multe sectoare tehnologice,
+        de la infrastructură cloud până la instrumente de lucru și divertisment.
+      </p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="symbol">☁️</div>
+        <h3>Microsoft Azure</h3>
+        <p>
+          Platformă de cloud computing care oferă infrastructură,
+          servicii de date, securitate și soluții pentru companii.
+        </p>
+      </div>
+      <div class="card">
+        <div class="symbol">🤖</div>
+        <h3>Inteligență artificială</h3>
+        <p>
+          Investiții și dezvoltări în instrumente AI, Copilot
+          și servicii integrate în produsele Microsoft.
+        </p>
+      </div>
+      <div class="card">
+        <div class="symbol">💻</div>
+        <h3>Windows & Microsoft 365</h3>
+        <p>
+          Sisteme de operare și aplicații de productivitate
+          precum Word, Excel, PowerPoint și Teams.
+        </p>
+      </div>
+      <div class="card">
+        <div class="symbol">🎮</div>
+        <h3>Gaming</h3>
+        <p>
+          Ecosistemul Xbox, jocuri, servicii digitale
+          și abonamente pentru divertisment.
+        </p>
+      </div>
+      <div class="card">
+        <div class="symbol">🔗</div>
+        <h3>LinkedIn & GitHub</h3>
+        <p>
+          Platforme importante pentru mediul profesional,
+          recrutare, colaborare și dezvoltare software.
+        </p>
+      </div>
+      <div class="card">
+        <div class="symbol">🛡️</div>
+        <h3>Securitate digitală</h3>
+        <p>
+          Soluții de protecție, identitate digitală,
+          administrarea dispozitivelor și securitate pentru companii.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats" id="rezultate">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Date financiare</div>
+      <h2>Dimensiunea <span class="blue">Microsoft</span></h2>
+      <p>
+        Câteva repere raportate de companie pentru anul fiscal 2026.
+      </p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat">
+        <strong>331,8 mld. $</strong>
+        <span>Venituri totale</span>
+      </div>
+      <div class="stat">
+        <strong>214,4 mld. $</strong>
+        <span>Venituri Microsoft Cloud</span>
+      </div>
+      <div class="stat">
+        <strong>133,7 mld. $</strong>
+        <span>Profit net</span>
+      </div>
+    </div>
+    <p class="stat-note">
+      Sursa: Microsoft Annual Report 2026. Valorile sunt raportate
+      pentru anul fiscal încheiat la 30 iunie 2026. Date istorice,
+      nu reprezintă o prognoză a performanței viitoare.
+    </p>
+  </div>
+</section>
+
+<section class="invest" id="capital">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Planificare financiară</div>
+      <h2>Explorează exemple de <span class="blue">capital</span></h2>
+      <p>
+        Mai jos sunt prezentate trei valori orientative pentru
+        simularea unui buget ipotetic.
+      </p>
+    </div>
+    <div class="cards">
+      <div class="card capital-card">
+        <h3>Plan de început</h3>
+        <div class="amount">7.500 $</div>
+        <small>Exemplu de capital</small>
+      </div>
+      <div class="card capital-card">
+        <h3>Plan intermediar</h3>
+        <div class="amount">10.000 $</div>
+        <small>Exemplu de capital</small>
+      </div>
+      <div class="card capital-card">
+        <h3>Plan extins</h3>
+        <div class="amount">15.000 $</div>
+        <small>Exemplu de capital</small>
+      </div>
+    </div>
+
+    <div class="calculator">
+      <div class="eyebrow">Calculator orientativ</div>
+      <h2>Simulează o valoare ipotetică</h2>
+      <label for="capitalInput">Capital inițial (USD)</label>
+      <select id="capitalInput">
+        <option value="7500">7.500 $</option>
+        <option value="10000">10.000 $</option>
+        <option value="15000">15.000 $</option>
+      </select>
+      <label for="rateInput">Scenariu ipotetic de variație (%)</label>
+      <input id="rateInput" type="number" value="10" min="-100" max="500" step="1">
+      <div class="result">
+        <p>Valoare rezultată în scenariul introdus:</p>
+        <strong id="resultValue">8.250 $</strong>
+        <p id="difference">Diferență ipotetică: +750 $</p>
+      </div>
+      <p class="stat-note">
+        Calculatorul este strict matematic și nu estimează sau garantează
+        evoluția acțiunilor Microsoft. Variația reală poate fi pozitivă
+        sau negativă, iar investițiile implică riscul pierderii capitalului.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Contact</div>
+      <h2>Hai să <span class="blue">discutăm</span></h2>
+      <p>
+        Pentru informații suplimentare despre prezentarea Quorum Invest,
+        poți trimite un mesaj folosind formularul de mai jos.
+      </p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="eyebrow">Persoană de contact</div>
+        <h2>Radu Simion Bogdan</h2>
+        <p>Reprezentant de contact – Quorum Invest</p>
+        <p>Subiect: Informații despre Microsoft (MSFT)</p>
+        <p>Completează formularul pentru a transmite o solicitare.</p>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <h3>Trimite o solicitare</h3>
+        <label for="firstName">Prenume</label>
+        <input id="firstName" type="text" placeholder="Prenumele tău" required>
+        <label for="lastName">Nume</label>
+        <input id="lastName" type="text" placeholder="Numele tău" required>
+        <label for="email">Adresă de email</label>
+        <input id="email" type="email" placeholder="nume@email.com" required>
+        <label for="message">Mesaj</label>
+        <textarea id="message" rows="4" placeholder="Scrie mesajul tău..."></textarea>
+        <button class="btn btn-primary" type="submit">Trimite mesajul</button>
+        <p class="stat-note">
+          Formularul deschide aplicația de email a vizitatorului.
+          Mesajele nu sunt stocate automat pe acest site.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="logo">QUORUM <span>INVEST</span></div>
+  <p>
+    Prezentare independentă cu scop informativ. Quorum Invest nu este
+    afiliat, sponsorizat sau aprobat de Microsoft Corporation.
+  </p>
+  <p>
+    Microsoft și produsele sale sunt mărci ale Microsoft Corporation.
+    Acțiunile Microsoft sunt tranzacționate sub simbolul MSFT.
+  </p>
+  <p>
+    Acest site nu reprezintă o ofertă de cumpărare sau vânzare de instrumente
+    financiare și nu constituie consultanță de investiții. Investițiile
+    implică riscuri, inclusiv posibilitatea pierderii capitalului.
+  </p>
+  <p>© 2026 Quorum Invest. Toate drepturile rezervate.</p>
+</footer>
+
+<script>
+const capitalInput = document.getElementById("capitalInput");
+const rateInput = document.getElementById("rateInput");
+const resultValue = document.getElementById("resultValue");
+const difference = document.getElementById("difference");
+
+function calculate() {
+  const capital = Number(capitalInput.value);
+  const rate = Number(rateInput.value);
+
+  if (!Number.isFinite(rate) || rate < -100 || rate > 500) {
+    resultValue.textContent = "Introdu o valoare validă";
+    difference.textContent = "Variația trebuie să fie între -100% și 500%.";
+    return;
+  }
+
+  const result = capital * (1 + rate / 100);
+  const diff = result - capital;
+
+  resultValue.textContent = result.toLocaleString("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 2
+  });
+
+  difference.textContent =
+    "Diferență ipotetică: " +
+    (diff >= 0 ? "+" : "") +
+    diff.toLocaleString("en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 2
+    });
+}
+
+capitalInput.addEventListener("change", calculate);
+rateInput.addEventListener("input", calculate);
+calculate();
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  // Înlocuiește cu adresa ta reală de email.
+  const recipient = "ADRESA_TA_DE_EMAIL";
+
+  if (recipient === "ADRESA_TA_DE_EMAIL") {
+    alert("Înainte de publicare, înlocuiește ADRESA_TA_DE_EMAIL cu adresa ta reală în cod.");
+    return;
+  }
+
+  const first = document.getElementById("firstName").value.trim();
+  const last = document.getElementById("lastName").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  const subject = encodeURIComponent("Solicitare Quorum Invest - Microsoft");
+  const body = encodeURIComponent(
+    "Nume: " + first + " " + last +
+    "\nEmail: " + email +
+    "\nMesaj: " + message
+  );
+
+  window.location.href =
+    "mailto:" + recipient + "?subject=" + subject + "&body=" + body;
+});
+</script>
+
+</body>
+</html>
