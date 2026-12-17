@@ -1,52 +1,527 @@
-```python
-import numpy as np
+import os
 
-# Define your investment amounts
-amounts = [7500, 10000, 15000]
+HTML_CONTENT = """<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinSim — Simulator Interactiv de Portofoliu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: rgba(19, 26, 42, 0.78);
+      --surface-hover: rgba(30, 41, 64, 0.9);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.28);
+      --positive: #34d399;
+      --negative: #f87171;
+      --radius: 16px;
+    }
 
-# Define a target return rate for the investment projects
-target_return_rate = 0.40  # 40%
+    [data-theme="high-contrast"] {
+      --bg: #000000;
+      --surface: #111111;
+      --surface-hover: #222222;
+      --border: #ffffff;
+      --text: #ffffff;
+      --muted: #e2e8f0;
+      --accent: #facc15;
+      --accent-glow: rgba(250, 204, 21, 0.35);
+      --positive: #4ade80;
+      --negative: #ff6b6b;
+    }
 
-# Define a risk and potential loss rate for the investment projects
-risk_rate = 0.10  # 10%
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-# Define a function to calculate the potential ROI
-def calculate_ROI(amount, return_rate, risk_rate):
-    potential_profit = amount * return_rate
-    potential_loss = amount * risk_rate
-    return potential_profit, potential_loss
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(99, 102, 241, 0.14), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      line-height: 1.5;
+    }
 
-# Loop through the amounts and calculate the ROI
-for amount in amounts:
-    profit_potential, loss_potential = calculate_ROI(amount, target_return_rate, risk_rate)
-    print(f"Amount: ${amount}, Potential Profit: ${profit_potential:.2f}, Risk of Loss: ${loss_potential:.2f}")
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
 
-# Print investment suggestions
-print("\nInvestment Suggestions:")
-if calculate_ROI(amounts[0], target_return_rate, risk_rate)[0] > 0:
-    print("Invest $7,500 for a potential profit of ${:.2f} with a risk of loss of ${:.2f} at a 40% annual return rate.".format(calculate_ROI(amounts[0], target_return_rate, risk_rate)[0], calculate_ROI(amounts[0], target_return_rate, risk_rate)[1]))
-if calculate_ROI(amounts[1], target_return_rate, risk_rate)[0] > 0:
-    print("Invest $10,000 for a potential profit of ${:.2f} with a risk of loss of ${:.2f} at a 40% annual return rate.".format(calculate_ROI(amounts[1], target_return_rate, risk_rate)[0], calculate_ROI(amounts[1], target_return_rate, risk_rate)[1]))
-if calculate_ROI(amounts[2], target_return_rate, risk_rate)[0] > 0:
-    print("Invest $15,000 for a potential profit of ${:.2f} with a risk of loss of ${:.2f} at a 40% annual return rate.".format(calculate_ROI(amounts[2], target_return_rate, risk_rate)[0], calculate_ROI(amounts[2], target_return_rate, risk_rate)[1]))
+    .app {
+      width: 100%;
+      max-width: 960px;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
 
-# Optional: Create a visualization of the potential returns
-import matplotlib.pyplot as plt
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
 
-# Data for the bar chart
-labels = ["7500", "10000", "15000"]
-roi_profits = [calculate_ROI(amount, target_return_rate, risk_rate)[0] for amount in amounts]
-roi_losses = [calculate_ROI(amount, target_return_rate, risk_rate)[1] for amount in amounts]
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-# Create a bar chart for profits
-plt.bar(labels, roi_profits, color='blue', label='Potential Profit')
-# Create a bar chart for losses
-plt.bar(labels, roi_losses, color='red', label='Potential Loss', alpha=0.5, edgecolor='black')
+    .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #6366f1);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: #0b0f19;
+    }
 
-plt.xlabel("Investment Amounts (USD)")
-plt.ylabel("Potential Profit/Loss (USD)")
-plt.title("Potential Return on Investment (ROI) for Different Investment Amounts")
-plt.ylim(0, max(max(roi_profits), max(roi_losses))*1.2) # Add some padding to the top of the chart
-plt.legend()
-plt.show()
-```
+    h1 { font-size: 1.15rem; font-weight: 700; }
+    .subtitle { font-size: 0.8rem; color: var(--muted); }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover { background: var(--surface-hover); border-color: var(--accent); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 780px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .panel-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tiers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tier-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      color: var(--text);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .tier-btn:hover { background: var(--surface-hover); transform: translateY(-1px); }
+
+    .tier-btn.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    .tier-amount { font-size: 1.05rem; font-weight: 700; display: block; }
+    .tier-label { font-size: 0.72rem; color: var(--muted); }
+
+    .control-group { margin-bottom: 14px; }
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-label { font-size: 0.75rem; color: var(--muted); }
+    .stat-value { font-size: 1.3rem; font-weight: 700; margin-top: 2px; }
+    .positive { color: var(--positive); }
+    .negative { color: var(--negative); }
+
+    .chart-wrap {
+      height: 150px;
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      padding: 12px 6px 4px;
+      border-top: 1px solid var(--border);
+    }
+
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bar {
+      width: 100%;
+      max-width: 56px;
+      background: linear-gradient(180deg, var(--accent), #6366f1);
+      border-radius: 8px 8px 4px 4px;
+      transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      min-height: 8px;
+    }
+
+    .bar-label { font-size: 0.72rem; color: var(--muted); }
+
+    .shortcuts-bar {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    kbd {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-family: inherit;
+      font-size: 0.7rem;
+      color: var(--text);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 400px;
+      width: 100%;
+      padding: 20px;
+    }
+
+    .modal h2 { font-size: 1rem; margin-bottom: 12px; }
+    .modal ul { list-style: none; display: grid; gap: 8px; font-size: 0.85rem; }
+    .modal li { display: flex; justify-content: space-between; }
+
+    .disclaimer {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="app" aria-label="Simulator interactiv de investiții">
+    <header class="header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">F</div>
+        <div>
+          <h1>FinSim Studio</h1>
+          <p class="subtitle">Dashboard educațional cu date fictive (Demo GitHub Pages)</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="contrastBtn" type="button" aria-pressed="false" title="Comută contrastul (T)">
+          Contrast <kbd>T</kbd>
+        </button>
+        <button class="btn" id="resetBtn" type="button" title="Resetează valorile (R)">
+          Reset <kbd>R</kbd>
+        </button>
+        <button class="btn" id="helpBtn" type="button" aria-haspopup="dialog" title="Shortcut-uri (?)">
+          Ajutor <kbd>?</kbd>
+        </button>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="panel">
+        <div class="panel-title">
+          <span>1. Sumă de start (Demo)</span>
+          <span>Taste: <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span>
+        </div>
+
+        <div class="tiers" role="group" aria-label="Pachete de simulare">
+          <button class="tier-btn active" type="button" data-amount="5000">
+            <span class="tier-amount">$5,000</span>
+            <span class="tier-label">Starter</span>
+          </button>
+          <button class="tier-btn" type="button" data-amount="12500">
+            <span class="tier-amount">$12,500</span>
+            <span class="tier-label">Growth</span>
+          </button>
+          <button class="tier-btn" type="button" data-amount="25000">
+            <span class="tier-amount">$25,000</span>
+            <span class="tier-label">Pro</span>
+          </button>
+        </div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <label for="rateRange">Scenariu anual estimat (fictiv)</label>
+            <strong id="rateLabel">+8.0%</strong>
+          </div>
+          <input id="rateRange" type="range" min="-15" max="25" step="0.5" value="8" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <label for="monthsRange">Orizont de simulare</label>
+            <strong id="monthsLabel">3 luni</strong>
+          </div>
+          <input id="monthsRange" type="range" min="1" max="12" step="1" value="3" />
+        </div>
+      </div>
+
+      <div class="panel" aria-live="polite">
+        <div class="panel-title">
+          <span>2. Proiecție simulată</span>
+          <span id="scenarioTag">Neutru-Pozitiv</span>
+        </div>
+
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-label">Valoare finală estimată</div>
+            <div class="stat-value" id="finalValue">$5,100</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Variație netă</div>
+            <div class="stat-value positive" id="netChange">+$100</div>
+          </div>
+        </div>
+
+        <div class="chart-wrap" id="chart" role="img" aria-label="Grafic evoluție lunară simulată"></div>
+      </div>
+    </section>
+
+    <footer class="shortcuts-bar">
+      <div class="disclaimer">
+        Notă: Proiect pur educațional cu date fictive. Nu reprezintă o ofertă financiară reală.
+      </div>
+      <div>
+        <kbd>1</kbd>-<kbd>3</kbd> sume · <kbd>T</kbd> contrast · <kbd>R</kbd> reset · <kbd>?</kbd> ghid
+      </div>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h2 id="modalTitle">Shortcut-uri din tastatură</h2>
+      <ul>
+        <li><span>Selectează pachetul Starter ($5,000)</span><kbd>1</kbd></li>
+        <li><span>Selectează pachetul Growth ($12,500)</span><kbd>2</kbd></li>
+        <li><span>Selectează pachetul Pro ($25,000)</span><kbd>3</kbd></li>
+        <li><span>Activează modul High Contrast</span><kbd>T</kbd></li>
+        <li><span>Resetează simularea</span><kbd>R</kbd></li>
+        <li><span>Deschide / închide acest meniu</span><kbd>?</kbd> / <kbd>Esc</kbd></li>
+      </ul>
+      <button class="btn" id="closeModal" type="button" style="margin-top: 14px; width: 100%;">Închide</button>
+    </div>
+  </div>
+
+  <script>
+    let amount = 5000;
+    const rateRange = document.getElementById('rateRange');
+    const monthsRange = document.getElementById('monthsRange');
+    const rateLabel = document.getElementById('rateLabel');
+    const monthsLabel = document.getElementById('monthsLabel');
+    const finalValue = document.getElementById('finalValue');
+    const netChange = document.getElementById('netChange');
+    const scenarioTag = document.getElementById('scenarioTag');
+    const chart = document.getElementById('chart');
+    const tierBtns = Array.from(document.querySelectorAll('.tier-btn'));
+    const contrastBtn = document.getElementById('contrastBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const helpBtn = document.getElementById('helpBtn');
+    const modal = document.getElementById('modal');
+    const closeModal = document.getElementById('closeModal');
+
+    const fmt = (n) => new Intl.NumberFormat('en-US', {
+      style: 'currency', currency: 'USD', maximumFractionDigits: 0
+    }).format(n);
+
+    function render() {
+      const annualRate = parseFloat(rateRange.value) / 100;
+      const months = parseInt(monthsRange.value, 10);
+      const monthlyRate = annualRate / 12;
+
+      rateLabel.textContent = `${annualRate >= 0 ? '+' : ''}${(annualRate * 100).toFixed(1)}%`;
+      monthsLabel.textContent = `${months} ${months === 1 ? 'lună' : 'luni'}`;
+
+      const points = [];
+      let current = amount;
+      for (let i = 1; i <= months; i++) {
+        current = current * (1 + monthlyRate);
+        points.push({ label: `L${i}`, value: current });
+      }
+
+      const end = points[points.length - 1].value;
+      const diff = end - amount;
+
+      finalValue.textContent = fmt(end);
+      netChange.textContent = `${diff >= 0 ? '+' : ''}${fmt(diff)}`;
+      netChange.className = `stat-value ${diff >= 0 ? 'positive' : 'negative'}`;
+      scenarioTag.textContent = diff > 0 ? 'Creștere' : (diff < 0 ? 'Scădere' : 'Stabil');
+
+      const minVal = Math.min(...points.map(p => p.value), amount) * 0.96;
+      const maxVal = Math.max(...points.map(p => p.value), amount) * 1.02;
+      const span = Math.max(maxVal - minVal, 1);
+
+      chart.innerHTML = points.map(p => {
+        const pct = Math.max(12, ((p.value - minVal) / span) * 100);
+        return `
+          <div class="bar-col" title="${p.label}: ${fmt(p.value)}">
+            <div class="bar" style="height: ${pct}%"></div>
+            <span class="bar-label">${p.label}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setTier(index) {
+      const btn = tierBtns[index];
+      if (!btn) return;
+      tierBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      amount = Number(btn.dataset.amount);
+      render();
+    }
+
+    function toggleContrast() {
+      const isHC = document.body.getAttribute('data-theme') === 'high-contrast';
+      if (isHC) {
+        document.body.removeAttribute('data-theme');
+        contrastBtn.setAttribute('aria-pressed', 'false');
+      } else {
+        document.body.setAttribute('data-theme', 'high-contrast');
+        contrastBtn.setAttribute('aria-pressed', 'true');
+      }
+    }
+
+    function resetAll() {
+      setTier(0);
+      rateRange.value = 8;
+      monthsRange.value = 3;
+      render();
+    }
+
+    tierBtns.forEach((btn, idx) => btn.addEventListener('click', () => setTier(idx)));
+    rateRange.addEventListener('input', render);
+    monthsRange.addEventListener('input', render);
+    contrastBtn.addEventListener('click', toggleContrast);
+    resetBtn.addEventListener('click', resetAll);
+    helpBtn.addEventListener('click', () => modal.classList.add('open'));
+    closeModal.addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      if (e.key === '1') setTier(0);
+      else if (e.key === '2') setTier(1);
+      else if (e.key === '3') setTier(2);
+      else if (e.key.toLowerCase() === 't') toggleContrast();
+      else if (e.key.toLowerCase() === 'r') resetAll();
+      else if (e.key === '?') modal.classList.toggle('open');
+      else if (e.key === 'Escape') modal.classList.remove('open');
+    });
+
+    render();
+  </script>
+</body>
+</html>
+"""
+
+def main():
+    output_file = "index.html"
+    with open(output_file, "w", encoding="utf-8") as f:
+        f.write(HTML_CONTENT)
+    print(f"Gata! Fișierul '{output_file}' a fost generat în: {os.path.abspath(output_file)}")
+
+if __name__ == "__main__":
+    main()
