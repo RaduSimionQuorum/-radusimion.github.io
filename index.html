@@ -5,9 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071426">
-<meta name="description" content="Quorum Invest - prezentare informativă și simulări ipotetice de investiții.">
-<title>Quorum Invest | Investment Research</title>
-
+<title>Quorum Invest | Investment Opportunities</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -277,7 +275,7 @@ section { padding:95px 0; }
   font-size:14px;
 }
 
-/* SECTION CAPITAL - DESIGN PREMIUM */
+/* INVESTMENT PRESENTATION */
 
 .investment-section {
   position:relative;
@@ -312,9 +310,7 @@ section { padding:95px 0; }
   margin:0 auto 20px;
 }
 
-.investment-intro p {
-  color:var(--muted);
-}
+.investment-intro p { color:var(--muted); }
 
 .plans {
   display:grid;
@@ -330,7 +326,6 @@ section { padding:95px 0; }
   border-radius:13px;
   padding:34px 26px;
   text-align:center;
-  overflow:hidden;
   transition:.3s;
 }
 
@@ -346,7 +341,9 @@ section { padding:95px 0; }
   transform:scale(1.035);
 }
 
-.plan.featured:hover { transform:scale(1.035) translateY(-8px); }
+.plan.featured:hover {
+  transform:scale(1.035) translateY(-8px);
+}
 
 .plan-badge {
   display:inline-block;
@@ -430,9 +427,7 @@ section { padding:95px 0; }
   font-size:11px;
 }
 
-.plan-final {
-  margin-bottom:23px;
-}
+.plan-final { margin-bottom:23px; }
 
 .plan-final small {
   display:block;
@@ -453,7 +448,7 @@ section { padding:95px 0; }
 .scenario-note {
   max-width:850px;
   margin:35px auto 0;
-  padding:20px;
+  padding:17px 20px;
   background:rgba(255,255,255,.035);
   border:1px solid var(--line);
   border-radius:8px;
@@ -461,46 +456,6 @@ section { padding:95px 0; }
   font-size:12px;
   text-align:center;
 }
-
-.comparison {
-  margin-top:55px;
-}
-
-.comparison h3 {
-  font-family:'Playfair Display',serif;
-  font-size:27px;
-  text-align:center;
-  margin-bottom:25px;
-}
-
-.comparison-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
-}
-
-.comparison-card {
-  background:#09182b;
-  border:1px solid var(--line);
-  padding:22px;
-  border-radius:8px;
-  text-align:center;
-}
-
-.comparison-card small {
-  color:var(--muted);
-  display:block;
-}
-
-.comparison-card strong {
-  display:block;
-  font-size:25px;
-  margin:9px 0;
-}
-
-.loss { color:#f08d8d; }
-.neutral { color:white; }
-.gain { color:var(--gold2); }
 
 /* CALCULATOR */
 
@@ -619,7 +574,6 @@ footer {
   .plan.featured,.plan.featured:hover { transform:none; }
   .gallery { grid-template-columns:1fr 1fr; }
   .gallery-item:first-child { grid-column:span 2; }
-  .comparison-grid { grid-template-columns:1fr; }
 }
 
 @media(max-width:600px) {
@@ -773,189 +727,150 @@ footer {
         <p>Activitățile de apărare și servicii oferă expunere la segmente diferite de piață.</p>
       </article>
     </div>
-
-    <p class="risk-note">
-      Riscuri de luat în calcul: întârzieri de producție și certificare,
-      probleme de calitate, datorii, pierderi operaționale,
-      concurență și volatilitatea prețului acțiunilor.
-    </p>
   </div>
 </section>
-
-<!-- CAPITAL SCENARIOS -->
 
 <section class="investment-section" id="investitii">
   <div class="container investment-content">
 
     <div class="investment-intro">
       <div class="section-heading">
-        <div class="eyebrow">Capital Scenarios</div>
-        <h2>Alege scenariul de <span class="gold">capital.</span></h2>
+        <div class="eyebrow">Capital Overview</div>
+        <h2>Descoperă oportunitățile de <span class="gold">capital.</span></h2>
         <p>
-          Trei exemple de capital inițial pentru simulări financiare.
-          Explorează diferențele dintre sume și rezultatele matematice
-          posibile în scenariile prezentate.
+          Trei niveluri de capital pentru explorarea
+          diferitelor valori de investiție.
         </p>
       </div>
     </div>
 
     <div class="plans">
 
-      <!-- PLAN 1 -->
       <article class="plan">
-        <div class="plan-badge">Starter Scenario</div>
-        <div class="plan-label">Capital inițial</div>
+        <div class="plan-badge">Starter</div>
+        <div class="plan-label">Capital prezentat</div>
         <div class="plan-amount">$7,500</div>
-        <div class="plan-subtitle">Scenariu de capital</div>
+        <div class="plan-subtitle">Nivel de capital inițial</div>
 
         <div class="plan-divider"></div>
 
         <div class="plan-detail">
-          <span>Capital inițial</span>
+          <span>Capital de pornire</span>
           <strong>$7,500</strong>
         </div>
         <div class="plan-detail">
-          <span>Perioadă simulată</span>
+          <span>Perioada afișată</span>
           <strong>3 luni</strong>
         </div>
         <div class="plan-detail">
-          <span>Scenariu ipotetic</span>
-          <strong>+40%</strong>
+          <span>Procent folosit în calcul</span>
+          <strong>40%</strong>
         </div>
 
         <div class="plan-gain">
-          <small>Creștere ipotetică în scenariul +40%</small>
+          <small>Diferență calculată la +40%</small>
           <strong>+$3,000</strong>
-          <span>Diferență matematică față de capitalul inițial</span>
+          <span>Rezultat al calculului procentual</span>
         </div>
 
         <div class="plan-final">
-          <small>Valoare finală ipotetică</small>
+          <small>Valoare rezultată din calcul</small>
           <strong>$10,500</strong>
         </div>
 
-        <a href="#calculator" class="btn">Explorează simularea</a>
+        <a href="#calculator" class="btn">Calculează suma</a>
       </article>
 
-      <!-- PLAN 2 -->
       <article class="plan featured">
-        <div class="plan-badge">Advanced Scenario</div>
-        <div class="plan-label">Capital inițial</div>
+        <div class="plan-badge">Advanced</div>
+        <div class="plan-label">Capital prezentat</div>
         <div class="plan-amount">$10,000</div>
-        <div class="plan-subtitle">Scenariu intermediar de capital</div>
+        <div class="plan-subtitle">Nivel intermediar de capital</div>
 
         <div class="plan-divider"></div>
 
         <div class="plan-detail">
-          <span>Capital inițial</span>
+          <span>Capital de pornire</span>
           <strong>$10,000</strong>
         </div>
         <div class="plan-detail">
-          <span>Perioadă simulată</span>
+          <span>Perioada afișată</span>
           <strong>3 luni</strong>
         </div>
         <div class="plan-detail">
-          <span>Scenariu ipotetic</span>
-          <strong>+40%</strong>
+          <span>Procent folosit în calcul</span>
+          <strong>40%</strong>
         </div>
 
         <div class="plan-gain">
-          <small>Creștere ipotetică în scenariul +40%</small>
+          <small>Diferență calculată la +40%</small>
           <strong>+$4,000</strong>
-          <span>Diferență matematică față de capitalul inițial</span>
+          <span>Rezultat al calculului procentual</span>
         </div>
 
         <div class="plan-final">
-          <small>Valoare finală ipotetică</small>
+          <small>Valoare rezultată din calcul</small>
           <strong>$14,000</strong>
         </div>
 
-        <a href="#calculator" class="btn">Explorează simularea</a>
+        <a href="#calculator" class="btn">Calculează suma</a>
       </article>
 
-      <!-- PLAN 3 -->
       <article class="plan">
-        <div class="plan-badge">Premium Scenario</div>
-        <div class="plan-label">Capital inițial</div>
+        <div class="plan-badge">Premium</div>
+        <div class="plan-label">Capital prezentat</div>
         <div class="plan-amount">$15,000</div>
-        <div class="plan-subtitle">Scenariu extins de capital</div>
+        <div class="plan-subtitle">Nivel extins de capital</div>
 
         <div class="plan-divider"></div>
 
         <div class="plan-detail">
-          <span>Capital inițial</span>
+          <span>Capital de pornire</span>
           <strong>$15,000</strong>
         </div>
         <div class="plan-detail">
-          <span>Perioadă simulată</span>
+          <span>Perioada afișată</span>
           <strong>3 luni</strong>
         </div>
         <div class="plan-detail">
-          <span>Scenariu ipotetic</span>
-          <strong>+40%</strong>
+          <span>Procent folosit în calcul</span>
+          <strong>40%</strong>
         </div>
 
         <div class="plan-gain">
-          <small>Creștere ipotetică în scenariul +40%</small>
+          <small>Diferență calculată la +40%</small>
           <strong>+$6,000</strong>
-          <span>Diferență matematică față de capitalul inițial</span>
+          <span>Rezultat al calculului procentual</span>
         </div>
 
         <div class="plan-final">
-          <small>Valoare finală ipotetică</small>
+          <small>Valoare rezultată din calcul</small>
           <strong>$21,000</strong>
         </div>
 
-        <a href="#calculator" class="btn">Explorează simularea</a>
+        <a href="#calculator" class="btn">Calculează suma</a>
       </article>
 
     </div>
 
     <div class="scenario-note">
-      <strong class="gold">Notă importantă:</strong>
-      valorile de mai sus sunt calcule ipotetice la un randament
-      presupus de +40%, nu randamente estimate, promise sau garantate.
-      Nu reprezintă oferte de investiții sau pachete de administrare.
-      Investiția reală poate produce pierderi.
-    </div>
-
-    <div class="comparison">
-      <h3>Înțelege și scenariul negativ</h3>
-
-      <div class="comparison-grid">
-        <div class="comparison-card">
-          <small>Scenariu ipotetic -20%</small>
-          <strong class="loss">-$1,500</strong>
-          <small>La un capital de $7,500</small>
-        </div>
-
-        <div class="comparison-card">
-          <small>Scenariu ipotetic 0%</small>
-          <strong class="neutral">$10,000</strong>
-          <small>Valoarea capitalului de $10,000 rămâne neschimbată</small>
-        </div>
-
-        <div class="comparison-card">
-          <small>Scenariu ipotetic +40%</small>
-          <strong class="gain">+$6,000</strong>
-          <small>La un capital de $15,000</small>
-        </div>
-      </div>
+      Valorile reprezintă exemple de calcul folosind un procent
+      de 40% pe o perioadă de trei luni. Acest procent nu este
+      un randament realizat sau garantat. Rezultatele reale pot
+      fi diferite.
     </div>
 
   </div>
 </section>
 
-<!-- CALCULATOR -->
-
 <section id="calculator">
   <div class="container">
     <div class="section-heading">
-      <div class="eyebrow">Financial Simulator</div>
-      <h2>Calculator de <span class="gold">scenarii.</span></h2>
+      <div class="eyebrow">Financial Calculator</div>
+      <h2>Calculator de <span class="gold">capital.</span></h2>
       <p>
-        Modifică suma și procentul pentru a vedea cum se schimbă
-        rezultatul matematic al simulării.
+        Selectează suma și procentul pentru a calcula
+        valoarea rezultată.
       </p>
     </div>
 
@@ -970,27 +885,24 @@ footer {
       </div>
 
       <div class="field">
-        <label for="returnRate">Scenariu de randament pentru 3 luni (%)</label>
+        <label for="returnRate">Procent pentru calcul (%)</label>
         <input id="returnRate" type="number" value="40" min="-100" max="100" step="1">
       </div>
 
       <div class="result" aria-live="polite">
-        <small>Valoare finală ipotetică</small>
+        <small>Valoare rezultată din calcul</small>
         <strong id="finalValue">$10,500.00</strong>
-        <small id="profitValue">Rezultat ipotetic: +$3,000.00</small>
+        <small id="profitValue">Diferență calculată: +$3,000.00</small>
       </div>
 
       <p class="risk-note">
-        Calculatorul este exclusiv ilustrativ. Procentul introdus
-        nu este o estimare, promisiune sau garanție. Investițiile
-        în acțiuni pot genera pierderi, inclusiv pierderea întregului
-        capital investit. Nu sunt incluse comisioane, taxe sau efecte valutare.
+        Exemplu de calcul matematic. Procentul nu reprezintă
+        o estimare sau garanție de randament. Investițiile
+        în acțiuni pot genera pierderi.
       </p>
     </div>
   </div>
 </section>
-
-<!-- CONTACT -->
 
 <section class="contact-section" id="contact">
   <div class="container">
@@ -1045,10 +957,8 @@ footer {
       Quorum Invest este prezentat aici ca un proiect informativ.
       Acest site nu reprezintă o ofertă de cumpărare sau vânzare
       de instrumente financiare, consultanță financiară personalizată
-      sau o promisiune de randament. Scenariile calculatorului sunt
-      ipotetice. Investițiile implică riscuri și poți pierde o parte
-      sau întregul capital. Quorum Invest nu este afiliat, sponsorizat
-      sau aprobat de The Boeing Company.
+      sau o promisiune de randament. Quorum Invest nu este afiliat,
+      sponsorizat sau aprobat de The Boeing Company.
     </p>
   </div>
 </footer>
@@ -1080,7 +990,7 @@ function calculate() {
   const sign = profit >= 0 ? "+" : "";
 
   profitValue.textContent =
-    "Rezultat ipotetic: " + sign +
+    "Diferență calculată: " + sign +
     profit.toLocaleString("en-US", {
       style:"currency",
       currency:"USD"
