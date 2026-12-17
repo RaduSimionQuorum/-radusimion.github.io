@@ -1,476 +1,52 @@
+```python
+import numpy as np
 
-<!DOCTYPE html>
-<html lang="ro">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quorum Invest | SpaceX & Tesla</title>
-<meta name="description" content="Quorum Invest – prezentare demonstrativă a unui proiect de investiții tematice SpaceX și Tesla.">
-<style>
-:root{
-  --bg:#080b10;
-  --panel:#111722;
-  --panel2:#151e2b;
-  --text:#f4f6fa;
-  --muted:#a8b2c2;
-  --gold:#d8b46a;
-  --line:rgba(255,255,255,.11);
-  --green:#7bd6a4;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
-  line-height:1.6;
-}
-a{color:inherit;text-decoration:none}
-button,input,select,textarea{font:inherit}
-.container{width:min(1160px,92%);margin:auto}
-header{
-  position:sticky;top:0;z-index:20;
-  background:rgba(8,11,16,.94);
-  backdrop-filter:blur(15px);
-  border-bottom:1px solid var(--line);
-}
-.nav{
-  min-height:74px;display:flex;align-items:center;
-  justify-content:space-between;gap:20px;
-}
-.logo{font-size:21px;font-weight:900;letter-spacing:2px}
-.logo span{color:var(--gold)}
-nav{display:flex;gap:23px;flex-wrap:wrap}
-nav a{font-size:13px;color:var(--muted)}
-nav a:hover{color:var(--gold)}
-.hero{
-  padding:105px 0 85px;
-  background:
-  linear-gradient(90deg,rgba(8,11,16,.98),rgba(8,11,16,.78)),
-  radial-gradient(circle at 80% 30%,#25384b,transparent 45%);
-  border-bottom:1px solid var(--line);
-}
-.eyebrow{
-  color:var(--gold);font-size:12px;
-  letter-spacing:3px;text-transform:uppercase;font-weight:bold;
-}
-h1{font-size:clamp(39px,6vw,72px);line-height:1.05;margin:18px 0}
-.hero p{max-width:720px;color:var(--muted);font-size:18px}
-.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
-.btn{
-  display:inline-block;padding:14px 22px;border-radius:5px;
-  font-weight:bold;border:1px solid var(--gold);
-  cursor:pointer;
-}
-.btn.primary{background:var(--gold);color:#101010}
-.btn.secondary{color:var(--gold)}
-.notice{
-  margin-top:28px;padding:13px 16px;
-  border:1px solid rgba(216,180,106,.35);
-  background:rgba(216,180,106,.07);
-  color:#e7d4ae;font-size:12px;border-radius:5px;
-}
-.metrics{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:14px;margin-top:40px;
-}
-.metric{
-  background:rgba(255,255,255,.045);
-  border:1px solid var(--line);
-  padding:20px;border-radius:8px;
-}
-.metric strong{display:block;color:var(--gold);font-size:27px}
-.metric span{font-size:12px;color:var(--muted)}
-section{padding:80px 0;border-bottom:1px solid var(--line)}
-.section-head{max-width:760px;margin-bottom:35px}
-.section-head h2{font-size:clamp(29px,4vw,43px);margin:8px 0}
-.section-head p{color:var(--muted)}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{
-  background:linear-gradient(145deg,var(--panel2),var(--panel));
-  border:1px solid var(--line);border-radius:10px;padding:25px;
-}
-.card.featured{border-color:var(--gold);position:relative}
-.tag{
-  display:inline-block;color:var(--gold);font-size:11px;
-  letter-spacing:1px;text-transform:uppercase;font-weight:bold;
-}
-.price{font-size:34px;font-weight:900;margin:12px 0}
-.card p,.card li{color:var(--muted);font-size:14px}
-.card ul{padding-left:19px}
-.profit{color:var(--green);font-size:25px;font-weight:bold}
-.small{font-size:11px;color:var(--muted)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.company{
-  min-height:260px;display:flex;flex-direction:column;
-  justify-content:flex-end;
-  background:linear-gradient(145deg,#172536,#0d121b);
-}
-.company h3{font-size:28px;margin:0}
-.company p{color:var(--muted)}
-.calculator{max-width:720px}
-.calculator label{display:block;margin:15px 0 6px;color:var(--muted)}
-input,select,textarea{
-  width:100%;padding:14px;background:#0b111a;
-  border:1px solid var(--line);border-radius:5px;color:white;
-}
-.result{
-  margin-top:20px;padding:22px;border:1px solid var(--gold);
-  border-radius:8px;background:rgba(216,180,106,.06);
-}
-.result strong{font-size:29px;color:var(--green)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.tab{
-  padding:10px 15px;background:var(--panel);
-  border:1px solid var(--line);color:white;cursor:pointer;border-radius:5px;
-}
-.tab.active{border-color:var(--gold);color:var(--gold)}
-.chapter{display:none}
-.chapter.active{display:block}
-footer{padding:40px 0;color:var(--muted);font-size:12px}
-footer strong{color:var(--text)}
-@media(max-width:800px){
-  nav{display:none}
-  .metrics{grid-template-columns:repeat(2,1fr)}
-  .grid3,.two{grid-template-columns:1fr}
-  .hero{padding:75px 0}
-}
-@media(max-width:420px){
-  .metrics{grid-template-columns:1fr 1fr}
-  .metric strong{font-size:22px}
-}
-</style>
-</head>
-<body>
+# Define your investment amounts
+amounts = [7500, 10000, 15000]
 
-<header>
-  <div class="container nav">
-    <a class="logo" href="#top">QUORUM <span>INVEST</span></a>
-    <nav>
-      <a href="#proiect">PROIECT</a>
-      <a href="#companii">COMPANII</a>
-      <a href="#pachete">PACHETE</a>
-      <a href="#calculator">CALCULATOR</a>
-      <a href="#documentatie">DOCUMENTAȚIE</a>
-      <a href="#contact">CONTACT</a>
-    </nav>
-  </div>
-</header>
+# Define a target return rate for the investment projects
+target_return_rate = 0.40  # 40%
 
-<main id="top">
-<section class="hero">
-  <div class="container">
-    <div class="eyebrow">QUORUM INVEST · PROIECT TEMATIC</div>
-    <h1>SPACE &<br><span style="color:var(--gold)">MOBILITY</span></h1>
-    <p>
-      O prezentare premium a unui proiect tematic care urmărește
-      evoluția sectorului aerospațial și a mobilității electrice,
-      cu referințe la SpaceX și Tesla.
-    </p>
-    <div class="actions">
-      <a class="btn primary" href="#pachete">DESCOPERĂ PACHETELE</a>
-      <a class="btn secondary" href="#contact">SOLICITĂ INFORMAȚII</a>
-    </div>
+# Define a risk and potential loss rate for the investment projects
+risk_rate = 0.10  # 10%
 
-    <div class="notice">
-      PREZENTARE DEMONSTRATIVĂ – valorile de randament și profit de mai jos
-      sunt exemple matematice pentru testarea paginii. Nu reprezintă o ofertă
-      financiară verificată, un randament realizat sau garantat.
-    </div>
+# Define a function to calculate the potential ROI
+def calculate_ROI(amount, return_rate, risk_rate):
+    potential_profit = amount * return_rate
+    potential_loss = amount * risk_rate
+    return potential_profit, potential_loss
 
-    <div class="metrics">
-      <div class="metric"><strong>90 zile</strong><span>Perioadă ilustrativă</span></div>
-      <div class="metric"><strong>40–100%</strong><span>Interval demonstrativ</span></div>
-      <div class="metric"><strong>3</strong><span>Pachete prezentate</span></div>
-      <div class="metric"><strong>2</strong><span>Companii analizate</span></div>
-    </div>
-  </div>
-</section>
+# Loop through the amounts and calculate the ROI
+for amount in amounts:
+    profit_potential, loss_potential = calculate_ROI(amount, target_return_rate, risk_rate)
+    print(f"Amount: ${amount}, Potential Profit: ${profit_potential:.2f}, Risk of Loss: ${loss_potential:.2f}")
 
-<section id="proiect">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow">01 / CONCEPT</div>
-      <h2>Structura proiectului</h2>
-      <p>
-        Proiectul prezintă două domenii tehnologice cu vizibilitate
-        internațională: explorarea spațială și transportul electric.
-      </p>
-    </div>
-    <div class="grid3">
-      <article class="card">
-        <span class="tag">DIRECȚIA 01</span>
-        <h3>Aerospațial</h3>
-        <p>Rachete reutilizabile, infrastructură orbitală și servicii spațiale.</p>
-      </article>
-      <article class="card">
-        <span class="tag">DIRECȚIA 02</span>
-        <h3>Mobilitate electrică</h3>
-        <p>Vehicule electrice, baterii, software și infrastructură energetică.</p>
-      </article>
-      <article class="card">
-        <span class="tag">DIRECȚIA 03</span>
-        <h3>Tehnologie</h3>
-        <p>Automatizare, inteligență artificială și noi modele industriale.</p>
-      </article>
-    </div>
-  </div>
-</section>
+# Print investment suggestions
+print("\nInvestment Suggestions:")
+if calculate_ROI(amounts[0], target_return_rate, risk_rate)[0] > 0:
+    print("Invest $7,500 for a potential profit of ${:.2f} with a risk of loss of ${:.2f} at a 40% annual return rate.".format(calculate_ROI(amounts[0], target_return_rate, risk_rate)[0], calculate_ROI(amounts[0], target_return_rate, risk_rate)[1]))
+if calculate_ROI(amounts[1], target_return_rate, risk_rate)[0] > 0:
+    print("Invest $10,000 for a potential profit of ${:.2f} with a risk of loss of ${:.2f} at a 40% annual return rate.".format(calculate_ROI(amounts[1], target_return_rate, risk_rate)[0], calculate_ROI(amounts[1], target_return_rate, risk_rate)[1]))
+if calculate_ROI(amounts[2], target_return_rate, risk_rate)[0] > 0:
+    print("Invest $15,000 for a potential profit of ${:.2f} with a risk of loss of ${:.2f} at a 40% annual return rate.".format(calculate_ROI(amounts[2], target_return_rate, risk_rate)[0], calculate_ROI(amounts[2], target_return_rate, risk_rate)[1]))
 
-<section id="companii">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow">02 / COMPANII</div>
-      <h2>Companii de referință</h2>
-      <p>Prezentare informativă. Menționarea companiilor nu implică parteneriat sau aprobare din partea acestora.</p>
-    </div>
-    <div class="two">
-      <article class="card company">
-        <span class="tag">AEROSPAȚIAL</span>
-        <h3>SpaceX</h3>
-        <p>
-          Companie privată din domeniul transportului spațial,
-          lansărilor orbitale și infrastructurii de comunicații prin satelit.
-        </p>
-        <a class="btn secondary" href="https://www.spacex.com/" target="_blank" rel="noopener">SITE OFICIAL</a>
-      </article>
-      <article class="card company">
-        <span class="tag">MOBILITATE & ENERGIE</span>
-        <h3>Tesla</h3>
-        <p>
-          Producător de vehicule electrice și soluții de stocare
-          a energiei și infrastructură de încărcare.
-        </p>
-        <a class="btn secondary" href="https://www.tesla.com/" target="_blank" rel="noopener">SITE OFICIAL</a>
-      </article>
-    </div>
-  </div>
-</section>
+# Optional: Create a visualization of the potential returns
+import matplotlib.pyplot as plt
 
-<section id="pachete">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow">03 / PACHETE</div>
-      <h2>Structura capitalului</h2>
-      <p>
-        Exemple demonstrative de capital și rezultate matematice pentru
-        un interval de 90 de zile.
-      </p>
-    </div>
+# Data for the bar chart
+labels = ["7500", "10000", "15000"]
+roi_profits = [calculate_ROI(amount, target_return_rate, risk_rate)[0] for amount in amounts]
+roi_losses = [calculate_ROI(amount, target_return_rate, risk_rate)[1] for amount in amounts]
 
-    <div class="grid3">
-      <article class="card">
-        <span class="tag">START</span>
-        <div class="price">7.500 €</div>
-        <p>Capital de referință</p>
-        <div class="profit">+3.000 €</div>
-        <p>Exemplu de profit la 40%</p>
-        <hr style="border-color:var(--line)">
-        <p>Total ilustrativ: <strong>10.500 €</strong></p>
-        <p class="small">Exemplu demonstrativ, fără garanție.</p>
-        <button class="btn secondary choose" data-package="START – 7.500 €">SELECTEAZĂ</button>
-      </article>
+# Create a bar chart for profits
+plt.bar(labels, roi_profits, color='blue', label='Potential Profit')
+# Create a bar chart for losses
+plt.bar(labels, roi_losses, color='red', label='Potential Loss', alpha=0.5, edgecolor='black')
 
-      <article class="card featured">
-        <span class="tag">PREMIUM</span>
-        <div class="price">10.000 €</div>
-        <p>Capital de referință</p>
-        <div class="profit">+7.000 €</div>
-        <p>Exemplu de profit la 70%</p>
-        <hr style="border-color:var(--line)">
-        <p>Total ilustrativ: <strong>17.000 €</strong></p>
-        <p class="small">Exemplu demonstrativ, fără garanție.</p>
-        <button class="btn primary choose" data-package="PREMIUM – 10.000 €">SELECTEAZĂ</button>
-      </article>
-
-      <article class="card">
-        <span class="tag">EXCLUSIVE</span>
-        <div class="price">15.000 €</div>
-        <p>Capital de referință</p>
-        <div class="profit">+15.000 €</div>
-        <p>Exemplu de profit la 100%</p>
-        <hr style="border-color:var(--line)">
-        <p>Total ilustrativ: <strong>30.000 €</strong></p>
-        <p class="small">Exemplu demonstrativ, fără garanție.</p>
-        <button class="btn secondary choose" data-package="EXCLUSIVE – 15.000 €">SELECTEAZĂ</button>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="calculator">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow">04 / CALCULATOR</div>
-      <h2>Calculator de profit</h2>
-      <p>Calculează rezultatul matematic pentru capitalul și procentul selectate.</p>
-    </div>
-    <div class="card calculator">
-      <label for="capital">Capital (€)</label>
-      <input id="capital" type="number" min="1" value="10000">
-      <label for="randament">Randament demonstrativ</label>
-      <select id="randament">
-        <option value="40">40%</option>
-        <option value="70" selected>70%</option>
-        <option value="100">100%</option>
-      </select>
-      <div class="result">
-        <div>Profit ilustrativ</div>
-        <strong id="profit">7.000 €</strong>
-        <hr style="border-color:var(--line)">
-        <div>Capital total ilustrativ după 3 luni</div>
-        <strong id="total">17.000 €</strong>
-        <p class="small">Aceste calcule nu sunt predicții și nu reprezintă promisiuni de câștig.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="documentatie">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow">05 / DOCUMENTAȚIE</div>
-      <h2>Informații despre proiect</h2>
-      <p>Selectează un capitol pentru a consulta structura prezentării.</p>
-    </div>
-    <div class="tabs">
-      <button class="tab active" data-tab="c1">Concept</button>
-      <button class="tab" data-tab="c2">Piață</button>
-      <button class="tab" data-tab="c3">Tehnologie</button>
-      <button class="tab" data-tab="c4">Capital</button>
-      <button class="tab" data-tab="c5">Riscuri</button>
-    </div>
-    <article class="card chapter active" id="c1">
-      <h3>Conceptul proiectului</h3>
-      <p>Prezentarea urmărește domeniile aerospațial, mobilitate electrică și energie.</p>
-    </article>
-    <article class="card chapter" id="c2">
-      <h3>Contextul pieței</h3>
-      <p>Analiza unei investiții trebuie să ia în calcul concurența, evaluarea companiilor și condițiile economice.</p>
-    </article>
-    <article class="card chapter" id="c3">
-      <h3>Tehnologie</h3>
-      <p>Inovația poate crea oportunități, dar nu garantează creșterea valorii unei investiții.</p>
-    </article>
-    <article class="card chapter" id="c4">
-      <h3>Structura capitalului</h3>
-      <p>Orice participare reală trebuie să aibă termeni contractuali, costuri, contrapărți și mecanisme de retragere documentate.</p>
-    </article>
-    <article class="card chapter" id="c5">
-      <h3>Riscuri</h3>
-      <p>Capitalul investit poate pierde din valoare. Randamentele ridicate pe perioade scurte implică riscuri semnificative și necesită verificări independente.</p>
-    </article>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow">06 / CONTACT</div>
-      <h2>Solicită informații</h2>
-      <p>Completează formularul pentru a pregăti o solicitare de informații despre proiect.</p>
-    </div>
-    <div class="card">
-      <form id="contactForm">
-        <label for="nume">Nume și prenume</label>
-        <input id="nume" required placeholder="Numele tău">
-        <label for="email">Adresă de e-mail</label>
-        <input id="email" type="email" required placeholder="email@exemplu.ro">
-        <label for="pachet">Pachet de interes</label>
-        <select id="pachet">
-          <option>START – 7.500 €</option>
-          <option selected>PREMIUM – 10.000 €</option>
-          <option>EXCLUSIVE – 15.000 €</option>
-          <option>Alte informații</option>
-        </select>
-        <label for="mesaj">Mesaj</label>
-        <textarea id="mesaj" rows="4" placeholder="Scrie mesajul tău..."></textarea>
-        <p class="small">Formular demonstrativ. Nu transmite datele către un server.</p>
-        <button class="btn primary" type="submit">PREGĂTEȘTE SOLICITAREA</button>
-      </form>
-      <p id="formMessage" role="status"></p>
-    </div>
-    <div class="card" style="margin-top:18px">
-      <span class="tag">PERSOANĂ DE CONTACT</span>
-      <h3>Radu Simion Bogdan</h3>
-      <p>Persoană de contact – Quorum Invest</p>
-      <p class="small">Adaugă aici datele reale de contact ale proiectului.</p>
-    </div>
-  </div>
-</section>
-</main>
-
-<footer>
-  <div class="container">
-    <strong>QUORUM INVEST</strong>
-    <p>
-      Prezentare demonstrativă independentă. Quorum Invest nu afirmă că este
-      afiliat, autorizat sau aprobat de SpaceX ori Tesla. Companiile menționate
-      nu au confirmat acest proiect. Valorile de profit sunt exemple matematice,
-      nu randamente reale sau garantate. Orice investiție presupune riscuri,
-      inclusiv pierderea capitalului.
-    </p>
-    <p>© 2026 Quorum Invest. Toate drepturile rezervate.</p>
-  </div>
-</footer>
-
-<script>
-const capitalInput = document.getElementById("capital");
-const rateInput = document.getElementById("randament");
-const profitOutput = document.getElementById("profit");
-const totalOutput = document.getElementById("total");
-
-function formatEuro(value){
-  return new Intl.NumberFormat("ro-RO",{
-    style:"currency",currency:"EUR",maximumFractionDigits:0
-  }).format(value);
-}
-
-function calculate(){
-  const capital = Math.max(0,Number(capitalInput.value)||0);
-  const rate = Number(rateInput.value)||0;
-  const profit = capital*rate/100;
-  profitOutput.textContent = formatEuro(profit);
-  totalOutput.textContent = formatEuro(capital+profit);
-}
-capitalInput.addEventListener("input",calculate);
-rateInput.addEventListener("change",calculate);
-calculate();
-
-document.querySelectorAll(".tab").forEach(button=>{
-  button.addEventListener("click",()=>{
-    document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
-    document.querySelectorAll(".chapter").forEach(x=>x.classList.remove("active"));
-    button.classList.add("active");
-    document.getElementById(button.dataset.tab).classList.add("active");
-  });
-});
-
-document.querySelectorAll(".choose").forEach(button=>{
-  button.addEventListener("click",()=>{
-    document.getElementById("pachet").value=button.dataset.package;
-    document.getElementById("contact").scrollIntoView({behavior:"smooth"});
-  });
-});
-
-document.getElementById("contactForm").addEventListener("submit",event=>{
-  event.preventDefault();
-  const name=document.getElementById("nume").value.trim();
-  const email=document.getElementById("email").value.trim();
-  const pack=document.getElementById("pachet").value;
-  const message=document.getElementById("mesaj").value.trim();
-
-  const subject=encodeURIComponent("Solicitare informații – Quorum Invest");
-  const body=encodeURIComponent(
-    "Nume: "+name+"\nEmail: "+email+"\nPachet: "+pack+"\nMesaj: "+message
-  );
-
-  document.getElementById("formMessage").textContent=
-    "Formular completat. Pentru trimitere, configurează adresa de e-mail a proiectului.";
-  // Înlocuiește ADRESA_TA_DE_EMAIL cu adresa ta reală pentru a activa trimiterea:
-  // window.location.href = "mailto:ADRESA_TA_DE_EMAIL?subject="+subject+"&body="+body;
-});
-</script>
-</body>
-</html>
+plt.xlabel("Investment Amounts (USD)")
+plt.ylabel("Potential Profit/Loss (USD)")
+plt.title("Potential Return on Investment (ROI) for Different Investment Amounts")
+plt.ylim(0, max(max(roi_profits), max(roi_losses))*1.2) # Add some padding to the top of the chart
+plt.legend()
+plt.show()
+```
