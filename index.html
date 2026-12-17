@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ro">
 <head>
 <meta charset="utf-8">
@@ -220,8 +220,8 @@ button.cta{border:0;cursor:pointer;font:inherit;font-weight:700;width:100%;margi
     <h3>Calendarul investiției</h3>
     <ul class="tl">
       <li><b>Luna 1 · Intrare</b><span>Deschiderea poziției și confirmarea sumei alese.</span></li>
-      <li><b>Luna 2 · Monitorizare</b><span>Raport intermediar: evoluția prețului și știri relevante.</span></li>
-      <li><b>Luna 3 · Evaluare</b><span>Raport final și decizia: ieșire sau prelungire.</span></li>
+      <li><b>Luna 2 · Monitorizare</b><span>Raport zilnic: evoluția prețului și știri relevante.</span></li>
+      <li><b>Luna 3 · Evaluare</b><span>Raport zilnic și raportul final, apoi decizia: ieșire sau prelungire.</span></li>
     </ul>
   </div>
 </section>
@@ -297,8 +297,7 @@ box.innerHTML=PLANS.map((p,i)=>`
   <ul>
     <li><span>Companie</span>Boeing Co. (BA)</li>
     <li><span>Perioadă</span>${MONTHS} luni</li>
-    <li><span>Tranșe lunare</span>~$${fmt(p.amount/MONTHS)}</li>
-    <li><span>Raportare</span>Lunară</li>
+    <li><span>Raportare</span>Zilnică</li>
   </ul>
   <div class="sim">Rezultat ilustrativ<b class="res" data-a="${p.amount}">—</b></div>
   <button type="button" class="btn" data-plan="${p.name}" data-amt="${p.amount}">Alege ${p.name}</button>
