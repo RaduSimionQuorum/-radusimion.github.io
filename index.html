@@ -1,226 +1,549 @@
- 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SPACE EXPLORATION 2030</title>
+<meta name="theme-color" content="#030612">
+<title>SPACE EXPLORATION 2030 | Beyond Infinity</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root{
+ --bg:#030612;
+ --blue:#65d5ff;
+ --cyan:#a2eeff;
+ --muted:#a3b2ca;
+ --panel:rgba(13,25,48,.82);
+}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
- background:#030610;color:white;
- font-family:Arial,sans-serif;overflow-x:hidden
+ background:var(--bg);color:#fff;
+ font-family:Inter,Arial,sans-serif;
+ overflow-x:hidden;
 }
-#stars{
- position:fixed;inset:0;pointer-events:none;
- background-image:
- radial-gradient(2px 2px at 20px 30px,#fff,transparent),
- radial-gradient(1px 1px at 90px 80px,#8bdcff,transparent),
- radial-gradient(2px 2px at 160px 140px,#fff,transparent),
- radial-gradient(1px 1px at 220px 40px,#fff,transparent);
- background-size:250px 180px;
- animation:stars 35s linear infinite;opacity:.5;z-index:-1
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+#universe{
+ position:fixed;inset:0;width:100%;height:100%;
+ z-index:-3;pointer-events:none;
 }
-@keyframes stars{
- from{transform:translateY(0)}
- to{transform:translateY(-180px)}
+.aurora{
+ position:fixed;inset:0;z-index:-2;pointer-events:none;
+ background:
+ radial-gradient(ellipse at 20% 20%,#123b6c35,transparent 45%),
+ radial-gradient(ellipse at 80% 60%,#542b8130,transparent 45%),
+ radial-gradient(ellipse at 50% 100%,#075a7130,transparent 40%);
+ animation:aurora 12s ease-in-out infinite alternate;
+}
+@keyframes aurora{
+ from{filter:hue-rotate(0deg);transform:scale(1)}
+ to{filter:hue-rotate(35deg);transform:scale(1.12)}
+}
+#progress{
+ position:fixed;top:0;left:0;height:3px;width:0;
+ background:linear-gradient(90deg,#398aff,#a2eeff);
+ z-index:100;
 }
 header{
- position:fixed;top:0;width:100%;z-index:10;
- display:flex;justify-content:space-between;align-items:center;
- padding:22px 8%;background:rgba(3,6,16,.8);
- backdrop-filter:blur(15px);border-bottom:1px solid #ffffff15
+ position:fixed;top:0;width:100%;z-index:50;
+ padding:20px 6%;display:flex;align-items:center;
+ justify-content:space-between;
+ background:#030612b8;backdrop-filter:blur(18px);
+ border-bottom:1px solid #ffffff12;
 }
-.logo{font-size:21px;font-weight:bold;letter-spacing:3px}
-.logo span{color:#55c7ff}
-nav{display:flex;gap:25px}
-nav a{color:#ddd;text-decoration:none;font-size:12px;letter-spacing:1px}
-nav a:hover{color:#55c7ff}
+.logo{
+ font-family:Orbitron,sans-serif;font-size:19px;
+ font-weight:800;letter-spacing:2px;white-space:nowrap;
+}
+.logo span{color:var(--blue)}
+nav{display:flex;gap:27px;align-items:center}
+nav a{
+ font-size:11px;letter-spacing:1.5px;
+ color:#c2cde0;transition:.3s;
+}
+nav a:hover{color:var(--blue)}
+.menu-btn{
+ display:none;background:none;border:0;
+ color:white;font-size:25px;cursor:pointer;
+}
 .hero{
- min-height:100vh;display:flex;align-items:center;
- padding:130px 10%;
- background:linear-gradient(90deg,#030610 5%,transparent 100%),
- url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2000&q=90') center/cover
+ min-height:100vh;position:relative;
+ display:flex;align-items:center;padding:140px 10% 100px;
+ overflow:hidden;
 }
-.hero-content{max-width:700px}
-.tag{color:#55c7ff;letter-spacing:6px;font-size:12px}
-h1{font-size:clamp(55px,9vw,105px);line-height:.98;margin:25px 0}
-h1 span{color:#55c7ff}
-.hero p{color:#b7c5d8;line-height:1.9;max-width:520px}
+.hero:after{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(90deg,#030612 0%,#030612d9 35%,transparent 100%),
+ url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2000&q=90") center/cover;
+ opacity:.8;
+}
+.hero-content{max-width:750px;animation:appear 1.4s ease both}
+.eyebrow{
+ font-family:Orbitron,sans-serif;font-size:10px;
+ letter-spacing:5px;color:var(--blue);
+}
+h1{
+ font-family:Orbitron,sans-serif;
+ font-size:clamp(48px,8vw,100px);
+ line-height:1.08;letter-spacing:-3px;
+ margin:28px 0;
+}
+h1 span{
+ color:transparent;
+ -webkit-text-stroke:1px var(--blue);
+ text-shadow:0 0 35px #65d5ff35;
+}
+.hero p{
+ color:#c0ccdf;line-height:1.9;
+ font-size:15px;max-width:550px;
+}
+.actions{display:flex;gap:15px;flex-wrap:wrap}
 .btn{
- display:inline-block;padding:16px 27px;margin-top:30px;
- background:#55c7ff;color:#030610;text-decoration:none;
- font-weight:bold;letter-spacing:1px;border-radius:3px;
- transition:.3s
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:16px 25px;margin-top:30px;
+ background:linear-gradient(120deg,#55bfff,#a2eeff);
+ color:#03101e;font-size:11px;font-weight:800;
+ letter-spacing:1.5px;border:1px solid transparent;
+ border-radius:3px;cursor:pointer;transition:.35s;
 }
-.btn:hover{background:white;transform:translateY(-4px)}
-section{padding:110px 10%}
-.heading{text-align:center;margin-bottom:55px}
-.heading small{color:#55c7ff;letter-spacing:5px}
-.heading h2{font-size:clamp(32px,5vw,48px);margin:18px 0}
-.heading p{color:#9eacc1;line-height:1.8}
-.planets{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:25px
+.btn:hover{transform:translateY(-5px);box-shadow:0 10px 40px #55bfff50}
+.btn-outline{
+ background:transparent;border-color:#65d5ff80;color:#fff;
 }
-.planet{
- text-align:center;background:#101a2b;
- border:1px solid #263850;border-radius:12px;
- padding:30px 20px;transition:.4s
+.btn-outline:hover{background:#65d5ff20}
+.scroll{
+ position:absolute;bottom:30px;left:50%;
+ transform:translateX(-50%);
+ color:#8095b3;font-size:10px;letter-spacing:3px;
+ animation:bob 2s infinite;
 }
-.planet:hover{transform:translateY(-10px);border-color:#55c7ff}
-.orb{
+@keyframes bob{50%{transform:translate(-50%,9px)}}
+section{padding:110px 8%;scroll-margin-top:85px}
+.section-head{text-align:center;margin-bottom:55px}
+.section-head small{
+ color:var(--blue);font-family:Orbitron,sans-serif;
+ letter-spacing:4px;font-size:10px;
+}
+.section-head h2{
+ font-family:Orbitron,sans-serif;
+ font-size:clamp(27px,4vw,43px);margin:18px 0;
+}
+.section-head p{color:var(--muted);font-size:14px;line-height:1.8}
+.planet-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+}
+.planet-card{
+ position:relative;overflow:hidden;
+ background:linear-gradient(145deg,#10213bce,#081020ed);
+ border:1px solid #8bcfff22;border-radius:12px;
+ padding:27px 15px 25px;text-align:center;
+ cursor:pointer;transition:.45s;
+}
+.planet-card:hover{
+ transform:translateY(-10px) scale(1.02);
+ border-color:#65d5ffb0;
+ box-shadow:0 15px 50px #248ed52a;
+}
+.planet-card:after{
+ content:"EXPLORE →";display:block;
+ color:var(--blue);font-size:10px;
+ letter-spacing:2px;margin-top:18px;
+}
+.planet-card h3{
+ font-family:Orbitron,sans-serif;
+ font-size:15px;margin-top:22px;
+}
+.planet-card p{color:#92a6c1;font-size:11px;margin-top:8px}
+.planet-art{
  width:125px;height:125px;border-radius:50%;
- margin:0 auto 25px;box-shadow:inset -18px -12px 25px #0009,0 0 30px #ffffff20;
- animation:float 5s ease-in-out infinite
+ margin:0 auto;position:relative;
+ box-shadow:inset -22px -12px 30px #000b,0 0 30px #ffffff18;
+ animation:planetFloat 5s ease-in-out infinite;
 }
-@keyframes float{
+.planet-art:after{
+ content:"";position:absolute;inset:0;border-radius:50%;
+ background:linear-gradient(115deg,#ffffff3d,transparent 45%,#0007);
+}
+@keyframes planetFloat{
  0%,100%{transform:translateY(0)}
- 50%{transform:translateY(-12px)}
+ 50%{transform:translateY(-9px)}
 }
-.mercury{background:radial-gradient(circle at 30% 30%,#ddd,#716e68,#282c35)}
-.venus{background:radial-gradient(circle at 30% 30%,#fff0aa,#ce8745,#69351d)}
-.earth{background:radial-gradient(circle at 30% 30%,#8ee6ff,#1673ca,#07305b)}
-.mars{background:radial-gradient(circle at 30% 30%,#ffb17a,#bd442b,#541a17)}
-.jupiter{background:radial-gradient(circle at 30% 30%,#f8d7a2,#b77d51,#55392d)}
-.saturn{background:radial-gradient(ellipse at 30% 30%,#f5e1b4,#b99a66,#5e4930)}
-.planet h3{font-size:23px;margin-bottom:12px}
-.planet p{color:#aab8ca;font-size:13px;line-height:1.7}
-.mission{
- background:linear-gradient(135deg,#101d39,#080d1b);
- border-top:1px solid #263850;border-bottom:1px solid #263850;
- text-align:center
+.mercury{background:radial-gradient(circle at 30% 25%,#d6d1c9,#77736f 50%,#34343d)}
+.venus{background:radial-gradient(circle at 30% 25%,#ffe4a3,#c47c39 55%,#5a3020)}
+.earth{background:radial-gradient(circle at 35% 30%,#83e3ff,#1675c7 48%,#092b67)}
+.mars{background:radial-gradient(circle at 35% 30%,#ffc08b,#bc4c32 50%,#571b18)}
+.jupiter{background:repeating-linear-gradient(175deg,#eacb9e 0 12px,#a66c4e 13px 22px,#e6b98a 23px 34px)}
+.saturn{
+ background:radial-gradient(circle at 35% 30%,#f8e6b2,#c49b62 55%,#705037);
 }
-.mission h2{font-size:clamp(35px,5vw,55px);margin-bottom:20px}
-.mission p{color:#aab8ca;max-width:650px;margin:auto;line-height:1.9}
+.saturn:before{
+ content:"";position:absolute;left:-32px;top:48px;
+ width:190px;height:38px;border:9px solid #c7b184;
+ border-left-color:#e4d3a6;border-right-color:#76614a;
+ border-radius:50%;transform:rotate(-20deg);z-index:0;
+}
+.uranus{background:radial-gradient(circle at 30% 25%,#d3ffff,#6dc5d4 55%,#276a8b)}
+.neptune{background:radial-gradient(circle at 30% 25%,#7bc6ff,#2555be 55%,#101b70)}
+.solar-note{
+ margin-top:35px;text-align:center;color:#8094ae;
+ font-size:12px;line-height:1.8;
+}
+.mission-wrap{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:45px;align-items:center;
+}
+.mission-image{
+ min-height:370px;border-radius:12px;
+ background:url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=85") center/cover;
+ box-shadow:0 15px 70px #0008;
+}
+.mission-text h2{
+ font-family:Orbitron,sans-serif;
+ font-size:clamp(30px,4vw,46px);margin:20px 0;
+}
+.mission-text p{color:var(--muted);line-height:1.9;font-size:14px}
+.mission-list{margin-top:25px;display:grid;gap:15px}
+.mission-item{
+ padding:16px;border-left:2px solid var(--blue);
+ background:#10203a7d;color:#dce7f7;font-size:13px;
+}
+.mission-item span{color:var(--blue);margin-right:12px}
 .stats{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
- gap:25px;margin-top:55px
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:20px;margin-top:50px;
 }
-.stat strong{display:block;color:#55c7ff;font-size:36px;margin-bottom:8px}
-.stat span{color:#9eacc1;font-size:12px;letter-spacing:2px}
-.explore{
- display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center
+.stat{
+ padding:30px 15px;text-align:center;
+ border:1px solid #65d5ff30;
+ background:#10203a70;border-radius:8px;
 }
-.explore img{width:100%;border-radius:12px;border:1px solid #263850}
-.explore h2{font-size:40px;margin-bottom:20px}
-.explore p{color:#aab8ca;line-height:1.9}
-footer{text-align:center;padding:40px 15px;color:#8592a7;border-top:1px solid #263850}
-footer span{color:#55c7ff}
-@media(max-width:700px){
- header{padding:18px 5%;flex-wrap:wrap;gap:15px}
- nav{gap:13px}
- nav a{font-size:10px}
- .hero{padding:150px 7% 90px}
- section{padding:80px 7%}
- .explore{grid-template-columns:1fr}
+.stat strong{
+ display:block;font-family:Orbitron,sans-serif;
+ color:var(--blue);font-size:32px;margin-bottom:10px;
+}
+.stat span{font-size:10px;letter-spacing:2px;color:#a6b5cb}
+.future{
+ text-align:center;
+ background:radial-gradient(ellipse at center,#15365a77,transparent 65%);
+}
+.future h2{
+ font-family:Orbitron,sans-serif;
+ font-size:clamp(32px,5vw,58px);margin:20px 0;
+}
+.future p{
+ max-width:650px;margin:auto;color:var(--muted);
+ line-height:1.9;font-size:14px;
+}
+footer{
+ padding:35px 7%;text-align:center;
+ border-top:1px solid #ffffff16;
+ color:#8092ad;font-size:11px;letter-spacing:2px;
+}
+footer span{color:var(--blue)}
+/* Planet detail window */
+.modal{
+ position:fixed;inset:0;z-index:100;
+ background:#01040de8;backdrop-filter:blur(15px);
+ display:none;align-items:center;justify-content:center;
+ padding:20px;
+}
+.modal.open{display:flex;animation:fade .3s ease}
+.modal-box{
+ width:min(850px,100%);max-height:90vh;overflow-y:auto;
+ position:relative;padding:45px;
+ border:1px solid #65d5ff55;border-radius:14px;
+ background:linear-gradient(145deg,#122541,#060d1b);
+ box-shadow:0 0 80px #2689c733;
+ animation:appear .4s ease;
+}
+.close{
+ position:absolute;right:20px;top:15px;
+ background:none;border:0;color:white;
+ font-size:30px;cursor:pointer;
+}
+.modal-content{
+ display:grid;grid-template-columns:220px 1fr;
+ gap:35px;align-items:center;
+}
+.modal-planet{
+ width:190px;height:190px;border-radius:50%;
+ box-shadow:inset -35px -20px 45px #000b,0 0 50px #65d5ff33;
+ animation:planetFloat 5s infinite;
+}
+.modal h2{
+ font-family:Orbitron,sans-serif;
+ font-size:32px;margin-bottom:15px;
+}
+.modal p{color:#b4c5db;line-height:1.8;font-size:14px}
+.facts{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;margin-top:22px;
+}
+.fact{
+ background:#ffffff0b;padding:13px;border-radius:5px;
+}
+.fact small{display:block;color:var(--blue);font-size:9px;letter-spacing:1px}
+.fact strong{display:block;margin-top:7px;font-size:13px}
+@keyframes appear{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(max-width:900px){
+ .planet-grid{grid-template-columns:repeat(2,1fr)}
+ .mission-wrap{grid-template-columns:1fr}
+ .mission-image{min-height:270px}
+}
+@media(max-width:600px){
+ header{padding:17px 5%}
+ .logo{font-size:15px}
+ .menu-btn{display:block}
+ nav{
+  display:none;position:absolute;top:65px;left:0;width:100%;
+  padding:25px;background:#071124;
+  flex-direction:column;align-items:center;
+ }
+ nav.show{display:flex}
+ nav a{padding:8px}
+ .hero{padding:130px 7% 100px}
+ section{padding:80px 6%}
+ .planet-grid{gap:12px}
+ .planet-card{padding:20px 8px}
+ .planet-art{width:95px;height:95px}
+ .modal-box{padding:45px 22px 25px}
+ .modal-content{grid-template-columns:1fr;text-align:center}
+ .modal-planet{margin:auto;width:135px;height:135px}
+ .facts{gap:8px}
+ .stats{gap:10px}
+ .stat{padding:20px 7px}
+ .stat strong{font-size:23px}
 }
 </style>
 </head>
 <body>
 
-<div id="stars"></div>
+<canvas id="universe"></canvas>
+<div class="aurora"></div>
+<div id="progress"></div>
 
 <header>
- <div class="logo">SPACE<span>2030</span></div>
- <nav>
+ <a href="#home" class="logo">SPACE<span>2030</span></a>
+ <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+ <nav id="nav">
   <a href="#home">HOME</a>
-  <a href="#planets">PLANETS</a>
+  <a href="#planets">SOLAR SYSTEM</a>
   <a href="#missions">MISSIONS</a>
-  <a href="#future">FUTURE</a>
+  <a href="#future">THE FUTURE</a>
  </nav>
 </header>
 
 <main>
 <section class="hero" id="home">
  <div class="hero-content">
-  <div class="tag">HUMANITY'S NEXT FRONTIER</div>
+  <div class="eyebrow">THE FUTURE IS INFINITE</div>
   <h1>EXPLORE<br>THE <span>UNKNOWN.</span></h1>
   <p>
-   Beyond our atmosphere lies an infinite universe.
-   Discover distant planets, explore new frontiers
-   and imagine the future of humanity among the stars.
+   Enter a universe of discovery. Explore distant worlds,
+   uncover cosmic mysteries and experience the future
+   of human space exploration.
   </p>
-  <a href="#planets" class="btn">START EXPLORING →</a>
+  <div class="actions">
+   <a class="btn" href="#planets">EXPLORE PLANETS ↗</a>
+   <a class="btn btn-outline" href="#missions">OUR MISSIONS</a>
+  </div>
  </div>
+ <div class="scroll">SCROLL TO EXPLORE ↓</div>
 </section>
 
 <section id="planets">
- <div class="heading">
-  <small>OUR SOLAR SYSTEM</small>
-  <h2>WORLDS BEYOND OURS</h2>
-  <p>Discover some of the extraordinary planets in our cosmic neighborhood.</p>
+ <div class="section-head">
+  <small>THE SOLAR SYSTEM</small>
+  <h2>CHOOSE YOUR WORLD</h2>
+  <p>Every planet has a story. Select a world to discover its secrets.</p>
  </div>
- <div class="planets">
-  <article class="planet">
-   <div class="orb mercury"></div>
-   <h3>Mercury</h3>
-   <p>The smallest planet, racing around the Sun in just 88 Earth days.</p>
-  </article>
-  <article class="planet">
-   <div class="orb venus"></div>
-   <h3>Venus</h3>
-   <p>A mysterious world with an extremely hot atmosphere.</p>
-  </article>
-  <article class="planet">
-   <div class="orb earth"></div>
-   <h3>Earth</h3>
-   <p>Our home. The only world currently known to support life.</p>
-  </article>
-  <article class="planet">
-   <div class="orb mars"></div>
-   <h3>Mars</h3>
-   <p>The red planet and a major destination for future exploration.</p>
-  </article>
-  <article class="planet">
-   <div class="orb jupiter"></div>
-   <h3>Jupiter</h3>
-   <p>The largest planet in our solar system, a giant of gas and storms.</p>
-  </article>
-  <article class="planet">
-   <div class="orb saturn"></div>
-   <h3>Saturn</h3>
-   <p>A gas giant famous for its spectacular rings of ice and rock.</p>
-  </article>
- </div>
+ <div class="planet-grid" id="planetGrid"></div>
+ <p class="solar-note">✦ SELECT ANY PLANET TO OPEN ITS INDIVIDUAL EXPLORATION PAGE ✦</p>
 </section>
 
-<section class="mission" id="missions">
- <div class="heading">
-  <small>THE NEXT CHAPTER</small>
-  <h2>SPACE MISSIONS</h2>
-  <p>Every mission brings humanity closer to understanding the universe.</p>
+<section id="missions">
+ <div class="mission-wrap">
+  <div class="mission-image"></div>
+  <div class="mission-text">
+   <div class="eyebrow">HUMANITY BEYOND EARTH</div>
+   <h2>THE NEXT<br>GREAT JOURNEY.</h2>
+   <p>
+    From robotic explorers to human spaceflight,
+    every mission expands our understanding of the cosmos.
+    Our future begins with curiosity and courage.
+   </p>
+   <div class="mission-list">
+    <div class="mission-item"><span>01</span> Discover new worlds</div>
+    <div class="mission-item"><span>02</span> Build advanced technology</div>
+    <div class="mission-item"><span>03</span> Explore beyond our planet</div>
+   </div>
+  </div>
  </div>
  <div class="stats">
-  <div class="stat"><strong>01</strong><span>EXPLORE</span></div>
-  <div class="stat"><strong>02</strong><span>DISCOVER</span></div>
-  <div class="stat"><strong>03</strong><span>INNOVATE</span></div>
-  <div class="stat"><strong>04</strong><span>EXPAND</span></div>
+  <div class="stat"><strong>08</strong><span>PLANETS TO EXPLORE</span></div>
+  <div class="stat"><strong>∞</strong><span>UNIVERSE TO DISCOVER</span></div>
+  <div class="stat"><strong>2030</strong><span>OUR VISION</span></div>
  </div>
 </section>
 
-<section id="future">
- <div class="explore">
-  <div>
-   <div class="tag">THE FUTURE STARTS NOW</div>
-   <h2>BEYOND THE LIMITS.</h2>
-   <p>
-    Space exploration is more than science.
-    It is human curiosity, courage and imagination.
-    The universe is waiting for the next generation
-    of explorers.
-   </p>
-   <a href="#home" class="btn">BACK TO THE TOP ↑</a>
-  </div>
-  <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1000&q=85" alt="Earth from space">
- </div>
+<section class="future" id="future">
+ <div class="eyebrow">A NEW ERA BEGINS</div>
+ <h2>BEYOND INFINITY.</h2>
+ <p>
+  The universe is not the limit. It is the beginning.
+  Together, we can explore new frontiers, challenge
+  the impossible and imagine a future among the stars.
+ </p>
+ <a href="#home" class="btn">RETURN TO THE UNIVERSE ↑</a>
 </section>
 </main>
 
 <footer>
- SPACE EXPLORATION <span>2030</span> · DISCOVER THE INFINITE
+ SPACE EXPLORATION <span>2030</span> · DISCOVER BEYOND LIMITS
 </footer>
 
+<div class="modal" id="planetModal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+ <div class="modal-box">
+  <button class="close" id="closeModal" aria-label="Close">×</button>
+  <div class="modal-content">
+   <div id="modalOrb" class="modal-planet"></div>
+   <div>
+    <div class="eyebrow">INDIVIDUAL PLANET EXPLORATION</div>
+    <h2 id="modalName">PLANET</h2>
+    <p id="modalDescription"></p>
+    <div class="facts" id="modalFacts"></div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<script>
+const planets=[
+ {name:"Mercury",style:"mercury",type:"Terrestrial planet",
+  description:"Mercury is the smallest planet in our solar system and the closest to the Sun. Its surface is covered with craters, and temperatures change dramatically between day and night.",
+  facts:[["DISTANCE FROM SUN","57.9 million km"],["DAY LENGTH","58.6 Earth days"],["YEAR LENGTH","88 Earth days"],["MOONS","0"]]},
+ {name:"Venus",style:"venus",type:"Terrestrial planet",
+  description:"Venus is a world of extreme heat and thick clouds. Its dense atmosphere traps heat, making it the hottest planet in our solar system.",
+  facts:[["DISTANCE FROM SUN","108.2 million km"],["DAY LENGTH","243 Earth days"],["YEAR LENGTH","225 Earth days"],["MOONS","0"]]},
+ {name:"Earth",style:"earth",type:"Terrestrial planet",
+  description:"Earth is our home and the only planet currently known to support life. Its oceans, atmosphere and magnetic field create a remarkable environment.",
+  facts:[["DISTANCE FROM SUN","149.6 million km"],["DAY LENGTH","24 hours"],["YEAR LENGTH","365.25 days"],["MOONS","1"]]},
+ {name:"Mars",style:"mars",type:"Terrestrial planet",
+  description:"Mars is known as the Red Planet. Its ancient landscapes preserve evidence of a wetter past, making it a major target for robotic and future human exploration.",
+  facts:[["DISTANCE FROM SUN","227.9 million km"],["DAY LENGTH","24.6 hours"],["YEAR LENGTH","687 Earth days"],["MOONS","2"]]},
+ {name:"Jupiter",style:"jupiter",type:"Gas giant",
+  description:"Jupiter is the largest planet in the solar system. It has enormous storms, powerful magnetic fields and a fascinating family of moons.",
+  facts:[["DISTANCE FROM SUN","778.6 million km"],["DAY LENGTH","9.9 hours"],["YEAR LENGTH","11.86 Earth years"],["MOONS","Many"]]},
+ {name:"Saturn",style:"saturn",type:"Gas giant",
+  description:"Saturn is famous for its spectacular rings made mostly of ice and rocky particles. It is a gas giant with many intriguing moons.",
+  facts:[["DISTANCE FROM SUN","1.43 billion km"],["DAY LENGTH","About 10.7 hours"],["YEAR LENGTH","29.4 Earth years"],["MOONS","Many"]]},
+ {name:"Uranus",style:"uranus",type:"Ice giant",
+  description:"Uranus is an ice giant that rotates on its side. Its pale blue-green appearance comes from methane in its atmosphere.",
+  facts:[["DISTANCE FROM SUN","2.87 billion km"],["DAY LENGTH","17.2 hours"],["YEAR LENGTH","84 Earth years"],["MOONS","Many"]]},
+ {name:"Neptune",style:"neptune",type:"Ice giant",
+  description:"Neptune is a distant, deep-blue ice giant. It is known for extremely powerful winds and a dynamic atmosphere.",
+  facts:[["DISTANCE FROM SUN","4.50 billion km"],["DAY LENGTH","16.1 hours"],["YEAR LENGTH","165 Earth years"],["MOONS","Many"]]}
+];
+
+const grid=document.getElementById("planetGrid");
+const modal=document.getElementById("planetModal");
+
+planets.forEach((p,i)=>{
+ const card=document.createElement("article");
+ card.className="planet-card";
+ card.tabIndex=0;
+ card.setAttribute("role","button");
+ card.setAttribute("aria-label","Explore "+p.name);
+ card.innerHTML=`
+  <div class="planet-art ${p.style}"></div>
+  <h3>${p.name.toUpperCase()}</h3>
+  <p>${p.type}</p>`;
+ card.addEventListener("click",()=>openPlanet(i));
+ card.addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){
+   e.preventDefault();openPlanet(i);
+  }
+ });
+ grid.appendChild(card);
+});
+
+function openPlanet(i){
+ const p=planets[i];
+ document.getElementById("modalName").textContent=p.name.toUpperCase();
+ document.getElementById("modalDescription").textContent=p.description;
+ document.getElementById("modalOrb").className="modal-planet "+p.style;
+ document.getElementById("modalFacts").innerHTML=p.facts.map(f=>
+  `<div class="fact"><small>${f[0]}</small><strong>${f[1]}</strong></div>`
+ ).join("");
+ modal.classList.add("open");
+ document.body.style.overflow="hidden";
+ document.getElementById("closeModal").focus();
+}
+function closePlanet(){
+ modal.classList.remove("open");
+ document.body.style.overflow="";
+}
+document.getElementById("closeModal").addEventListener("click",closePlanet);
+modal.addEventListener("click",e=>{
+ if(e.target===modal)closePlanet();
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closePlanet();
+});
+
+const menu=document.getElementById("nav");
+document.getElementById("menuBtn").addEventListener("click",()=>{
+ menu.classList.toggle("show");
+});
+menu.querySelectorAll("a").forEach(a=>{
+ a.addEventListener("click",()=>menu.classList.remove("show"));
+});
+
+window.addEventListener("scroll",()=>{
+ const max=document.documentElement.scrollHeight-innerHeight;
+ document.getElementById("progress").style.width=
+  (max>0?scrollY/max*100:0)+"%";
+});
+
+// Animated star field
+const canvas=document.getElementById("universe");
+const ctx=canvas.getContext("2d");
+let stars=[];
+function resize(){
+ const dpr=Math.min(devicePixelRatio||1,2);
+ canvas.width=innerWidth*dpr;
+ canvas.height=innerHeight*dpr;
+ canvas.style.width=innerWidth+"px";
+ canvas.style.height=innerHeight+"px";
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ stars=Array.from({length:Math.min(220,Math.floor(innerWidth/5))},()=>({
+  x:Math.random()*innerWidth,
+  y:Math.random()*innerHeight,
+  r:Math.random()*1.5+.2,
+  speed:Math.random()*.35+.08,
+  alpha:Math.random()*.7+.2
+ }));
+}
+function animate(){
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ stars.forEach(s=>{
+  s.y-=s.speed;
+  if(s.y<0){s.y=innerHeight;s.x=Math.random()*innerWidth}
+  s.alpha+=Math.sin(Date.now()*.001+s.x)*.001;
+  ctx.beginPath();
+  ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+  ctx.fillStyle=`rgba(190,225,255,${Math.max(.15,Math.min(.9,s.alpha))})`;
+  ctx.fill();
+ });
+ requestAnimationFrame(animate);
+}
+window.addEventListener("resize",resize);
+resize();animate();
+</script>
 </body>
 </html>
