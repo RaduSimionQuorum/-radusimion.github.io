@@ -1,1 +1,226 @@
  
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPACE EXPLORATION 2030</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#030610;color:white;
+ font-family:Arial,sans-serif;overflow-x:hidden
+}
+#stars{
+ position:fixed;inset:0;pointer-events:none;
+ background-image:
+ radial-gradient(2px 2px at 20px 30px,#fff,transparent),
+ radial-gradient(1px 1px at 90px 80px,#8bdcff,transparent),
+ radial-gradient(2px 2px at 160px 140px,#fff,transparent),
+ radial-gradient(1px 1px at 220px 40px,#fff,transparent);
+ background-size:250px 180px;
+ animation:stars 35s linear infinite;opacity:.5;z-index:-1
+}
+@keyframes stars{
+ from{transform:translateY(0)}
+ to{transform:translateY(-180px)}
+}
+header{
+ position:fixed;top:0;width:100%;z-index:10;
+ display:flex;justify-content:space-between;align-items:center;
+ padding:22px 8%;background:rgba(3,6,16,.8);
+ backdrop-filter:blur(15px);border-bottom:1px solid #ffffff15
+}
+.logo{font-size:21px;font-weight:bold;letter-spacing:3px}
+.logo span{color:#55c7ff}
+nav{display:flex;gap:25px}
+nav a{color:#ddd;text-decoration:none;font-size:12px;letter-spacing:1px}
+nav a:hover{color:#55c7ff}
+.hero{
+ min-height:100vh;display:flex;align-items:center;
+ padding:130px 10%;
+ background:linear-gradient(90deg,#030610 5%,transparent 100%),
+ url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2000&q=90') center/cover
+}
+.hero-content{max-width:700px}
+.tag{color:#55c7ff;letter-spacing:6px;font-size:12px}
+h1{font-size:clamp(55px,9vw,105px);line-height:.98;margin:25px 0}
+h1 span{color:#55c7ff}
+.hero p{color:#b7c5d8;line-height:1.9;max-width:520px}
+.btn{
+ display:inline-block;padding:16px 27px;margin-top:30px;
+ background:#55c7ff;color:#030610;text-decoration:none;
+ font-weight:bold;letter-spacing:1px;border-radius:3px;
+ transition:.3s
+}
+.btn:hover{background:white;transform:translateY(-4px)}
+section{padding:110px 10%}
+.heading{text-align:center;margin-bottom:55px}
+.heading small{color:#55c7ff;letter-spacing:5px}
+.heading h2{font-size:clamp(32px,5vw,48px);margin:18px 0}
+.heading p{color:#9eacc1;line-height:1.8}
+.planets{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:25px
+}
+.planet{
+ text-align:center;background:#101a2b;
+ border:1px solid #263850;border-radius:12px;
+ padding:30px 20px;transition:.4s
+}
+.planet:hover{transform:translateY(-10px);border-color:#55c7ff}
+.orb{
+ width:125px;height:125px;border-radius:50%;
+ margin:0 auto 25px;box-shadow:inset -18px -12px 25px #0009,0 0 30px #ffffff20;
+ animation:float 5s ease-in-out infinite
+}
+@keyframes float{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-12px)}
+}
+.mercury{background:radial-gradient(circle at 30% 30%,#ddd,#716e68,#282c35)}
+.venus{background:radial-gradient(circle at 30% 30%,#fff0aa,#ce8745,#69351d)}
+.earth{background:radial-gradient(circle at 30% 30%,#8ee6ff,#1673ca,#07305b)}
+.mars{background:radial-gradient(circle at 30% 30%,#ffb17a,#bd442b,#541a17)}
+.jupiter{background:radial-gradient(circle at 30% 30%,#f8d7a2,#b77d51,#55392d)}
+.saturn{background:radial-gradient(ellipse at 30% 30%,#f5e1b4,#b99a66,#5e4930)}
+.planet h3{font-size:23px;margin-bottom:12px}
+.planet p{color:#aab8ca;font-size:13px;line-height:1.7}
+.mission{
+ background:linear-gradient(135deg,#101d39,#080d1b);
+ border-top:1px solid #263850;border-bottom:1px solid #263850;
+ text-align:center
+}
+.mission h2{font-size:clamp(35px,5vw,55px);margin-bottom:20px}
+.mission p{color:#aab8ca;max-width:650px;margin:auto;line-height:1.9}
+.stats{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+ gap:25px;margin-top:55px
+}
+.stat strong{display:block;color:#55c7ff;font-size:36px;margin-bottom:8px}
+.stat span{color:#9eacc1;font-size:12px;letter-spacing:2px}
+.explore{
+ display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center
+}
+.explore img{width:100%;border-radius:12px;border:1px solid #263850}
+.explore h2{font-size:40px;margin-bottom:20px}
+.explore p{color:#aab8ca;line-height:1.9}
+footer{text-align:center;padding:40px 15px;color:#8592a7;border-top:1px solid #263850}
+footer span{color:#55c7ff}
+@media(max-width:700px){
+ header{padding:18px 5%;flex-wrap:wrap;gap:15px}
+ nav{gap:13px}
+ nav a{font-size:10px}
+ .hero{padding:150px 7% 90px}
+ section{padding:80px 7%}
+ .explore{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+
+<header>
+ <div class="logo">SPACE<span>2030</span></div>
+ <nav>
+  <a href="#home">HOME</a>
+  <a href="#planets">PLANETS</a>
+  <a href="#missions">MISSIONS</a>
+  <a href="#future">FUTURE</a>
+ </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="tag">HUMANITY'S NEXT FRONTIER</div>
+  <h1>EXPLORE<br>THE <span>UNKNOWN.</span></h1>
+  <p>
+   Beyond our atmosphere lies an infinite universe.
+   Discover distant planets, explore new frontiers
+   and imagine the future of humanity among the stars.
+  </p>
+  <a href="#planets" class="btn">START EXPLORING →</a>
+ </div>
+</section>
+
+<section id="planets">
+ <div class="heading">
+  <small>OUR SOLAR SYSTEM</small>
+  <h2>WORLDS BEYOND OURS</h2>
+  <p>Discover some of the extraordinary planets in our cosmic neighborhood.</p>
+ </div>
+ <div class="planets">
+  <article class="planet">
+   <div class="orb mercury"></div>
+   <h3>Mercury</h3>
+   <p>The smallest planet, racing around the Sun in just 88 Earth days.</p>
+  </article>
+  <article class="planet">
+   <div class="orb venus"></div>
+   <h3>Venus</h3>
+   <p>A mysterious world with an extremely hot atmosphere.</p>
+  </article>
+  <article class="planet">
+   <div class="orb earth"></div>
+   <h3>Earth</h3>
+   <p>Our home. The only world currently known to support life.</p>
+  </article>
+  <article class="planet">
+   <div class="orb mars"></div>
+   <h3>Mars</h3>
+   <p>The red planet and a major destination for future exploration.</p>
+  </article>
+  <article class="planet">
+   <div class="orb jupiter"></div>
+   <h3>Jupiter</h3>
+   <p>The largest planet in our solar system, a giant of gas and storms.</p>
+  </article>
+  <article class="planet">
+   <div class="orb saturn"></div>
+   <h3>Saturn</h3>
+   <p>A gas giant famous for its spectacular rings of ice and rock.</p>
+  </article>
+ </div>
+</section>
+
+<section class="mission" id="missions">
+ <div class="heading">
+  <small>THE NEXT CHAPTER</small>
+  <h2>SPACE MISSIONS</h2>
+  <p>Every mission brings humanity closer to understanding the universe.</p>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong>01</strong><span>EXPLORE</span></div>
+  <div class="stat"><strong>02</strong><span>DISCOVER</span></div>
+  <div class="stat"><strong>03</strong><span>INNOVATE</span></div>
+  <div class="stat"><strong>04</strong><span>EXPAND</span></div>
+ </div>
+</section>
+
+<section id="future">
+ <div class="explore">
+  <div>
+   <div class="tag">THE FUTURE STARTS NOW</div>
+   <h2>BEYOND THE LIMITS.</h2>
+   <p>
+    Space exploration is more than science.
+    It is human curiosity, courage and imagination.
+    The universe is waiting for the next generation
+    of explorers.
+   </p>
+   <a href="#home" class="btn">BACK TO THE TOP ↑</a>
+  </div>
+  <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1000&q=85" alt="Earth from space">
+ </div>
+</section>
+</main>
+
+<footer>
+ SPACE EXPLORATION <span>2030</span> · DISCOVER THE INFINITE
+</footer>
+
+</body>
+</html>
