@@ -4,460 +4,448 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quorum Invest | Lockheed Martin</title>
-<meta name="description" content="Prezentare Quorum Invest dedicată companiei Lockheed Martin și industriei aerospațiale.">
+<meta name="description" content="Quorum Invest – prezentare despre SpaceX, Tesla, explorare spațială și mobilitate electrică.">
+<title>Quorum Invest | SpaceX & Tesla</title>
 
 <style>
 :root {
-  --bg: #080e12;
-  --panel: #111d23;
-  --panel2: #17272e;
-  --green: #b6e36a;
-  --green2: #83b83e;
-  --white: #f1f5f2;
-  --muted: #9aa9a8;
-  --line: rgba(182,227,106,.22);
+  --bg:#070a10;
+  --panel:#101722;
+  --panel2:#151f2c;
+  --text:#f4f6fa;
+  --muted:#a2adbd;
+  --blue:#65baff;
+  --red:#ff555c;
+  --line:rgba(255,255,255,.12);
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--bg);
-  color: var(--white);
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.6;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.6;
 }
+a{text-decoration:none;color:inherit}
+button{font:inherit}
 
-a { color: inherit; text-decoration: none; }
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: rgba(8,14,18,.94);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line);
+header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(7,10,16,.93);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--line);
 }
-
-.nav {
-  max-width: 1200px;
-  margin: auto;
-  padding: 17px 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
+nav{
+  max-width:1250px;
+  margin:auto;
+  padding:17px 25px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
 }
-
-.logo {
-  font-size: 23px;
-  font-weight: 900;
-  letter-spacing: 3px;
+.logo{
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:3px;
 }
-
-.logo span { color: var(--green); }
-
-.nav-links {
-  display: flex;
-  gap: 23px;
-  flex-wrap: wrap;
-  font-size: 13px;
-  color: var(--muted);
+.logo span{color:var(--blue)}
+.navlinks{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  font-size:12px;
+  color:var(--muted);
 }
+.navlinks a:hover{color:white}
 
-.nav-links a:hover { color: var(--green); }
-
-.hero {
-  min-height: 620px;
-  display: flex;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
+.hero{
+  min-height:650px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
   background:
-    linear-gradient(90deg, rgba(5,12,16,.98), rgba(5,12,16,.72), rgba(5,12,16,.45)),
-    url("https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=2000&q=85");
-  background-position: center;
-  background-size: cover;
+    linear-gradient(90deg,rgba(5,9,16,.97),rgba(5,9,16,.7),rgba(5,9,16,.25)),
+    url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2000&q=85");
+  background-position:center;
+  background-size:cover;
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(101,186,255,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(101,186,255,.045) 1px,transparent 1px);
+  background-size:55px 55px;
+  pointer-events:none;
+}
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:1250px;
+  width:100%;
+  margin:auto;
+  padding:100px 25px;
+}
+.kicker{
+  color:var(--blue);
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  margin-bottom:20px;
+}
+.hero h1{
+  font-size:clamp(44px,8vw,88px);
+  line-height:1.02;
+  letter-spacing:-3px;
+  text-transform:uppercase;
+}
+.hero h1 span{color:var(--blue)}
+.hero p{
+  max-width:650px;
+  color:#c2ccda;
+  font-size:17px;
+  margin-top:25px;
+}
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:13px;
+  margin-top:35px;
+}
+.btn{
+  display:inline-block;
+  padding:14px 22px;
+  border:1px solid var(--blue);
+  color:var(--blue);
+  text-transform:uppercase;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:.2s;
+  background:transparent;
+}
+.btn.primary{
+  color:#07101b;
+  background:var(--blue);
+}
+.btn:hover{transform:translateY(-3px)}
+
+.metrics{
+  max-width:1200px;
+  margin:-40px auto 0;
+  padding:0 24px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  position:relative;
+  z-index:3;
+}
+.metric{
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:23px;
+}
+.metric strong{
+  display:block;
+  color:var(--blue);
+  font-size:25px;
+  margin-bottom:5px;
+}
+.metric span{
+  color:var(--muted);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:1px;
 }
 
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(rgba(182,227,106,.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(182,227,106,.035) 1px, transparent 1px);
-  background-size: 48px 48px;
+.section{
+  max-width:1200px;
+  margin:auto;
+  padding:90px 24px;
+}
+.section-label{
+  color:var(--blue);
+  font-size:11px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:13px;
+}
+.section h2{
+  font-size:clamp(30px,5vw,48px);
+  text-transform:uppercase;
+  line-height:1.1;
+  margin-bottom:20px;
+}
+.intro{
+  max-width:780px;
+  color:var(--muted);
+  margin-bottom:35px;
+}
+.company-switch{
+  display:flex;
+  gap:10px;
+  margin:30px 0;
+  flex-wrap:wrap;
+}
+.switch-btn{
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:var(--muted);
+  padding:13px 22px;
+  cursor:pointer;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+.switch-btn.active{
+  color:white;
+  border-color:var(--blue);
+  background:#13283a;
+}
+.switch-btn.tesla.active{
+  border-color:var(--red);
+  background:#321b22;
+}
+.company-panel{display:none}
+.company-panel.active{display:block}
+
+.company-banner{
+  min-height:300px;
+  display:flex;
+  align-items:flex-end;
+  padding:30px;
+  background-size:cover;
+  background-position:center;
+  border:1px solid var(--line);
+  position:relative;
+  overflow:hidden;
+}
+.company-banner:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,.05));
+}
+.company-banner div{position:relative;z-index:1}
+.company-banner h3{
+  font-size:clamp(35px,6vw,58px);
+  text-transform:uppercase;
+}
+.company-banner p{color:#d2d9e3;max-width:650px}
+.spacex-banner{
+  background-image:url("https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=1600&q=85");
+}
+.tesla-banner{
+  background-image:url("https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1600&q=85");
 }
 
-.hero-content {
-  position: relative;
-  z-index: 2;
-  max-width: 1200px;
-  width: 100%;
-  margin: auto;
-  padding: 90px 24px;
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-top:30px;
+}
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  overflow:hidden;
+  transition:.25s;
+}
+.card:hover{
+  transform:translateY(-5px);
+  border-color:var(--blue);
+}
+.card img{
+  width:100%;
+  height:205px;
+  object-fit:cover;
+  display:block;
+}
+.card-body{padding:23px}
+.card h3{
+  font-size:20px;
+  margin-bottom:10px;
+  text-transform:uppercase;
+}
+.card p{color:var(--muted);font-size:14px}
+.tag{
+  display:inline-block;
+  border:1px solid var(--line);
+  padding:6px 9px;
+  color:var(--blue);
+  font-size:10px;
+  letter-spacing:1px;
+  margin-top:16px;
+  text-transform:uppercase;
+}
+.tesla-panel .tag{color:var(--red)}
+.tesla-panel .card:hover{border-color:var(--red)}
+
+.dark-section{
+  background:#0b111a;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.future-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin-top:35px;
+}
+.future-card{
+  padding:25px;
+  background:var(--panel);
+  border:1px solid var(--line);
+}
+.future-card .number{
+  color:var(--blue);
+  font-size:12px;
+  letter-spacing:2px;
+}
+.future-card h3{margin:13px 0}
+.future-card p{color:var(--muted);font-size:13px}
+
+.invest-section{
+  background:linear-gradient(135deg,#101c2a,#0a1018);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.invest-cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-top:35px;
+}
+.invest-card{
+  padding:30px;
+  background:var(--panel);
+  border:1px solid var(--line);
+}
+.invest-card.featured{border-color:var(--blue)}
+.invest-card h3{
+  font-size:15px;
+  text-transform:uppercase;
+}
+.amount{
+  color:var(--blue);
+  font-size:34px;
+  font-weight:bold;
+  margin:15px 0;
+}
+.invest-card p,.invest-card li{
+  color:var(--muted);
+  font-size:13px;
+}
+.invest-card ul{padding-left:18px;margin-top:18px}
+.invest-card li{margin:8px 0}
+
+.calculator{
+  margin-top:35px;
+  padding:30px;
+  background:var(--panel);
+  border:1px solid var(--line);
+}
+.calculator label{
+  display:block;
+  color:var(--muted);
+  margin:17px 0 7px;
+  font-size:13px;
+}
+.calculator select,.calculator input{
+  width:100%;
+  background:#080e15;
+  color:white;
+  border:1px solid var(--line);
+  padding:14px;
+  font-size:15px;
+}
+.result{
+  padding:20px;
+  margin-top:20px;
+  border-left:3px solid var(--blue);
+  background:#080e15;
+  color:var(--muted);
+}
+.result strong{
+  display:block;
+  font-size:27px;
+  color:var(--blue);
+  margin:5px 0;
 }
 
-.eyebrow {
-  color: var(--green);
-  text-transform: uppercase;
-  letter-spacing: 4px;
-  font-size: 11px;
-  font-weight: bold;
-  margin-bottom: 22px;
+.timeline{
+  margin-top:35px;
+  border-left:1px solid var(--blue);
+  padding-left:25px;
 }
-
-.hero h1 {
-  font-size: clamp(42px, 7vw, 82px);
-  line-height: 1.02;
-  max-width: 850px;
-  text-transform: uppercase;
-  letter-spacing: -2px;
+.timeline-item{
+  position:relative;
+  padding:0 0 28px;
 }
-
-.hero h1 span { color: var(--green); }
-
-.hero p {
-  max-width: 610px;
-  color: #c0cbca;
-  margin-top: 25px;
-  font-size: 17px;
+.timeline-item:before{
+  content:"";
+  position:absolute;
+  left:-31px;
+  top:7px;
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:var(--blue);
 }
+.timeline-item h3{margin-bottom:5px}
+.timeline-item p{color:var(--muted);font-size:14px}
 
-.hero-buttons {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin-top: 35px;
+.contact{
+  background:#0b111a;
+  border-top:1px solid var(--line);
 }
-
-.btn {
-  padding: 14px 22px;
-  border: 1px solid var(--green);
-  color: var(--green);
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  transition: .2s;
+.contact-box{
+  padding:35px;
+  max-width:760px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  margin-top:30px;
 }
+.contact-box p{color:var(--muted);margin:10px 0}
+.contact-box a{color:var(--blue)}
 
-.btn.primary {
-  background: var(--green);
-  color: #10170c;
+footer{
+  text-align:center;
+  padding:38px 24px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:12px;
 }
-
-.btn:hover { transform: translateY(-3px); }
-
-.section {
-  max-width: 1200px;
-  margin: auto;
-  padding: 90px 24px;
+footer p{margin:9px auto;max-width:900px}
+.footer-logo{
+  font-size:21px;
+  font-weight:bold;
+  letter-spacing:3px;
+  color:white;
+  margin-bottom:15px;
 }
+.footer-logo span{color:var(--blue)}
 
-.section-label {
-  color: var(--green);
-  letter-spacing: 3px;
-  font-size: 11px;
-  text-transform: uppercase;
-  margin-bottom: 12px;
+@media(max-width:850px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .future-grid{grid-template-columns:repeat(2,1fr)}
+  .metrics{grid-template-columns:repeat(2,1fr)}
 }
-
-.section h2 {
-  font-size: clamp(30px, 4vw, 48px);
-  line-height: 1.1;
-  margin-bottom: 18px;
-  text-transform: uppercase;
-}
-
-.intro {
-  max-width: 760px;
-  color: var(--muted);
-  margin-bottom: 40px;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  margin-top: -35px;
-  position: relative;
-  z-index: 3;
-  max-width: 1152px;
-  margin-left: auto;
-  margin-right: auto;
-  padding: 0 24px;
-}
-
-.stat {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  padding: 25px;
-}
-
-.stat strong {
-  display: block;
-  color: var(--green);
-  font-size: 27px;
-  margin-bottom: 5px;
-}
-
-.stat span {
-  color: var(--muted);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.aircraft-section {
-  background: #0c151a;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.aircraft-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-  margin-top: 38px;
-}
-
-.aircraft {
-  position: relative;
-  overflow: hidden;
-  min-height: 260px;
-  background: linear-gradient(135deg, #1a2a30, #10191e);
-  border: 1px solid var(--line);
-  padding: 30px;
-  transition: .25s;
-}
-
-.aircraft:hover {
-  transform: translateY(-5px);
-  border-color: var(--green);
-}
-
-.aircraft-number {
-  color: var(--green);
-  font-size: 11px;
-  letter-spacing: 3px;
-}
-
-.aircraft h3 {
-  font-size: 30px;
-  margin: 13px 0 8px;
-  text-transform: uppercase;
-}
-
-.aircraft p {
-  max-width: 480px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.aircraft-tag {
-  display: inline-block;
-  margin-top: 22px;
-  border: 1px solid var(--line);
-  padding: 7px 10px;
-  color: var(--green);
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.aircraft-symbol {
-  position: absolute;
-  right: 20px;
-  bottom: 8px;
-  font-size: 82px;
-  opacity: .10;
-  transform: rotate(-15deg);
-}
-
-.business-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin-top: 35px;
-}
-
-.business-card {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  padding: 27px;
-}
-
-.business-card .icon {
-  color: var(--green);
-  font-size: 27px;
-  margin-bottom: 16px;
-}
-
-.business-card h3 {
-  font-size: 18px;
-  margin-bottom: 10px;
-}
-
-.business-card p {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.invest-section {
-  background: linear-gradient(135deg, #101c20, #0a1115);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.invest-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin-top: 35px;
-}
-
-.invest-card {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  padding: 30px;
-}
-
-.invest-card.featured {
-  border-color: var(--green);
-  background: linear-gradient(145deg, #1c2a23, #111c20);
-}
-
-.invest-card .amount {
-  color: var(--green);
-  font-size: 32px;
-  font-weight: bold;
-  margin: 15px 0;
-}
-
-.invest-card h3 {
-  font-size: 17px;
-  text-transform: uppercase;
-}
-
-.invest-card p, .invest-card li {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.invest-card ul {
-  padding-left: 18px;
-  margin-top: 18px;
-}
-
-.invest-card li { margin: 8px 0; }
-
-.calculator {
-  margin-top: 45px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  padding: 30px;
-}
-
-.calculator label {
-  display: block;
-  color: var(--muted);
-  font-size: 13px;
-  margin: 18px 0 8px;
-}
-
-.calculator select, .calculator input {
-  width: 100%;
-  padding: 14px;
-  color: var(--white);
-  background: #071014;
-  border: 1px solid var(--line);
-  font-size: 15px;
-}
-
-.calculate-btn {
-  margin-top: 20px;
-  padding: 14px 22px;
-  background: var(--green);
-  color: #10170c;
-  border: 0;
-  cursor: pointer;
-  font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.result {
-  margin-top: 20px;
-  padding: 18px;
-  background: #081116;
-  border-left: 3px solid var(--green);
-  color: var(--muted);
-}
-
-.result strong {
-  display: block;
-  color: var(--green);
-  font-size: 25px;
-}
-
-.contact {
-  background: #0c151a;
-  border-top: 1px solid var(--line);
-}
-
-.contact-panel {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  padding: 35px;
-  max-width: 760px;
-  margin-top: 30px;
-}
-
-.contact-panel p {
-  color: var(--muted);
-  margin: 10px 0;
-}
-
-.contact-panel a { color: var(--green); }
-
-footer {
-  padding: 35px 24px;
-  border-top: 1px solid var(--line);
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-footer p { margin: 8px 0; }
-
-.footer-logo {
-  color: var(--white);
-  font-size: 20px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  margin-bottom: 12px;
-}
-
-.footer-logo span { color: var(--green); }
-
-@media(max-width: 800px) {
-  .stats { grid-template-columns: repeat(2, 1fr); }
-  .business-grid { grid-template-columns: 1fr; }
-  .invest-grid { grid-template-columns: 1fr; }
-  .nav { align-items: flex-start; flex-direction: column; }
-}
-
-@media(max-width: 600px) {
-  .aircraft-grid { grid-template-columns: 1fr; }
-  .hero { min-height: 560px; }
-  .hero h1 { font-size: 43px; }
-  .stats { margin-top: 0; padding-top: 20px; }
-  .section { padding: 65px 20px; }
+@media(max-width:600px){
+  nav{align-items:flex-start;flex-direction:column}
+  .cards,.invest-cards{grid-template-columns:1fr}
+  .future-grid{grid-template-columns:1fr}
+  .hero{min-height:570px}
+  .hero h1{font-size:47px}
+  .section{padding:65px 20px}
+  .company-banner{min-height:250px}
 }
 </style>
 </head>
@@ -465,245 +453,410 @@ footer p { margin: 8px 0; }
 <body>
 
 <header>
-  <nav class="nav">
-    <a class="logo" href="#top">QUORUM <span>INVEST</span></a>
-    <div class="nav-links">
-      <a href="#despre">DESPRE</a>
-      <a href="#avioane">AERONAVE</a>
-      <a href="#activitate">ACTIVITATE</a>
-      <a href="#investitie">SCENARII</a>
-      <a href="#contact">CONTACT</a>
-    </div>
-  </nav>
+<nav>
+  <a href="#top" class="logo">QUORUM <span>INVEST</span></a>
+  <div class="navlinks">
+    <a href="#companii">COMPANII</a>
+    <a href="#spacex">SPACEX</a>
+    <a href="#tesla">TESLA</a>
+    <a href="#viitor">VIITOR</a>
+    <a href="#analiza">ANALIZĂ</a>
+    <a href="#contact">CONTACT</a>
+  </div>
+</nav>
 </header>
 
 <main id="top">
 
 <section class="hero">
   <div class="hero-content">
-    <div class="eyebrow">QUORUM INVEST / AEROSPACE & DEFENSE</div>
-    <h1>Tehnologie.<br><span>Putere.</span><br>Inovație.</h1>
+    <div class="kicker">QUORUM INVEST / FUTURE TECHNOLOGY</div>
+    <h1>Dincolo de<br><span>orizont.</span><br>În viitor.</h1>
     <p>
-      O prezentare a companiei Lockheed Martin și a rolului său
-      în industria aerospațială, apărare și tehnologiile avansate.
+      Explorăm două ecosisteme tehnologice care transformă
+      transportul, energia, comunicațiile și accesul la spațiu:
+      SpaceX și Tesla.
     </p>
-    <div class="hero-buttons">
-      <a class="btn primary" href="#avioane">Explorează aeronavele</a>
-      <a class="btn" href="#investitie">Vezi scenariile</a>
+    <div class="actions">
+      <a class="btn primary" href="#companii">Explorează companiile</a>
+      <a class="btn" href="#analiza">Analiză financiară</a>
     </div>
   </div>
 </section>
 
-<div class="stats">
-  <div class="stat">
-    <strong>1912</strong>
-    <span>Origini istorice</span>
+<div class="metrics">
+  <div class="metric">
+    <strong>SPACE</strong>
+    <span>Explorare spațială</span>
   </div>
-  <div class="stat">
-    <strong>Aerospace</strong>
-    <span>Industrie</span>
+  <div class="metric">
+    <strong>ENERGY</strong>
+    <span>Energie sustenabilă</span>
   </div>
-  <div class="stat">
-    <strong>Global</strong>
-    <span>Prezență internațională</span>
+  <div class="metric">
+    <strong>AI & TECH</strong>
+    <span>Tehnologii avansate</span>
   </div>
-  <div class="stat">
-    <strong>Innovation</strong>
-    <span>Cercetare și dezvoltare</span>
+  <div class="metric">
+    <strong>2030+</strong>
+    <span>Orizont tehnologic</span>
   </div>
 </div>
 
-<section class="section" id="despre">
-  <div class="section-label">01 / Compania</div>
-  <h2>Despre Lockheed Martin</h2>
+<section class="section" id="companii">
+  <div class="section-label">01 / Ecosisteme tehnologice</div>
+  <h2>Două companii. Două direcții.</h2>
   <p class="intro">
-    <strong>Lockheed Martin Corporation</strong> este o companie americană
-    din domeniul aerospațial și al apărării. Activitatea sa include
-    dezvoltarea aeronavelor, sistemelor spațiale, tehnologiilor
-    de securitate și soluțiilor avansate pentru clienți instituționali.
+    Selectează compania pentru a explora produsele, tehnologiile
+    și direcțiile sale de dezvoltare.
   </p>
-  <p class="intro">
-    Compania este cunoscută pentru programe aeronautice importante,
-    inclusiv avioane de luptă și aeronave militare de transport.
-    Activitatea sa se desfășoară într-un sector influențat de contracte
-    guvernamentale, bugete de apărare și evoluții tehnologice.
-  </p>
-</section>
 
-<section class="aircraft-section" id="avioane">
-  <div class="section">
-    <div class="section-label">02 / Aeronautică</div>
-    <h2>Modele de avioane</h2>
-    <p class="intro">
-      Patru dintre cele mai cunoscute aeronave asociate cu
-      Lockheed Martin și programele sale aeronautice.
-    </p>
+  <div class="company-switch">
+    <button class="switch-btn active" onclick="showCompany('spacex',this)">
+      SPACEX
+    </button>
+    <button class="switch-btn tesla" onclick="showCompany('tesla',this)">
+      TESLA
+    </button>
+  </div>
 
-    <div class="aircraft-grid">
-
-      <article class="aircraft">
-        <div class="aircraft-number">MODEL 01 / FIFTH GENERATION</div>
-        <div class="aircraft-symbol">✈</div>
-        <h3>F-35 Lightning II</h3>
+  <div id="spacex" class="company-panel active">
+    <div class="company-banner spacex-banner">
+      <div>
+        <div class="kicker">SPACE TECHNOLOGY</div>
+        <h3>SpaceX</h3>
         <p>
-          Aeronavă multirol de generația a cincea, dezvoltată
-          pentru misiuni aeriene și cooperare între forțele
-          aeriene, navale și terestre.
+          Rachete reutilizabile, nave spațiale și conectivitate
+          globală prin sateliți.
         </p>
-        <span class="aircraft-tag">Multirol / Stealth</span>
+      </div>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=900&q=85" alt="Lansare de rachetă">
+        <div class="card-body">
+          <h3>Falcon 9</h3>
+          <p>
+            Rachetă în două trepte, proiectată pentru transportul
+            sateliților, încărcăturilor și echipajelor în spațiu.
+            Prima treaptă este concepută pentru reutilizare.
+          </p>
+          <span class="tag">Reusable launch vehicle</span>
+        </div>
       </article>
 
-      <article class="aircraft">
-        <div class="aircraft-number">MODEL 02 / AIR SUPERIORITY</div>
-        <div class="aircraft-symbol">✈</div>
-        <h3>F-22 Raptor</h3>
-        <p>
-          Avion de superioritate aeriană, proiectat pentru
-          performanță avansată și integrarea tehnologiilor
-          moderne de aviație militară.
-        </p>
-        <span class="aircraft-tag">Superioritate aeriană</span>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1541185934-01b600ea069c?auto=format&fit=crop&w=900&q=85" alt="Rachetă spațială">
+        <div class="card-body">
+          <h3>Falcon Heavy</h3>
+          <p>
+            Sistem de lansare greu, format dintr-un nucleu central
+            și două boostere laterale, destinat încărcăturilor
+            de mari dimensiuni.
+          </p>
+          <span class="tag">Heavy lift</span>
+        </div>
       </article>
 
-      <article class="aircraft">
-        <div class="aircraft-number">MODEL 03 / MULTIROLE</div>
-        <div class="aircraft-symbol">✈</div>
-        <h3>F-16 Fighting Falcon</h3>
-        <p>
-          Aeronavă multirol utilizată de numeroase forțe aeriene
-          din întreaga lume. Este unul dintre cele mai cunoscute
-          programe de aviație militară.
-        </p>
-        <span class="aircraft-tag">Avion multirol</span>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=85" alt="Explorare spațială">
+        <div class="card-body">
+          <h3>Starship</h3>
+          <p>
+            Sistem de transport spațial proiectat pentru
+            reutilizare și misiuni către orbita Pământului,
+            Lună și destinații îndepărtate.
+          </p>
+          <span class="tag">Next generation</span>
+        </div>
       </article>
 
-      <article class="aircraft">
-        <div class="aircraft-number">MODEL 04 / TACTICAL AIRCRAFT</div>
-        <div class="aircraft-symbol">✈</div>
-        <h3>F-15 Eagle</h3>
-        <p>
-          Familie de aeronave de luptă proiectată pentru
-          performanțe ridicate și misiuni de apărare aeriană.
-          Programul are o istorie îndelungată.
-        </p>
-        <span class="aircraft-tag">Aviație militară</span>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=900&q=85" alt="Pământ văzut din spațiu">
+        <div class="card-body">
+          <h3>Dragon</h3>
+          <p>
+            Navă spațială utilizată pentru transportul de marfă
+            și echipaje, inclusiv în misiuni către Stația
+            Spațială Internațională.
+          </p>
+          <span class="tag">Spacecraft</span>
+        </div>
       </article>
 
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1516849841032-87cbac4d88f7?auto=format&fit=crop&w=900&q=85" alt="Sateliți pe orbită">
+        <div class="card-body">
+          <h3>Starlink</h3>
+          <p>
+            Rețea de sateliți care furnizează servicii de
+            conectivitate la internet în numeroase regiuni
+            ale lumii.
+          </p>
+          <span class="tag">Satellite network</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=85" alt="Galaxie și stele">
+        <div class="card-body">
+          <h3>Explorarea planetei Marte</h3>
+          <p>
+            Un obiectiv strategic pe termen lung al programului
+            Starship este dezvoltarea capacităților necesare
+            transportului către Marte.
+          </p>
+          <span class="tag">Deep space exploration</span>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div id="tesla" class="company-panel tesla-panel">
+    <div class="company-banner tesla-banner">
+      <div>
+        <div class="kicker" style="color:#ff7378">ELECTRIC MOBILITY & ENERGY</div>
+        <h3>Tesla</h3>
+        <p>
+          Mobilitate electrică, stocarea energiei și tehnologii
+          software pentru transportul viitorului.
+        </p>
+      </div>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=900&q=85" alt="Tesla Model S">
+        <div class="card-body">
+          <h3>Model S</h3>
+          <p>
+            Sedan electric premium, cu accent pe performanță,
+            autonomie, tehnologie și confort.
+          </p>
+          <span class="tag">Electric sedan</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=900&q=85" alt="Tesla Model 3">
+        <div class="card-body">
+          <h3>Model 3</h3>
+          <p>
+            Sedan electric conceput pentru utilizarea zilnică,
+            eficiență și integrarea tehnologiilor digitale.
+          </p>
+          <span class="tag">Electric sedan</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1568844293986-8d0400bd4745?auto=format&fit=crop&w=900&q=85" alt="SUV electric">
+        <div class="card-body">
+          <h3>Model X</h3>
+          <p>
+            SUV electric cu spațiu interior generos și
+            caracteristici tehnologice specifice gamei Tesla.
+          </p>
+          <span class="tag">Electric SUV</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=900&q=85" alt="SUV electric Tesla">
+        <div class="card-body">
+          <h3>Model Y</h3>
+          <p>
+            SUV electric destinat utilizării cotidiene,
+            cu accent pe spațiu, funcționalitate și eficiență.
+          </p>
+          <span class="tag">Electric SUV</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1551830820-330a71b99659?auto=format&fit=crop&w=900&q=85" alt="Vehicul electric futurist">
+        <div class="card-body">
+          <h3>Cybertruck</h3>
+          <p>
+            Vehicul electric cu design geometric distinctiv,
+            structură robustă și arhitectură neconvențională.
+          </p>
+          <span class="tag">Electric pickup</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=900&q=85" alt="Panouri solare">
+        <div class="card-body">
+          <h3>Energy & Storage</h3>
+          <p>
+            Soluții de stocare a energiei și produse solare
+            pentru locuințe, companii și infrastructură.
+          </p>
+          <span class="tag">Energy systems</span>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="section" id="activitate">
-  <div class="section-label">03 / Domenii de activitate</div>
-  <h2>Tehnologie și infrastructură</h2>
-  <p class="intro">
-    Activitatea companiei acoperă mai multe sectoare tehnologice
-    importante pentru industria aerospațială.
-  </p>
+<section class="dark-section" id="viitor">
+  <div class="section">
+    <div class="section-label">02 / Orizont strategic</div>
+    <h2>Tehnologia viitorului</h2>
+    <p class="intro">
+      Direcții de dezvoltare care pot influența industria
+      aerospațială, energia și transportul în următorii ani.
+    </p>
 
-  <div class="business-grid">
-    <div class="business-card">
-      <div class="icon">✈</div>
-      <h3>Aeronautică</h3>
-      <p>
-        Proiectarea, dezvoltarea și susținerea aeronavelor
-        militare și a sistemelor aeronautice.
-      </p>
-    </div>
-
-    <div class="business-card">
-      <div class="icon">◉</div>
-      <h3>Sisteme spațiale</h3>
-      <p>
-        Programe spațiale, tehnologii pentru sateliți
-        și soluții pentru explorarea spațiului.
-      </p>
-    </div>
-
-    <div class="business-card">
-      <div class="icon">⌁</div>
-      <h3>Securitate și tehnologie</h3>
-      <p>
-        Soluții tehnologice integrate, sisteme de informații
-        și infrastructură avansată.
-      </p>
+    <div class="future-grid">
+      <div class="future-card">
+        <div class="number">01 / SPACE</div>
+        <h3>Transport reutilizabil</h3>
+        <p>
+          Reducerea costurilor și creșterea frecvenței
+          transportului de încărcături în spațiu.
+        </p>
+      </div>
+      <div class="future-card">
+        <div class="number">02 / CONNECTIVITY</div>
+        <h3>Internet prin satelit</h3>
+        <p>
+          Extinderea conectivității în regiuni unde
+          infrastructura terestră este limitată.
+        </p>
+      </div>
+      <div class="future-card">
+        <div class="number">03 / MOBILITY</div>
+        <h3>Mobilitate electrică</h3>
+        <p>
+          Dezvoltarea vehiculelor electrice și a
+          infrastructurii de încărcare.
+        </p>
+      </div>
+      <div class="future-card">
+        <div class="number">04 / ENERGY</div>
+        <h3>Stocarea energiei</h3>
+        <p>
+          Sisteme de baterii și tehnologii de gestionare
+          a energiei pentru rețele și consumatori.
+        </p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="invest-section" id="investitie">
-  <div class="section">
-    <div class="section-label">04 / Analiză financiară</div>
-    <h2>Scenarii de capital</h2>
-    <p class="intro">
-      Exemple orientative de capital analizat pe un interval
-      ipotetic de trei luni. Valorile de mai jos reprezintă
-      sume de referință, nu oferte de investiții.
-    </p>
+<section class="section" id="analiza">
+  <div class="section-label">03 / Analiză orientativă</div>
+  <h2>Scenarii de capital</h2>
+  <p class="intro">
+    Exemple de sume utilizate pentru simulări matematice.
+    Perioada de analiză selectată este de trei luni.
+    Aceste valori nu reprezintă pachete de investiții,
+    randamente promise sau oferte de subscriere.
+  </p>
 
-    <div class="invest-grid">
-
-      <div class="invest-card">
-        <h3>Capital A</h3>
-        <div class="amount">$7.500</div>
-        <p>Scenariu orientativ de analiză.</p>
-        <ul>
-          <li>Orizont analizat: 3 luni</li>
-          <li>Monitorizarea evoluției acțiunii</li>
-          <li>Analiza rezultatelor financiare</li>
-          <li>Evaluarea riscului de piață</li>
-        </ul>
-      </div>
-
-      <div class="invest-card featured">
-        <h3>Capital B</h3>
-        <div class="amount">$10.000</div>
-        <p>Scenariu orientativ de analiză.</p>
-        <ul>
-          <li>Orizont analizat: 3 luni</li>
-          <li>Urmărirea evoluției sectorului</li>
-          <li>Analiza contractelor și comenzilor</li>
-          <li>Evaluarea indicatorilor financiari</li>
-        </ul>
-      </div>
-
-      <div class="invest-card">
-        <h3>Capital C</h3>
-        <div class="amount">$15.000</div>
-        <p>Scenariu orientativ de analiză.</p>
-        <ul>
-          <li>Orizont analizat: 3 luni</li>
-          <li>Analiza performanței companiei</li>
-          <li>Monitorizarea pieței bursiere</li>
-          <li>Evaluarea expunerii la risc</li>
-        </ul>
-      </div>
-
+  <div class="invest-cards">
+    <div class="invest-card">
+      <h3>Capital A</h3>
+      <div class="amount">$7.500</div>
+      <p>Exemplu de capital pentru analiză.</p>
+      <ul>
+        <li>Orizont ipotetic: 3 luni</li>
+        <li>Analiza evoluției pieței</li>
+        <li>Monitorizarea sectorului tehnologic</li>
+      </ul>
     </div>
 
-    <div class="calculator">
-      <h3>Calculator orientativ</h3>
-      <p style="color:var(--muted);font-size:13px;margin-top:8px;">
-        Selectează un capital și introdu o variație ipotetică
-        pentru a calcula valoarea matematică rezultată.
-      </p>
+    <div class="invest-card featured">
+      <h3>Capital B</h3>
+      <div class="amount">$10.000</div>
+      <p>Exemplu de capital pentru analiză.</p>
+      <ul>
+        <li>Orizont ipotetic: 3 luni</li>
+        <li>Analiza rezultatelor financiare</li>
+        <li>Comparație între sectoare</li>
+      </ul>
+    </div>
 
-      <label for="capital">Capital inițial</label>
-      <select id="capital">
-        <option value="7500">$7.500</option>
-        <option value="10000">$10.000</option>
-        <option value="15000">$15.000</option>
-      </select>
+    <div class="invest-card">
+      <h3>Capital C</h3>
+      <div class="amount">$15.000</div>
+      <p>Exemplu de capital pentru analiză.</p>
+      <ul>
+        <li>Orizont ipotetic: 3 luni</li>
+        <li>Evaluarea riscului de piață</li>
+        <li>Analiza scenariilor economice</li>
+      </ul>
+    </div>
+  </div>
 
-      <label for="variation">Variație ipotetică (%)</label>
-      <input id="variation" type="number" value="5" step="0.5">
+  <div class="calculator">
+    <h3>Calculator de simulare</h3>
+    <p style="color:var(--muted);font-size:13px;margin-top:8px">
+      Introdu o variație ipotetică pentru a vedea cum se modifică
+      matematic valoarea capitalului. Nu este o prognoză de piață.
+    </p>
 
-      <button class="calculate-btn" onclick="calculate()">Calculează</button>
+    <label for="capital">Selectează capitalul</label>
+    <select id="capital">
+      <option value="7500">$7.500</option>
+      <option value="10000">$10.000</option>
+      <option value="15000">$15.000</option>
+    </select>
 
-      <div class="result" id="result">
-        <span>Valoare calculată</span>
-        <strong>$7.875,00</strong>
-        <span>Exemplu matematic pentru o variație ipotetică de 5%.</span>
+    <label for="variation">Variație ipotetică (%)</label>
+    <input id="variation" type="number" value="5" step="0.5">
+
+    <button class="btn primary" style="margin-top:20px" onclick="calculate()">
+      Calculează simularea
+    </button>
+
+    <div class="result" id="result">
+      <span>Valoare matematică rezultată</span>
+      <strong>$7,875.00</strong>
+      <span>Exemplu calculat pentru o variație ipotetică de 5%.</span>
+    </div>
+  </div>
+</section>
+
+<section class="dark-section">
+  <div class="section">
+    <div class="section-label">04 / Evoluție tehnologică</div>
+    <h2>Etape importante</h2>
+    <p class="intro">
+      Repere istorice din evoluția celor două companii.
+    </p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <h3>2002 – SpaceX</h3>
+        <p>Fondarea companiei Space Exploration Technologies.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>2003 – Tesla</h3>
+        <p>Fondarea Tesla Motors, companie axată pe mobilitatea electrică.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>2008 – Falcon 1</h3>
+        <p>Falcon 1 devine prima rachetă cu combustibil lichid dezvoltată privat care ajunge pe orbită.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>2010 – Tesla pe bursă</h3>
+        <p>Tesla devine companie listată public în Statele Unite.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>2012 – Dragon</h3>
+        <p>Nava Dragon ajunge la Stația Spațială Internațională.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>2015 – Energie</h3>
+        <p>Tesla lansează Powerwall, sistem de stocare a energiei pentru locuințe.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>2018 – Falcon Heavy</h3>
+        <p>Prima lansare a sistemului Falcon Heavy.</p>
       </div>
     </div>
   </div>
@@ -714,16 +867,17 @@ footer p { margin: 8px 0; }
     <div class="section-label">05 / Contact</div>
     <h2>Quorum Invest</h2>
     <p class="intro">
-      Pentru informații despre această prezentare și despre
-      activitatea Quorum Invest, poți utiliza datele de contact
-      de mai jos.
+      Pentru informații referitoare la această prezentare,
+      poți utiliza datele de contact de mai jos.
     </p>
 
-    <div class="contact-panel">
+    <div class="contact-box">
       <h3>Radu Simion Bogdan</h3>
       <p>Persoană de contact – Quorum Invest</p>
       <p>Website: radusimionquorum.github.io</p>
-      <p>Email: <a href="mailto:ADRESA_TA_DE_EMAIL">ADRESA_TA_DE_EMAIL</a></p>
+      <p>Email:
+        <a href="mailto:ADRESA_TA_DE_EMAIL">ADRESA_TA_DE_EMAIL</a>
+      </p>
     </div>
   </div>
 </section>
@@ -732,42 +886,59 @@ footer p { margin: 8px 0; }
 
 <footer>
   <div class="footer-logo">QUORUM <span>INVEST</span></div>
-  <p>Prezentare independentă realizată de Quorum Invest.</p>
+  <p>Prezentare independentă despre SpaceX și Tesla.</p>
   <p>
     Quorum Invest nu este afiliat, sponsorizat sau aprobat
-    de Lockheed Martin Corporation.
+    de SpaceX, Inc. sau Tesla, Inc.
   </p>
   <p>
-    Această pagină are scop informativ și nu reprezintă
-    consultanță financiară, ofertă sau recomandare de investiții.
-    Investițiile în acțiuni implică riscuri, inclusiv pierderea
-    capitalului investit.
+    SpaceX și Tesla sunt menționate exclusiv în scop informativ.
+    Această pagină nu reprezintă o ofertă de investiții,
+    consultanță financiară sau promisiune de randament.
+  </p>
+  <p>
+    Investițiile implică riscuri, inclusiv posibilitatea
+    pierderii parțiale sau totale a capitalului.
   </p>
   <p>© 2026 Quorum Invest. Toate drepturile rezervate.</p>
 </footer>
 
 <script>
-function calculate() {
-  const capital = Number(document.getElementById("capital").value);
-  const variation = Number(document.getElementById("variation").value);
+function showCompany(id,button){
+  document.querySelectorAll(".company-panel").forEach(panel=>{
+    panel.classList.remove("active");
+  });
 
-  if (!Number.isFinite(variation)) {
-    document.getElementById("result").innerHTML =
-      "Introdu o variație numerică validă.";
+  document.querySelectorAll(".switch-btn").forEach(btn=>{
+    btn.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+  button.classList.add("active");
+}
+
+function calculate(){
+  const capital=Number(document.getElementById("capital").value);
+  const variation=Number(document.getElementById("variation").value);
+  const result=document.getElementById("result");
+
+  if(!Number.isFinite(variation)){
+    result.innerHTML="Introdu o variație numerică validă.";
     return;
   }
 
-  const finalValue = capital * (1 + variation / 100);
-  const formatted = finalValue.toLocaleString("en-US", {
-    style: "currency",
-    currency: "USD"
+  const finalValue=capital*(1+variation/100);
+
+  const formatted=finalValue.toLocaleString("en-US",{
+    style:"currency",
+    currency:"USD"
   });
 
-  document.getElementById("result").innerHTML =
-    "<span>Valoare matematică rezultată</span>" +
-    "<strong>" + formatted + "</strong>" +
-    "<span>Calcul ipotetic pentru o variație de " +
-    variation + "%, fără comisioane sau taxe.</span>";
+  result.innerHTML=
+    "<span>Valoare matematică rezultată</span>"+
+    "<strong>"+formatted+"</strong>"+
+    "<span>Calcul ipotetic pentru o variație de "+
+    variation+"%, fără taxe sau comisioane.</span>";
 }
 </script>
 
