@@ -1,47 +1,9 @@
-#!/usr/bin/env python3
-"""
-Generator pentru pagina de ofertă de investiție Boeing Co. (GitHub Pages).
-Rulezi:   python generate_site.py   ->  creează index.html
-Apoi urci index.html în repo și activezi Settings > Pages > Deploy from branch.
-"""
-import json
-from pathlib import Path
-
-# ======================= CONFIGURARE (editezi doar aici) =======================
-CFG = {
-    "broker": "Radu Simion Bogdan",
-    "broker_title": "Broker autorizat",
-    "broker_photo": "img/radu.jpg",                     # <- poza brokerului, ex. "img/radu.jpg" (gol = inițiale RB)
-    "contact_name": "Nume Prenume",         # <- de completat (persoana de contact)
-    "email": "adresa@exemplu.ro",           # <- de completat (se afișează în cardul de contact)
-    # Formular: pentru ca solicitările să AJUNGĂ la tine, creează un formular gratuit pe formspree.io
-    # și lipește aici adresa lui, ex. "https://formspree.io/f/xxxxxxx". Gol = cererile NU merg nicăieri.
-    "form_endpoint": "",
-    "fee": "de completat",                  # <- comisionul tău real
-    # Poze reale (Wikimedia Commons, licență liberă). Le poți înlocui cu ale tale, ex. "img/737.jpg". Gol = ilustrație vectorială.
-    "photos": {
-        "737": "https://commons.wikimedia.org/wiki/Special:FilePath/20090319_Air_China_YL921_2845_(BEJ)_737-800_Exteriors.jpg?width=900",
-        "787": "https://commons.wikimedia.org/wiki/Special:FilePath/At_Boeing%27s_Everett_factory_near_Seattle_%289130160595%29.jpg?width=900",
-        "line": "https://commons.wikimedia.org/wiki/Special:FilePath/Boeing_Everett_Plant.jpg?width=900",
-        "787f": "https://commons.wikimedia.org/wiki/Special:FilePath/787_First_Flight.jpg?width=900",
-        "777a": "https://commons.wikimedia.org/wiki/Special:FilePath/Emirates_b777-300er_a6-ebm_arp.jpg?width=900",
-        "777b": "https://commons.wikimedia.org/wiki/Special:FilePath/American_Airlines.Boeing_777-223ER.2009.jpg?width=900",
-    },
-    "period_months": 3,
-    "plans": [
-        {"name": "Start",   "amount": 10000, "tag": "Primul pas"},
-        {"name": "Growth",  "amount": 15000, "tag": "Cel mai ales", "featured": True},
-        {"name": "Premium", "amount": 23000, "tag": "Poziție puternică"},
-    ],
-}
-# ==============================================================================
-
-HTML = r"""<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ofertă de investiție Boeing (NYSE: BA) · __BROKER__</title>
+<title>Ofertă de investiție Boeing (NYSE: BA) · Radu Simion Bogdan</title>
 <meta name="description" content="Ofertă de investiție în Boeing Co. pe 3 luni: pachete de 10.000, 15.000 și 23.000 USD.">
 <style>
 :root{--bg:#05070f;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--txt:#eaf0ff;--mut:#93a0c0;
@@ -210,9 +172,9 @@ button.cta{border:0;cursor:pointer;font:inherit;font-weight:700;width:100%;margi
 <div class="ticker"><div class="tk"><span><b>NYSE: BA</b></span><span>FONDATĂ 1916</span><span>737</span><span>777</span><span>787 DREAMLINER</span><span>DEFENSE &amp; SPACE</span><span>GLOBAL SERVICES</span><span>ARLINGTON, VA</span><span><b>NYSE: BA</b></span><span>FONDATĂ 1916</span><span>737</span><span>777</span><span>787 DREAMLINER</span><span>DEFENSE &amp; SPACE</span><span>GLOBAL SERVICES</span><span>ARLINGTON, VA</span></div></div>
 
 <header class="rv">
-  <div class="badge"><i class="dot"></i> Ofertă deschisă · perioadă __MONTHS__ luni</div>
+  <div class="badge"><i class="dot"></i> Ofertă deschisă · perioadă 3 luni</div>
   <h1>Investește în <span class="grad">Boeing Co.</span><br>un gigant al aviației mondiale</h1>
-  <p>Trei pachete de intrare, o perioadă clară de __MONTHS__ luni și îndrumare personalizată din partea brokerului <b>__BROKER__</b>.</p>
+  <p>Trei pachete de intrare, o perioadă clară de 3 luni și îndrumare personalizată din partea brokerului <b>Radu Simion Bogdan</b>.</p>
   <a class="cta" href="#planuri">Vezi pachetele →</a>
 </header>
 <div class="hero-art rv">
@@ -224,15 +186,15 @@ button.cta{border:0;cursor:pointer;font:inherit;font-weight:700;width:100%;margi
   <div class="stat"><b data-n="1916" data-f="raw">0</b><small>Anul înființării</small></div>
   <div class="stat"><b>~170.000</b><small>Angajați la nivel global</small></div>
   <div class="stat"><b>3</b><small>Divizii de business</small></div>
-  <div class="stat"><b data-n="__MONTHS__">0</b><small>Luni perioadă investiție</small></div>
+  <div class="stat"><b data-n="3">0</b><small>Luni perioadă investiție</small></div>
 </section>
 
 <h2 id="planuri" class="rv">Alege pachetul tău</h2>
-<p class="sub rv">Trei sume de start. Aceeași companie. Aceeași perioadă de __MONTHS__ luni.</p>
+<p class="sub rv">Trei sume de start. Aceeași companie. Aceeași perioadă de 3 luni.</p>
 <section class="plans" id="plans"></section>
 
 <div class="glass slider rv">
-  <div style="color:var(--mut)">Simulator ilustrativ · variația prețului acțiunii la finalul celor __MONTHS__ luni</div>
+  <div style="color:var(--mut)">Simulator ilustrativ · variația prețului acțiunii la finalul celor 3 luni</div>
   <output id="pct">0%</output>
   <input id="rng" type="range" min="-25" max="25" step="1" value="0">
   <div class="rng"><span>−25%</span><span>0%</span><span>+25%</span></div>
@@ -298,13 +260,13 @@ button.cta{border:0;cursor:pointer;font:inherit;font-weight:700;width:100%;margi
 
 <section class="glass broker rv" id="contact">
   <div class="avatar" id="bph">RB</div>
-  <div><h3>__BROKER__</h3><small>__BTITLE__ · comision: __FEE__</small></div>
-  <div><small>Persoană de contact<br><b>__CNAME__</b><br>__EMAIL__</small></div>
+  <div><h3>Radu Simion Bogdan</h3><small>Broker autorizat · comision: de completat</small></div>
+  <div><small>Persoană de contact<br><b>Nume Prenume</b><br>adresa@exemplu.ro</small></div>
   <button type="button" class="cta" style="margin:0;width:auto" data-plan="Informații">Solicită oferta</button>
 </section>
 
 
-<footer>© <span id="y"></span> __BROKER__ · Toate drepturile rezervate<div class="fine">Valoarea acțiunilor poate crește sau scădea. Cifrele din simulator sunt exemple ilustrative, nu estimări.</div><div class="fine">Foto: Boeing Dreamscape, Maurice King, Dave Sizer, Luis Argerich (CC BY 2.0), Jetstar Airways (CC BY-SA 2.0), Adrian Pingstone (domeniu public), prin Wikimedia Commons.</div></footer>
+<footer>© <span id="y"></span> Radu Simion Bogdan · Toate drepturile rezervate<div class="fine">Valoarea acțiunilor poate crește sau scădea. Cifrele din simulator sunt exemple ilustrative, nu estimări.</div><div class="fine">Foto: Boeing Dreamscape, Maurice King, Dave Sizer, Luis Argerich (CC BY 2.0), Jetstar Airways (CC BY-SA 2.0), Adrian Pingstone (domeniu public), prin Wikimedia Commons.</div></footer>
 </div>
 
 <div class="modal" id="modal" aria-hidden="true"><div class="mbox glass" role="dialog" aria-modal="true">
@@ -323,7 +285,7 @@ button.cta{border:0;cursor:pointer;font:inherit;font-weight:700;width:100%;margi
   <div class="ok" id="mok" hidden><div class="chk">✓</div><h3>Am primit solicitarea dvs.</h3><p>Mulțumim, <b id="mname"></b>! Vă vom contacta în curând.</p><button type="button" class="btn" id="mclose">Închide</button></div>
 </div></div>
 <script>
-const PLANS=__PLANS__, MONTHS=__MONTHS__;
+const PLANS=[{"name": "Start", "amount": 10000, "tag": "Primul pas"}, {"name": "Growth", "amount": 15000, "tag": "Cel mai ales", "featured": true}, {"name": "Premium", "amount": 23000, "tag": "Poziție puternică"}], MONTHS=3;
 const fmt=n=>new Intl.NumberFormat('ro-RO').format(Math.round(n));
 const box=document.getElementById('plans');
 box.innerHTML=PLANS.map((p,i)=>`
@@ -372,7 +334,7 @@ document.querySelectorAll('.plan').forEach(c=>{
 const bar=document.getElementById('bar'),glow=document.getElementById('glow');
 addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 addEventListener('pointermove',e=>{glow.style.transform='translate('+(e.clientX-200)+'px,'+(e.clientY-200)+'px)'},{passive:true});
-const ENDPOINT=__ENDPOINT__;
+const ENDPOINT="";
 const M=document.getElementById('modal'),F=document.getElementById('lead'),OK=document.getElementById('mok'),ERR=document.getElementById('merr'),SB=document.getElementById('msend');
 function openM(plan,amt){
   F.hidden=false;OK.hidden=true;ERR.textContent='';F.reset();SB.disabled=false;
@@ -400,32 +362,11 @@ F.addEventListener('submit',async e=>{
     if(!r.ok)throw 0;done(d.prenume);
   }catch(_){ERR.textContent='Nu s-a putut trimite acum. Încercați din nou.';SB.disabled=false;}
 });
-const BPHOTO=__BPHOTO__;
-if(BPHOTO){const a=document.getElementById('bph'),i=new Image();i.alt='__BROKER__';i.onload=()=>{a.textContent='';a.classList.add('photo');a.appendChild(i)};i.src=BPHOTO;}
-const PHOTOS=__PHOTOS__;
+const BPHOTO="img/radu.jpg";
+if(BPHOTO){const a=document.getElementById('bph'),i=new Image();i.alt='Radu Simion Bogdan';i.onload=()=>{a.textContent='';a.classList.add('photo');a.appendChild(i)};i.src=BPHOTO;}
+const PHOTOS={"737": "https://commons.wikimedia.org/wiki/Special:FilePath/20090319_Air_China_YL921_2845_(BEJ)_737-800_Exteriors.jpg?width=900", "787": "https://commons.wikimedia.org/wiki/Special:FilePath/At_Boeing%27s_Everett_factory_near_Seattle_%289130160595%29.jpg?width=900", "line": "https://commons.wikimedia.org/wiki/Special:FilePath/Boeing_Everett_Plant.jpg?width=900", "787f": "https://commons.wikimedia.org/wiki/Special:FilePath/787_First_Flight.jpg?width=900", "777a": "https://commons.wikimedia.org/wiki/Special:FilePath/Emirates_b777-300er_a6-ebm_arp.jpg?width=900", "777b": "https://commons.wikimedia.org/wiki/Special:FilePath/American_Airlines.Boeing_777-223ER.2009.jpg?width=900"};
 Object.entries(PHOTOS).forEach(([k,v])=>{if(!v)return;const f=document.querySelector('[data-ph="'+k+'"]'),c=f&&f.querySelector('svg');if(!c)return;const o=c.outerHTML,i=new Image();i.alt='Boeing '+k;i.loading='lazy';i.onload=()=>{c.replaceWith(i)};i.src=v;});
 document.getElementById('y').textContent=new Date().getFullYear();
 </script>
 </body>
 </html>
-"""
-
-def build():
-    html = (HTML
-        .replace("__PLANS__", json.dumps(CFG["plans"], ensure_ascii=False))
-        .replace("__MONTHS__", str(CFG["period_months"]))
-        .replace("__BROKER__", CFG["broker"])
-        .replace("__BTITLE__", CFG["broker_title"])
-        .replace("__PHOTOS__", json.dumps(CFG["photos"]))
-        .replace("__BPHOTO__", json.dumps(CFG["broker_photo"]))
-        .replace("__ENDPOINT__", json.dumps(CFG["form_endpoint"]))
-        .replace("__CNAME__", CFG["contact_name"])
-        .replace("__EMAIL__", CFG["email"])
-        .replace("__FEE__", CFG["fee"]))
-    Path("index.html").write_text(html, encoding="utf-8")
-    print("✔ index.html generat. Urcă-l pe GitHub și activează Pages.")
-    if not CFG["form_endpoint"]:
-        print("⚠ ATENȚIE: form_endpoint e gol. Formularul arată mesajul de confirmare, dar solicitările NU ajung la nimeni.")
-
-if __name__ == "__main__":
-    build()
