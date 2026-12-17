@@ -1,771 +1,651 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090b0d">
-<title>QUORUM INVEST | Investment Intelligence</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quorum Invest - prezentare informativă a unor scenarii ipotetice de investiție în acțiunile Boeing.">
+  <meta name="theme-color" content="#09111f">
+  <title>Quorum Invest | Investiții în Boeing</title>
 
-:root{
- --bg:#090b0d;
- --panel:#111518;
- --gold:#c8a96b;
- --gold2:#e8d2a0;
- --text:#f4f1e9;
- --muted:#a5aaa9;
- --border:#ffffff17;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- background:var(--bg);color:var(--text);
- font-family:'DM Sans',sans-serif;
- overflow-x:hidden;
-}
-a{text-decoration:none;color:inherit}
-button,input,select{font:inherit}
-button{cursor:pointer}
-header{
- position:fixed;top:0;width:100%;z-index:20;
- display:flex;justify-content:space-between;
- align-items:center;padding:22px 7%;
- background:#090b0de8;backdrop-filter:blur(18px);
- border-bottom:1px solid var(--border);
-}
-.brand{
- font-family:'Playfair Display',serif;
- font-size:25px;letter-spacing:2px;
- color:var(--gold2);
-}
-.brand small{
- display:block;font-family:'DM Sans',sans-serif;
- font-size:8px;letter-spacing:4px;
- color:#a9aaa5;margin-top:3px;
-}
-nav{display:flex;gap:27px}
-nav a{
- font-size:11px;color:#c5c6c1;
- letter-spacing:1px;transition:.3s;
-}
-nav a:hover{color:var(--gold2)}
-.menu{
- display:none;background:none;border:0;
- color:white;font-size:25px;
-}
-.hero{
- min-height:800px;height:100vh;max-height:1050px;
- display:flex;align-items:center;padding:140px 10%;
- position:relative;overflow:hidden;
- background:
- linear-gradient(90deg,#090b0df5 0%,#090b0dc9 50%,#090b0d35 100%),
- url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=2000&q=90') center/cover;
-}
-.hero:after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(0deg,#090b0d,transparent 35%);
- pointer-events:none;
-}
-.hero-content{max-width:750px;position:relative;z-index:1;animation:enter 1.2s ease}
-.eyebrow{
- color:var(--gold);font-size:10px;
- letter-spacing:4px;font-weight:700;
-}
-h1{
- font-family:'Playfair Display',serif;
- font-size:clamp(50px,7vw,91px);
- font-weight:500;line-height:1.05;
- margin:30px 0;
-}
-h1 span{color:var(--gold2)}
-.hero p{
- color:#c2c3bd;font-size:15px;
- line-height:1.9;max-width:560px;
-}
-.actions{display:flex;gap:15px;flex-wrap:wrap}
-.btn{
- display:inline-flex;justify-content:center;align-items:center;
- padding:16px 27px;margin-top:30px;
- background:var(--gold);color:#111;
- border:1px solid var(--gold);
- font-size:10px;font-weight:700;
- letter-spacing:2px;transition:.3s;
-}
-.btn:hover{
- background:var(--gold2);transform:translateY(-3px);
- box-shadow:0 10px 30px #c8a96b25;
-}
-.btn-outline{background:transparent;color:var(--gold2)}
-.btn-outline:hover{background:#c8a96b17}
-section{padding:105px 8%;scroll-margin-top:85px}
-.heading{text-align:center;margin-bottom:50px}
-.heading .eyebrow{margin-bottom:16px}
-.heading h2{
- font-family:'Playfair Display',serif;
- font-size:clamp(34px,5vw,51px);
- font-weight:500;margin-bottom:16px;
-}
-.heading p{
- color:var(--muted);font-size:14px;
- line-height:1.9;max-width:680px;margin:auto;
-}
-.intro-grid{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:20px;
-}
-.intro-card{
- padding:30px;background:var(--panel);
- border:1px solid var(--border);
- transition:.3s;
-}
-.intro-card:hover{border-color:#c8a96b80;transform:translateY(-5px)}
-.icon{font-size:26px;color:var(--gold);margin-bottom:20px}
-.intro-card h3{font-size:16px;margin-bottom:12px}
-.intro-card p{color:var(--muted);font-size:13px;line-height:1.8}
-.packages{
- display:grid;grid-template-columns:repeat(4,1fr);gap:17px;
- align-items:stretch;
-}
-.package{
- position:relative;background:linear-gradient(145deg,#171b1c,#101314);
- border:1px solid #ffffff20;padding:30px 22px;
- transition:.35s;display:flex;flex-direction:column;
-}
-.package:hover{
- transform:translateY(-8px);
- border-color:var(--gold);
- box-shadow:0 15px 40px #0008;
-}
-.package.featured{border-color:var(--gold)}
-.popular{
- position:absolute;top:-12px;left:50%;
- transform:translateX(-50%);
- white-space:nowrap;background:var(--gold);
- color:#090b0d;font-size:9px;
- letter-spacing:2px;padding:7px 13px;font-weight:700;
-}
-.package-label{
- color:var(--gold);font-size:10px;
- letter-spacing:2px;margin-bottom:22px;
-}
-.package h3{
- font-family:'Playfair Display',serif;
- font-size:24px;margin-bottom:12px;
-}
-.amount{
- font-size:29px;font-weight:700;
- color:var(--gold2);margin-bottom:8px;
-}
-.package .description{
- font-size:12px;color:var(--muted);
- line-height:1.8;min-height:65px;
-}
-.package ul{
- list-style:none;margin:23px 0;flex:1;
-}
-.package li{
- font-size:12px;color:#d0d0ca;
- padding:11px 0;border-bottom:1px solid #ffffff12;
-}
-.package li:before{content:"✓";color:var(--gold);margin-right:10px}
-.package .btn{
- width:100%;font-size:9px;padding:14px 8px;
-}
-.notice{
- text-align:center;color:#8f9692;
- font-size:11px;line-height:1.8;
- margin-top:30px;
-}
-.calculator-section{
- background:linear-gradient(135deg,#15191a,#0b0e10);
- border-top:1px solid var(--border);
- border-bottom:1px solid var(--border);
-}
-.calculator{
- display:grid;grid-template-columns:1fr 1fr;
- gap:45px;max-width:1000px;margin:auto;
- align-items:center;
-}
-.calc-box{
- padding:35px;background:#0b0f10;
- border:1px solid #ffffff20;
-}
-.field{margin-bottom:27px}
-.field label{
- display:block;color:#b9bbb3;
- font-size:11px;letter-spacing:1px;margin-bottom:12px;
-}
-.field input,.field select{
- width:100%;background:#171d1e;
- border:1px solid #ffffff25;
- color:white;padding:14px;outline:none;
-}
-.field input:focus,.field select:focus{border-color:var(--gold)}
-.range-value{
- color:var(--gold2);font-size:21px;
- font-weight:700;margin-bottom:10px;
-}
-input[type=range]{
- width:100%;accent-color:var(--gold);
- padding:0;background:transparent;
-}
-.result{
- padding:35px;background:#c8a96b0d;
- border:1px solid #c8a96b50;
-}
-.result small{
- color:var(--gold);font-size:10px;
- letter-spacing:2px;
-}
-.result h3{
- font-family:'Playfair Display',serif;
- font-size:43px;margin:17px 0;color:var(--gold2);
- overflow-wrap:anywhere;
-}
-.result-row{
- display:flex;justify-content:space-between;
- padding:15px 0;border-bottom:1px solid #ffffff17;
- font-size:12px;gap:12px;
-}
-.result-row span:first-child{color:var(--muted)}
-.result-row strong{text-align:right}
-.chart-area{
- max-width:1000px;margin:45px auto 0;
- padding:25px;background:#0b0f10;
- border:1px solid var(--border);
-}
-.chart-area h3{font-size:14px;margin-bottom:22px}
-canvas{width:100%;height:230px;display:block}
-.assets{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:20px;
-}
-.asset{
- border:1px solid var(--border);
- padding:30px;background:var(--panel);
-}
-.asset h3{
- color:var(--gold2);font-family:'Playfair Display',serif;
- font-size:22px;margin-bottom:13px;
-}
-.asset p{color:var(--muted);font-size:13px;line-height:1.8}
-.asset .tag{
- display:inline-block;color:var(--gold);
- font-size:9px;letter-spacing:2px;margin-bottom:18px;
-}
-.risk{
- background:#171512;
- border:1px solid #c8a96b55;
- padding:35px;max-width:1000px;margin:auto;
-}
-.risk h3{
- color:var(--gold2);font-family:'Playfair Display',serif;
- font-size:26px;margin-bottom:20px;
-}
-.risk p,.risk li{
- color:#b6b5ad;font-size:13px;line-height:1.9;
-}
-.risk ul{padding-left:20px;margin-top:12px}
-.contact{
- text-align:center;
- background:radial-gradient(ellipse at center,#59452630,transparent 70%);
-}
-.contact h2{
- font-family:'Playfair Display',serif;
- font-size:clamp(35px,5vw,55px);margin:20px 0;
-}
-.contact p{color:var(--muted);line-height:1.8}
-.contact-form{
- max-width:520px;margin:35px auto 0;
- display:grid;gap:13px;text-align:left;
-}
-.contact-form input,.contact-form select,.contact-form textarea{
- width:100%;background:#121719;
- border:1px solid #ffffff28;color:white;
- padding:15px;outline:none;
-}
-.contact-form textarea{min-height:100px;resize:vertical}
-.contact-form button{margin-top:5px}
-footer{
- padding:40px 8%;border-top:1px solid var(--border);
- display:flex;justify-content:space-between;gap:20px;
- flex-wrap:wrap;color:#929995;font-size:11px;
- line-height:1.8;
-}
-footer strong{color:var(--gold2)}
-.modal{
- position:fixed;inset:0;background:#000d;
- backdrop-filter:blur(10px);z-index:100;
- display:none;align-items:center;justify-content:center;padding:20px;
-}
-.modal.show{display:flex}
-.modal-content{
- width:min(500px,100%);background:#151a1b;
- border:1px solid var(--gold);padding:35px;
- position:relative;
-}
-.modal-close{
- position:absolute;right:17px;top:12px;
- color:white;background:none;border:0;font-size:25px;
-}
-.modal-content h2{
- font-family:'Playfair Display',serif;
- font-size:30px;margin:15px 0;
-}
-.modal-content p{color:var(--muted);font-size:13px;line-height:1.8}
-.modal-content .btn{width:100%}
-@keyframes enter{
- from{opacity:0;transform:translateY(25px)}
- to{opacity:1;transform:translateY(0)}
-}
-@media(max-width:1050px){
- .packages{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:750px){
- header{padding:17px 5%}
- .menu{display:block}
- nav{
-  display:none;position:absolute;top:70px;left:0;width:100%;
-  background:#101415;padding:25px;
-  flex-direction:column;text-align:center;
- }
- nav.open{display:flex}
- .hero{padding:130px 7%;min-height:750px}
- section{padding:75px 6%}
- .intro-grid,.assets{grid-template-columns:1fr}
- .calculator{grid-template-columns:1fr;gap:20px}
- .packages{gap:25px}
- footer{flex-direction:column}
-}
-@media(max-width:430px){
- .packages{grid-template-columns:1fr}
- .calc-box,.result{padding:23px}
-}
-</style>
+  <style>
+    :root {
+      --bg: #09111f;
+      --panel: #111d30;
+      --panel-light: #17263c;
+      --gold: #d7b56d;
+      --gold-light: #f0d99e;
+      --text: #f4f6fa;
+      --muted: #aab6c8;
+      --line: rgba(255,255,255,.11);
+      --green: #67d6a0;
+      --red: #ff8585;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+    }
+
+    a { color: var(--gold-light); }
+
+    a:focus-visible, button:focus-visible,
+    input:focus-visible, select:focus-visible {
+      outline: 3px solid var(--gold-light);
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(9,17,31,.96);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--gold-light);
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    nav a {
+      color: var(--text);
+      font-size: .92rem;
+      text-decoration: none;
+    }
+
+    nav a:hover { color: var(--gold-light); }
+
+    .hero {
+      padding: 95px 0 85px;
+      background:
+        radial-gradient(ellipse at 80% 20%, rgba(215,181,109,.15), transparent 38%),
+        linear-gradient(135deg, #0b1628, #09111f);
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: .78rem;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.8rem);
+      line-height: 1.08;
+      max-width: 800px;
+      margin: 18px 0;
+    }
+
+    h1 span { color: var(--gold-light); }
+
+    .hero p {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 1.12rem;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 14px 25px;
+      border-radius: 6px;
+      background: var(--gold);
+      color: #101827;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .button:hover { background: var(--gold-light); }
+
+    section { padding: 75px 0; }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 35px;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      line-height: 1.2;
+      margin: 10px 0;
+    }
+
+    .muted { color: var(--muted); }
+
+    .company-card {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 30px;
+      padding: 32px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .ticker {
+      display: inline-block;
+      padding: 6px 12px;
+      border: 1px solid rgba(215,181,109,.5);
+      border-radius: 5px;
+      color: var(--gold-light);
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .company-facts {
+      display: grid;
+      gap: 12px;
+      align-content: center;
+    }
+
+    .fact {
+      padding: 13px 16px;
+      border-radius: 8px;
+      background: var(--panel-light);
+    }
+
+    .fact small {
+      display: block;
+      color: var(--muted);
+    }
+
+    .packages {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .package {
+      padding: 28px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 13px;
+    }
+
+    .package.featured {
+      border-color: var(--gold);
+      box-shadow: 0 0 30px rgba(215,181,109,.09);
+    }
+
+    .package h3 {
+      color: var(--gold-light);
+      margin-top: 0;
+    }
+
+    .amount {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 12px 0;
+    }
+
+    .package p { color: var(--muted); }
+
+    .calculator {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 32px;
+      border-radius: 14px;
+    }
+
+    .calculator-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 15px 0 8px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 13px;
+      background: #0b1628;
+      color: var(--text);
+      border: 1px solid #526078;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .results {
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .result {
+      padding: 17px;
+      background: var(--panel-light);
+      border-radius: 8px;
+    }
+
+    .result strong {
+      display: block;
+      font-size: 1.5rem;
+      margin-top: 5px;
+    }
+
+    .positive { color: var(--green); }
+    .negative { color: var(--red); }
+
+    .notice {
+      margin-top: 20px;
+      padding: 17px;
+      border-left: 4px solid var(--gold);
+      background: rgba(215,181,109,.08);
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .risk-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .risk {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel);
+    }
+
+    .risk h3 { color: var(--gold-light); }
+
+    .disclaimer {
+      border: 1px solid rgba(255,133,133,.4);
+      background: rgba(255,133,133,.06);
+      padding: 25px;
+      border-radius: 10px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 35px 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    footer p { margin: 7px 0; }
+
+    @media (max-width: 760px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px 0;
+      }
+
+      nav { gap: 12px; }
+
+      .company-card,
+      .calculator-grid,
+      .risk-grid,
+      .packages {
+        grid-template-columns: 1fr;
+      }
+
+      section { padding: 55px 0; }
+      .hero { padding: 65px 0; }
+      .calculator { padding: 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
 <header>
- <a href="#home" class="brand">
-  QUORUM INVEST
-  <small>INVESTMENT INTELLIGENCE</small>
- </a>
- <button class="menu" id="menuButton" aria-label="Open menu">☰</button>
- <nav id="navigation">
-  <a href="#home">HOME</a>
-  <a href="#about">ABOUT</a>
-  <a href="#packages">PACKAGES</a>
-  <a href="#calculator">CALCULATOR</a>
-  <a href="#assets">MARKETS</a>
-  <a href="#contact">CONTACT</a>
- </nav>
+  <div class="container nav">
+    <a class="brand" href="#acasa" aria-label="Quorum Invest - pagina principală">
+      QUORUM INVEST
+    </a>
+    <nav aria-label="Navigare principală">
+      <a href="#companie">Companie</a>
+      <a href="#pachete">Sume</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#riscuri">Riscuri</a>
+    </nav>
+  </div>
 </header>
 
 <main>
-<section class="hero" id="home">
- <div class="hero-content">
-  <div class="eyebrow">STRATEGY · DISCIPLINE · LONG-TERM VISION</div>
-  <h1>BUILD YOUR<br><span>FINANCIAL</span><br>FUTURE.</h1>
-  <p>
-   Discover a structured approach to financial markets.
-   Explore investment concepts, portfolio diversification
-   and illustrative capital scenarios with Quorum Invest.
-  </p>
-  <div class="actions">
-   <a href="#packages" class="btn">EXPLORE CAPITAL LEVELS ↗</a>
-   <a href="#calculator" class="btn btn-outline">CALCULATE A SCENARIO</a>
-  </div>
- </div>
-</section>
+  <section class="hero" id="acasa">
+    <div class="container">
+      <div class="eyebrow">Prezentare investițională</div>
+      <h1>O perspectivă asupra investiției în <span>Boeing.</span></h1>
+      <p>
+        Explorează trei variante de capital și analizează scenarii
+        ipotetice pentru o investiție concentrată în acțiunile
+        The Boeing Company.
+      </p>
+      <a class="button" href="#pachete">Explorează variantele</a>
+    </div>
+  </section>
 
-<section id="about">
- <div class="heading">
-  <div class="eyebrow">OUR PHILOSOPHY</div>
-  <h2>INVEST WITH PERSPECTIVE.</h2>
-  <p>
-   Financial markets require research, risk awareness
-   and a long-term perspective. Our presentation
-   focuses on transparency and informed decisions.
-  </p>
- </div>
- <div class="intro-grid">
-  <article class="intro-card">
-   <div class="icon">◇</div>
-   <h3>Strategic Thinking</h3>
-   <p>Understand market cycles, investment horizons and the importance of disciplined financial planning.</p>
-  </article>
-  <article class="intro-card">
-   <div class="icon">▤</div>
-   <h3>Diversification</h3>
-   <p>Explore how different asset classes can have different risk and return characteristics.</p>
-  </article>
-  <article class="intro-card">
-   <div class="icon">◈</div>
-   <h3>Transparency</h3>
-   <p>Review illustrative scenarios, assumptions, potential losses and investment limitations.</p>
-  </article>
- </div>
-</section>
+  <section id="companie">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">Compania analizată</div>
+        <h2>The Boeing Company</h2>
+        <p class="muted">
+          O companie importantă din industria aerospațială,
+          cu activități în aviația comercială, apărare și servicii.
+        </p>
+      </div>
 
-<section id="packages">
- <div class="heading">
-  <div class="eyebrow">CAPITAL LEVELS</div>
-  <h2>CHOOSE YOUR INVESTMENT RANGE.</h2>
-  <p>
-   Four illustrative capital levels for exploring
-   portfolio concepts. These amounts are not fees,
-   deposits or offers to accept investment funds.
-  </p>
- </div>
- <div class="packages">
-  <article class="package">
-   <div class="package-label">01 / ESSENTIAL</div>
-   <h3>Essential</h3>
-   <div class="amount">$7,500</div>
-   <p class="description">An introductory capital scenario for learning about diversified portfolios.</p>
-   <ul>
-    <li>Portfolio education</li>
-    <li>Equity market overview</li>
-    <li>ETF fundamentals</li>
-    <li>Risk awareness</li>
-   </ul>
-   <button class="btn package-btn" data-name="Essential" data-amount="7500">EXPLORE LEVEL</button>
-  </article>
+      <div class="company-card">
+        <div>
+          <span class="ticker">NYSE: BA</span>
+          <h3>Expunere la industria aerospațială</h3>
+          <p class="muted">
+            Boeing proiectează și produce aeronave comerciale,
+            sisteme de apărare și soluții aerospațiale.
+            Evoluția companiei poate fi influențată de cererea
+            pentru aeronave, costuri, producție, reglementări,
+            siguranță și situația financiară.
+          </p>
+          <p class="muted">
+            Acest site este o prezentare informativă și nu reprezintă
+            o ofertă oficială a companiei Boeing.
+          </p>
+        </div>
 
-  <article class="package">
-   <div class="package-label">02 / ADVANCED</div>
-   <h3>Advanced</h3>
-   <div class="amount">$12,500</div>
-   <p class="description">A broader illustrative scenario for exploring asset allocation.</p>
-   <ul>
-    <li>All Essential topics</li>
-    <li>Portfolio allocation concepts</li>
-    <li>Market research education</li>
-    <li>Volatility analysis</li>
-   </ul>
-   <button class="btn package-btn" data-name="Advanced" data-amount="12500">EXPLORE LEVEL</button>
-  </article>
+        <div class="company-facts">
+          <div class="fact">
+            <small>Companie</small>
+            The Boeing Company
+          </div>
+          <div class="fact">
+            <small>Simbol bursier</small>
+            BA
+          </div>
+          <div class="fact">
+            <small>Piață</small>
+            New York Stock Exchange
+          </div>
+          <div class="fact">
+            <small>Tipul activului</small>
+            Acțiuni individuale
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <article class="package featured">
-   <div class="popular">FEATURED LEVEL</div>
-   <div class="package-label">03 / PROFESSIONAL</div>
-   <h3>Professional</h3>
-   <div class="amount">$18,500</div>
-   <p class="description">A larger hypothetical capital scenario for advanced portfolio studies.</p>
-   <ul>
-    <li>All Advanced topics</li>
-    <li>Multi-asset concepts</li>
-    <li>Scenario analysis</li>
-    <li>Long-term planning</li>
-   </ul>
-   <button class="btn package-btn" data-name="Professional" data-amount="18500">EXPLORE LEVEL</button>
-  </article>
+  <section id="pachete">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">Variante de capital</div>
+        <h2>Trei niveluri de investiție</h2>
+        <p class="muted">
+          Sumele de mai jos reprezintă exemple de capital care ar putea
+          fi alocat pentru cumpărarea acțiunilor BA. Nu reprezintă
+          pachete oficiale oferite de Boeing sau randamente garantate.
+        </p>
+      </div>
 
-  <article class="package">
-   <div class="package-label">04 / INSTITUTIONAL</div>
-   <h3>Institutional</h3>
-   <div class="amount">$25,000</div>
-   <p class="description">The largest illustrative capital scenario presented on this platform.</p>
-   <ul>
-    <li>All Professional topics</li>
-    <li>Advanced allocation studies</li>
-    <li>Portfolio risk concepts</li>
-    <li>Extended scenario analysis</li>
-   </ul>
-   <button class="btn package-btn" data-name="Institutional" data-amount="25000">EXPLORE LEVEL</button>
-  </article>
- </div>
- <p class="notice">
-  All four levels are illustrative educational categories.
-  They do not constitute investment products or a promise of service.
- </p>
-</section>
+      <div class="packages">
+        <article class="package">
+          <h3>START</h3>
+          <div class="amount">7.500 USD</div>
+          <p>Variantă de capital inițial pentru expunere la acțiunile Boeing.</p>
+          <a class="button" href="#calculator">Calculează scenariul</a>
+        </article>
 
-<section class="calculator-section" id="calculator">
- <div class="heading">
-  <div class="eyebrow">INTERACTIVE TOOL</div>
-  <h2>INVESTMENT SCENARIO CALCULATOR.</h2>
-  <p>
-   Explore how different hypothetical annual rates and
-   investment periods affect a capital scenario.
-  </p>
- </div>
- <div class="calculator">
-  <div class="calc-box">
-   <div class="field">
-    <label>INITIAL CAPITAL (USD)</label>
-    <div class="range-value" id="capitalLabel">$7,500</div>
-    <input type="range" id="capital" min="7500" max="25000" step="500" value="7500">
-   </div>
-   <div class="field">
-    <label>HYPOTHETICAL ANNUAL RETURN (%)</label>
-    <div class="range-value" id="rateLabel">6%</div>
-    <input type="range" id="rate" min="-30" max="30" step="0.5" value="6">
-   </div>
-   <div class="field">
-    <label>INVESTMENT PERIOD</label>
-    <div class="range-value" id="yearsLabel">5 years</div>
-    <input type="range" id="years" min="1" max="30" step="1" value="5">
-   </div>
-   <p style="font-size:11px;color:#858e89;line-height:1.8">
-    Assumption: constant nominal annual rate, compounded monthly.
-    Taxes, fees, inflation and deposits are excluded.
-   </p>
-  </div>
-  <div class="result">
-   <small>ILLUSTRATIVE ENDING VALUE</small>
-   <h3 id="finalValue">$10,123.00</h3>
-   <div class="result-row">
-    <span>Initial capital</span>
-    <strong id="initialValue">$7,500.00</strong>
-   </div>
-   <div class="result-row">
-    <span>Hypothetical gain / loss</span>
-    <strong id="profitValue">$2,623.00</strong>
-   </div>
-   <div class="result-row">
-    <span>Total change</span>
-    <strong id="changeValue">+35.0%</strong>
-   </div>
-   <div class="result-row">
-    <span>Period</span>
-    <strong id="periodValue">5 years</strong>
-   </div>
-  </div>
- </div>
- <div class="chart-area">
-  <h3>ILLUSTRATIVE CAPITAL DEVELOPMENT</h3>
-  <canvas id="growthChart"></canvas>
- </div>
- <p class="notice">
-  This calculator is a mathematical illustration, not a forecast.
-  Actual market returns vary, losses are possible, and past performance
-  does not predict future results.
- </p>
-</section>
+        <article class="package featured">
+          <h3>ADVANCED</h3>
+          <div class="amount">10.000 USD</div>
+          <p>Variantă intermediară de capital pentru analiza investiției.</p>
+          <a class="button" href="#calculator">Calculează scenariul</a>
+        </article>
 
-<section id="assets">
- <div class="heading">
-  <div class="eyebrow">FINANCIAL MARKETS</div>
-  <h2>UNDERSTAND THE ASSET CLASSES.</h2>
-  <p>Explore the main instruments used in diversified investment portfolios.</p>
- </div>
- <div class="assets">
-  <article class="asset">
-   <span class="tag">01 / EQUITIES</span>
-   <h3>Stocks</h3>
-   <p>Shares represent ownership in a company. Their market prices can fluctuate considerably and investors may lose some or all of their capital.</p>
-  </article>
-  <article class="asset">
-   <span class="tag">02 / FUNDS</span>
-   <h3>ETFs</h3>
-   <p>Exchange-traded funds provide exposure to a collection of securities. Risks depend on their holdings, structure, costs and market conditions.</p>
-  </article>
-  <article class="asset">
-   <span class="tag">03 / FIXED INCOME</span>
-   <h3>Bonds</h3>
-   <p>Bonds are debt instruments. They involve credit, interest-rate, liquidity and inflation risks, and their prices can fall.</p>
-  </article>
- </div>
-</section>
+        <article class="package">
+          <h3>PREMIUM</h3>
+          <div class="amount">15.000 USD</div>
+          <p>Variantă de capital mai mare, cu expunere proporțională la riscul acțiunii.</p>
+          <a class="button" href="#calculator">Calculează scenariul</a>
+        </article>
+      </div>
+    </div>
+  </section>
 
-<section id="risks">
- <div class="heading">
-  <div class="eyebrow">TRANSPARENCY FIRST</div>
-  <h2>UNDERSTANDING INVESTMENT RISK.</h2>
- </div>
- <div class="risk">
-  <h3>Important Investment Information</h3>
-  <p>
-   Investing in financial markets involves risk. The value
-   of investments can rise or fall, and investors may receive
-   less than the amount originally invested.
-  </p>
-  <ul>
-   <li>Market volatility can lead to substantial losses.</li>
-   <li>Diversification does not eliminate investment risk.</li>
-   <li>Currency movements can affect international investments.</li>
-   <li>Fees, taxes and inflation can reduce actual returns.</li>
-   <li>Hypothetical performance does not represent actual trading results.</li>
-   <li>No return, profit or protection of capital is guaranteed.</li>
-  </ul>
-  <p style="margin-top:20px">
-   Quorum Invest is a presentation concept. This website
-   does not execute trades, accept deposits, manage client
-   assets or provide regulated investment services.
-   Any real investment service must be provided by an
-   appropriately authorized entity under applicable law.
-  </p>
- </div>
-</section>
+  <section id="calculator">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">Instrument informativ</div>
+        <h2>Calculator de scenarii</h2>
+        <p class="muted">
+          Modifică suma, perioada și variația anuală ipotetică a
+          prețului acțiunii pentru a vedea cum s-ar putea modifica
+          valoarea investiției.
+        </p>
+      </div>
 
-<section class="contact" id="contact">
- <div class="eyebrow">CONNECT WITH QUORUM INVEST</div>
- <h2>START WITH KNOWLEDGE.</h2>
- <p>
-  Interested in learning more about portfolio concepts?
-  Submit a non-binding information request.
- </p>
- <form class="contact-form" id="contactForm">
-  <input type="text" id="clientName" placeholder="Full name" required>
-  <input type="email" id="clientEmail" placeholder="Email address" required>
-  <select id="clientPackage" required>
-   <option value="">Select a capital level</option>
-   <option>Essential – $7,500</option>
-   <option>Advanced – $12,500</option>
-   <option>Professional – $18,500</option>
-   <option>Institutional – $25,000</option>
-  </select>
-  <textarea id="clientMessage" placeholder="Your message (optional)"></textarea>
-  <button type="submit" class="btn">PREPARE INFORMATION REQUEST →</button>
-  <p style="font-size:10px;color:#87918b">
-   Demonstration form only. No data is sent or stored.
-  </p>
- </form>
-</section>
+      <div class="calculator">
+        <div class="calculator-grid">
+          <div>
+            <label for="capital">Capital inițial (USD)</label>
+            <select id="capital">
+              <option value="7500">7.500 USD</option>
+              <option value="10000" selected>10.000 USD</option>
+              <option value="15000">15.000 USD</option>
+            </select>
+
+            <label for="years">Perioada (ani)</label>
+            <select id="years">
+              <option value="1">1 an</option>
+              <option value="2">2 ani</option>
+              <option value="3" selected>3 ani</option>
+              <option value="5">5 ani</option>
+            </select>
+
+            <label for="rate">Scenariu anual ipotetic (%)</label>
+            <input id="rate" type="number" value="0" min="-100" max="100" step="1">
+
+            <p class="muted">
+              Introdu o valoare pozitivă sau negativă. Valoarea 0%
+              este punctul de pornire, nu o prognoză.
+            </p>
+          </div>
+
+          <div class="results" aria-live="polite" aria-atomic="true">
+            <div class="result">
+              <span class="muted">Capital inițial</span>
+              <strong id="initial">10.000 USD</strong>
+            </div>
+            <div class="result">
+              <span class="muted">Valoare finală ipotetică</span>
+              <strong id="final">10.000 USD</strong>
+            </div>
+            <div class="result">
+              <span class="muted">Profit / pierdere ipotetică</span>
+              <strong id="difference">0 USD</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="notice">
+          Calculatorul folosește o variație anuală constantă, cu
+          capitalizare matematică. Nu folosește cotații bursiere
+          în timp real și nu prezice evoluția Boeing. Nu include
+          comisioane, taxe, inflație, dividende sau efecte valutare.
+          În realitate, prețul poate fluctua diferit în fiecare zi.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="riscuri">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">Transparență</div>
+        <h2>Riscuri importante</h2>
+        <p class="muted">
+          Investițiile în acțiuni pot genera câștiguri, dar și pierderi.
+          Înainte de orice decizie, este important să înțelegi riscurile.
+        </p>
+      </div>
+
+      <div class="risk-grid">
+        <article class="risk">
+          <h3>Risc de piață</h3>
+          <p class="muted">
+            Prețul acțiunilor Boeing poate scădea din cauza condițiilor
+            economice, a pieței bursiere sau a sentimentului investitorilor.
+          </p>
+        </article>
+
+        <article class="risk">
+          <h3>Risc specific companiei</h3>
+          <p class="muted">
+            Problemele de producție, siguranță, calitate, reglementare
+            sau rezultate financiare pot afecta valoarea acțiunilor.
+          </p>
+        </article>
+
+        <article class="risk">
+          <h3>Risc de concentrare</h3>
+          <p class="muted">
+            Investiția într-o singură companie nu oferă diversificarea
+            unui portofoliu care conține mai multe active.
+          </p>
+        </article>
+
+        <article class="risk">
+          <h3>Risc de pierdere a capitalului</h3>
+          <p class="muted">
+            Poți pierde o parte importantă din suma investită sau,
+            în scenarii extreme, întregul capital alocat.
+          </p>
+        </article>
+      </div>
+
+      <div class="disclaimer" style="margin-top:25px">
+        <h3>Declarație importantă</h3>
+        <p>
+          Quorum Invest este numele prezentării demonstrative din acest
+          site. Publicarea paginii nu dovedește existența unei societăți
+          autorizate, a unui serviciu de administrare a portofoliilor
+          sau a unui parteneriat cu Boeing.
+        </p>
+        <p>
+          Nu depune bani și nu transfera fonduri pe baza acestei pagini.
+          Orice serviciu real de investiții sau administrare de portofoliu
+          trebuie verificat separat, inclusiv autorizarea furnizorului,
+          contractul, comisioanele, custodia activelor și drepturile
+          clientului.
+        </p>
+        <p>
+          Scenariile calculatorului sunt exclusiv ipotetice. Nu constituie
+          consultanță financiară, recomandare de cumpărare sau promisiune
+          de randament.
+        </p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
- <div><strong>QUORUM INVEST</strong><br>Investment intelligence and education.</div>
- <div>© 2026 QUORUM INVEST<br>All rights reserved.</div>
- <div>CAPITAL AT RISK · NO GUARANTEED RETURNS</div>
+  <div class="container">
+    <strong>QUORUM INVEST</strong>
+    <p>Prezentare informativă privind scenarii ipotetice de investiție în Boeing.</p>
+    <p>© <span id="year"></span> Quorum Invest. Toate drepturile rezervate.</p>
+    <p>Investițiile în acțiuni implică riscuri. Capitalul nu este garantat.</p>
+  </div>
 </footer>
 
-<div class="modal" id="packageModal">
- <div class="modal-content">
-  <button class="modal-close" id="modalClose">×</button>
-  <div class="eyebrow">CAPITAL LEVEL DETAILS</div>
-  <h2 id="modalTitle">Essential</h2>
-  <p id="modalText"></p>
-  <a href="#calculator" class="btn" id="modalCalculator">OPEN CALCULATOR →</a>
- </div>
-</div>
-
 <script>
-const $=id=>document.getElementById(id);
-const money=n=>new Intl.NumberFormat('en-US',{
- style:'currency',currency:'USD'
-}).format(n);
+  const capital = document.getElementById("capital");
+  const years = document.getElementById("years");
+  const rate = document.getElementById("rate");
 
-const capital=$('capital');
-const rate=$('rate');
-const years=$('years');
-let chartValues=[];
+  const initialOutput = document.getElementById("initial");
+  const finalOutput = document.getElementById("final");
+  const differenceOutput = document.getElementById("difference");
 
-function calculate(){
- const c=Number(capital.value);
- const r=Number(rate.value)/100;
- const y=Number(years.value);
- const final=c*Math.pow(1+r/12,12*y);
- const gain=final-c;
- const change=(final/c-1)*100;
+  const money = new Intl.NumberFormat("ro-RO", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 2
+  });
 
- $('capitalLabel').textContent=money(c);
- $('rateLabel').textContent=Number(rate.value).toFixed(1)+'%';
- $('yearsLabel').textContent=y+' years';
- $('finalValue').textContent=money(final);
- $('initialValue').textContent=money(c);
- $('profitValue').textContent=(gain>=0?'+':'')+money(gain);
- $('changeValue').textContent=(change>=0?'+':'')+change.toFixed(1)+'%';
- $('changeValue').style.color=change>=0?'#d8bd83':'#e58e82';
- $('profitValue').style.color=change>=0?'#d8bd83':'#e58e82';
- $('periodValue').textContent=y+' years';
+  function calculate() {
+    const principal = Number(capital.value);
+    const duration = Number(years.value);
+    const annualRate = Number(rate.value);
 
- chartValues=[];
- for(let i=0;i<=y*12;i++){
-  chartValues.push(c*Math.pow(1+r/12,i));
- }
- drawChart();
-}
-[capital,rate,years].forEach(el=>el.addEventListener('input',calculate));
+    if (!Number.isFinite(annualRate) || annualRate < -100 || annualRate > 100) {
+      finalOutput.textContent = "Valoare invalidă";
+      differenceOutput.textContent = "Introdu un procent între -100 și 100.";
+      differenceOutput.className = "negative";
+      return;
+    }
 
-function drawChart(){
- const canvas=$('growthChart');
- const rect=canvas.getBoundingClientRect();
- const dpr=window.devicePixelRatio||1;
- canvas.width=rect.width*dpr;
- canvas.height=230*dpr;
- const ctx=canvas.getContext('2d');
- ctx.scale(dpr,dpr);
- const w=rect.width,h=230;
- const min=Math.min(...chartValues,0);
- const max=Math.max(...chartValues)*1.12;
- const range=max-min||1;
- const x=i=>i/(chartValues.length-1||1)*w;
- const y=v=>h-20-(v-min)/range*(h-40);
+    const finalValue = principal * Math.pow(
+      1 + annualRate / 100,
+      duration
+    );
 
- ctx.clearRect(0,0,w,h);
- ctx.strokeStyle='#ffffff18';
- ctx.lineWidth=1;
- for(let i=0;i<5;i++){
-  let yy=20+i*(h-40)/4;
-  ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(w,yy);ctx.stroke();
- }
- const gradient=ctx.createLinearGradient(0,0,0,h);
- gradient.addColorStop(0,'#c8a96b55');
- gradient.addColorStop(1,'#c8a96b00');
- ctx.beginPath();
- chartValues.forEach((v,i)=>{
-  if(i===0)ctx.moveTo(x(i),y(v));
-  else ctx.lineTo(x(i),y(v));
- });
- ctx.lineTo(w,h-20);ctx.lineTo(0,h-20);ctx.closePath();
- ctx.fillStyle=gradient;ctx.fill();
+    const difference = finalValue - principal;
 
- ctx.beginPath();
- chartValues.forEach((v,i)=>{
-  if(i===0)ctx.moveTo(x(i),y(v));
-  else ctx.lineTo(x(i),y(v));
- });
- ctx.strokeStyle='#d8bd83';ctx.lineWidth=2.5;
- ctx.stroke();
-}
-window.addEventListener('resize',drawChart);
+    initialOutput.textContent = money.format(principal);
+    finalOutput.textContent = money.format(finalValue);
+    differenceOutput.textContent =
+      (difference > 0 ? "+" : "") + money.format(difference);
 
-const packages={
- Essential:"$7,500 illustrative capital level. Explore introductory equity, ETF and portfolio risk concepts.",
- Advanced:"$12,500 illustrative capital level. Explore diversified asset allocation and market analysis concepts.",
- Professional:"$18,500 illustrative capital level. Explore multi-asset portfolio and scenario analysis concepts.",
- Institutional:"$25,000 illustrative capital level. Explore advanced allocation and portfolio risk concepts."
-};
-document.querySelectorAll('.package-btn').forEach(btn=>{
- btn.addEventListener('click',()=>{
-  const name=btn.dataset.name;
-  $('modalTitle').textContent=name;
-  $('modalText').textContent=packages[name];
-  $('packageModal').classList.add('show');
- });
-});
-function closeModal(){$('packageModal').classList.remove('show')}
-$('modalClose').addEventListener('click',closeModal);
-$('packageModal').addEventListener('click',e=>{
- if(e.target===$('packageModal'))closeModal();
-});
-$('modalCalculator').addEventListener('click',()=>{
- closeModal();
-});
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape')closeModal();
-});
+    differenceOutput.className = difference > 0
+      ? "positive"
+      : difference < 0
+        ? "negative"
+        : "";
+  }
 
-$('menuButton').addEventListener('click',()=>{
- $('navigation').classList.toggle('open');
-});
-document.querySelectorAll('nav a').forEach(a=>{
- a.addEventListener('click',()=>$('navigation').classList.remove('open'));
-});
+  capital.addEventListener("change", calculate);
+  years.addEventListener("change", calculate);
+  rate.addEventListener("input", calculate);
 
-$('contactForm').addEventListener('submit',e=>{
- e.preventDefault();
- const name=$('clientName').value.trim();
- const email=$('clientEmail').value.trim();
- const level=$('clientPackage').value;
- if(!name||!email||!level)return;
- alert('Thank you, '+name+'. This is a demonstration form. No information has been transmitted. Connect a secure form service before collecting real enquiries.');
-});
-calculate();
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+  calculate();
 </script>
+
 </body>
 </html>
