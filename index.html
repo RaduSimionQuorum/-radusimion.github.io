@@ -1,670 +1,300 @@
-import os
-
-OUTPUT_DIR = "finsim_site"
-
-CSS = """@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-
-:root {
-  --bg: #070b14;
-  --surface: rgba(15, 23, 42, 0.72);
-  --surface-solid: #0f172a;
-  --border: rgba(148, 163, 184, 0.16);
-  --text: #f8fafc;
-  --muted: #94a3b8;
-  --accent: #38bdf8;
-  --accent-2: #6366f1;
-  --positive: #34d399;
-  --negative: #f87171;
-  --radius: 18px;
-  --font-scale: 1;
-}
-
-[data-theme="high-contrast"] {
-  --bg: #000000;
-  --surface: #0a0a0a;
-  --surface-solid: #0a0a0a;
-  --border: #ffffff;
-  --text: #ffffff;
-  --muted: #e2e8f0;
-  --accent: #facc15;
-  --accent-2: #facc15;
-  --positive: #4ade80;
-  --negative: #ff6b6b;
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { font-size: calc(16px * var(--font-scale)); scroll-behavior: smooth; }
-
-body {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  background:
-    radial-gradient(circle at 10% 0%, rgba(56, 189, 248, 0.12), transparent 35%),
-    radial-gradient(circle at 90% 20%, rgba(99, 102, 241, 0.12), transparent 35%),
-    var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  line-height: 1.6;
-}
-
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-.container { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 24px; }
-
-/* Navbar */
-.navbar {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background: rgba(7, 11, 20, 0.8);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border);
-}
-
-.nav-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  height: 70px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  color: var(--text);
-  font-weight: 800;
-  font-size: 1.15rem;
-}
-
-.brand-badge {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  display: grid;
-  place-items: center;
-  color: #070b14;
-  font-weight: 800;
-}
-
-.nav-links {
-  display: flex;
-  gap: 6px;
-  list-style: none;
-}
-
-.nav-links a {
-  text-decoration: none;
-  color: var(--muted);
-  font-weight: 500;
-  font-size: 0.9rem;
-  padding: 8px 14px;
-  border-radius: 10px;
-  transition: all 0.2s;
-}
-
-.nav-links a:hover, .nav-links a.active {
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.toolbar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.btn {
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 7px 12px;
-  border-radius: 10px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.btn:hover { border-color: var(--accent); background: rgba(255, 255, 255, 0.1); }
-.btn-primary {
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #070b14;
-  border: none;
-}
-.btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
-
-/* Hero */
-.hero {
-  padding: 56px 0 40px;
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 36px;
-  align-items: center;
-}
-
-.eyebrow {
-  display: inline-block;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  color: var(--accent);
-  font-size: 0.78rem;
-  font-weight: 600;
-  margin-bottom: 16px;
-}
-
-.hero h1 {
-  font-size: clamp(2rem, 3.6vw, 3.2rem);
-  line-height: 1.15;
-  font-weight: 800;
-  margin-bottom: 16px;
-}
-
-.hero p { color: var(--muted); font-size: 1.02rem; margin-bottom: 24px; max-width: 520px; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-
-.hero-media {
-  position: relative;
-  border-radius: 24px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
-}
-
-.hero-media img {
-  width: 100%;
-  height: 360px;
-  object-fit: cover;
-  display: block;
-}
-
-/* Grids & Cards */
-.section { padding: 36px 0; }
-.section-head { margin-bottom: 24px; }
-.section-head h2 { font-size: 1.6rem; font-weight: 700; }
-.section-head p { color: var(--muted); font-size: 0.95rem; }
-
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  transition: transform 0.2s, border-color 0.2s;
-}
-.card:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.4); }
-.card-body { padding: 20px; }
-.card-img { width: 100%; height: 185px; object-fit: cover; display: block; }
-.card h3 { font-size: 1.1rem; margin-bottom: 8px; }
-.card p { font-size: 0.9rem; color: var(--muted); }
-
-/* Simulator */
-.sim-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; }
-.tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 20px; }
-.tier-btn {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 14px 10px;
-  color: var(--text);
-  cursor: pointer;
-  text-align: center;
-}
-.tier-btn.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.14); }
-.tier-amount { display: block; font-weight: 800; font-size: 1.05rem; }
-.tier-label { font-size: 0.75rem; color: var(--muted); }
-
-.control-group { margin-bottom: 16px; }
-.control-header { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 6px; }
-input[type="range"] { width: 100%; accent-color: var(--accent); }
-
-.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
-.stat-box { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
-.stat-label { font-size: 0.75rem; color: var(--muted); }
-.stat-value { font-size: 1.4rem; font-weight: 800; }
-.positive { color: var(--positive); }
-.negative { color: var(--negative); }
-
-.chart-wrap {
-  height: 170px;
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
-}
-.bar-col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; }
-.bar { width: 100%; max-width: 48px; border-radius: 8px 8px 4px 4px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); transition: height 0.3s ease; }
-.bar-label { font-size: 0.72rem; color: var(--muted); }
-
-/* Forms */
-.field { margin-bottom: 14px; }
-.field label { display: block; font-size: 0.85rem; margin-bottom: 6px; color: var(--muted); }
-.field input, .field textarea {
-  width: 100%;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: rgba(255,255,255,0.04);
-  color: var(--text);
-  font-family: inherit;
-}
-
-/* Footer & Modal */
-footer {
-  margin-top: auto;
-  border-top: 1px solid var(--border);
-  padding: 24px 0;
-  color: var(--muted);
-  font-size: 0.82rem;
-}
-.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
-
-kbd {
-  background: rgba(255,255,255,0.08);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 2px 6px;
-  font-size: 0.72rem;
-  color: var(--text);
-}
-
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.7);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  z-index: 60;
-}
-.modal-backdrop.open { display: flex; }
-.modal {
-  background: var(--surface-solid);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 24px;
-  max-width: 420px;
-  width: 100%;
-}
-.modal ul { list-style: none; display: grid; gap: 10px; margin: 14px 0; font-size: 0.88rem; }
-.modal li { display: flex; justify-content: space-between; }
-
-@media (max-width: 860px) {
-  .hero, .sim-grid, .grid-3, .grid-2 { grid-template-columns: 1fr; }
-  .nav-links { display: none; }
-}
-"""
-
-JS = """(() => {
-  // Restore theme & font scale
-  if (localStorage.getItem('theme') === 'high-contrast') {
-    document.body.setAttribute('data-theme', 'high-contrast');
-  }
-  const savedScale = parseFloat(localStorage.getItem('fontScale') || '1');
-  document.documentElement.style.setProperty('--font-scale', savedScale);
-
-  const contrastBtn = document.getElementById('contrastBtn');
-  const fontPlus = document.getElementById('fontPlus');
-  const fontMinus = document.getElementById('fontMinus');
-  const helpBtn = document.getElementById('helpBtn');
-  const modal = document.getElementById('modal');
-  const closeModal = document.getElementById('closeModal');
-
-  function toggleContrast() {
-    const isHC = document.body.getAttribute('data-theme') === 'high-contrast';
-    if (isHC) {
-      document.body.removeAttribute('data-theme');
-      localStorage.removeItem('theme');
-    } else {
-      document.body.setAttribute('data-theme', 'high-contrast');
-      localStorage.setItem('theme', 'high-contrast');
-    }
-  }
-
-  function changeFont(delta) {
-    const current = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--font-scale')) || 1;
-    const next = Math.min(1.25, Math.max(0.85, Number((current + delta).toFixed(2))));
-    document.documentElement.style.setProperty('--font-scale', next);
-    localStorage.setItem('fontScale', next);
-  }
-
-  contrastBtn?.addEventListener('click', toggleContrast);
-  fontPlus?.addEventListener('click', () => changeFont(0.08));
-  fontMinus?.addEventListener('click', () => changeFont(-0.08));
-  helpBtn?.addEventListener('click', () => modal?.classList.add('open'));
-  closeModal?.addEventListener('click', () => modal?.classList.remove('open'));
-  modal?.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
-
-  // Global keyboard shortcuts
-  document.addEventListener('keydown', (e) => {
-    if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
-    if (e.key.toLowerCase() === 't') toggleContrast();
-    else if (e.key === '?') modal?.classList.toggle('open');
-    else if (e.key === 'Escape') modal?.classList.remove('open');
-    else if (e.key.toLowerCase() === 'h') window.location.href = 'index.html';
-    else if (e.key.toLowerCase() === 's') window.location.href = 'simulator.html';
-    else if (e.key.toLowerCase() === 'i') window.location.href = 'insights.html';
-    else if (e.key.toLowerCase() === 'c') window.location.href = 'contact.html';
-  });
-
-  // Simulator logic (only on simulator.html)
-  const chart = document.getElementById('chart');
-  if (chart) {
-    let amount = 10000;
-    const rateRange = document.getElementById('rateRange');
-    const monthsRange = document.getElementById('monthsRange');
-    const rateLabel = document.getElementById('rateLabel');
-    const monthsLabel = document.getElementById('monthsLabel');
-    const finalValue = document.getElementById('finalValue');
-    const netChange = document.getElementById('netChange');
-    const tierBtns = Array.from(document.querySelectorAll('.tier-btn'));
-    const fmt = (n) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
-
-    function render() {
-      const annualRate = parseFloat(rateRange.value) / 100;
-      const months = parseInt(monthsRange.value, 10);
-      const monthlyRate = annualRate / 12;
-      rateLabel.textContent = `${annualRate >= 0 ? '+' : ''}${(annualRate * 100).toFixed(1)}%`;
-      monthsLabel.textContent = `${months} ${months === 1 ? 'lună' : 'luni'}`;
-
-      const points = [];
-      let current = amount;
-      for (let i = 1; i <= months; i++) {
-        current *= (1 + monthlyRate);
-        points.push({ label: `L${i}`, value: current });
-      }
-      const end = points[points.length - 1].value;
-      const diff = end - amount;
-      finalValue.textContent = fmt(end);
-      netChange.textContent = `${diff >= 0 ? '+' : ''}${fmt(diff)}`;
-      netChange.className = `stat-value ${diff >= 0 ? 'positive' : 'negative'}`;
-
-      const minVal = Math.min(...points.map(p => p.value), amount) * 0.96;
-      const maxVal = Math.max(...points.map(p => p.value), amount) * 1.02;
-      const span = Math.max(maxVal - minVal, 1);
-
-      chart.innerHTML = points.map(p => {
-        const pct = Math.max(12, ((p.value - minVal) / span) * 100);
-        return `<div class="bar-col" title="${p.label}: ${fmt(p.value)}"><div class="bar" style="height:${pct}%"></div><span class="bar-label">${p.label}</span></div>`;
-      }).join('');
-    }
-
-    function setTier(idx) {
-      const btn = tierBtns[idx];
-      if (!btn) return;
-      tierBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      amount = Number(btn.dataset.amount);
-      render();
-    }
-
-    tierBtns.forEach((btn, i) => btn.addEventListener('click', () => setTier(i)));
-    rateRange.addEventListener('input', render);
-    monthsRange.addEventListener('input', render);
-    document.addEventListener('keydown', (e) => {
-      if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
-      if (e.key === '1') setTier(0);
-      if (e.key === '2') setTier(1);
-      if (e.key === '3') setTier(2);
-    });
-    render();
-  }
-
-  // Contact form demo feedback
-  const form = document.getElementById('contactForm');
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    document.getElementById('formStatus').textContent = 'Mesaj salvat local (mod demo).';
-    form.reset();
-  });
-})();
-"""
-
-def page_shell(title: str, active: str, content: str) -> str:
-    nav = lambda href, label, key: f'<li><a href="{href}" class="{"active" if active == key else ""}">{label}</a></li>'
-    return f"""<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ro">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{title} — FinSim Pro</title>
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ofertă de investiție Boeing (NYSE: BA) · Radu Simion Bogdan</title>
+<meta name="description" content="Ofertă de investiție în Boeing Co. pe 3 luni: pachete de 10.000, 15.000 și 23.000 USD.">
+<style>
+:root{--bg:#05070f;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--txt:#eaf0ff;--mut:#93a0c0;
+--a:#4f8cff;--b:#9b5cff;--c:#00e5c3;--g:linear-gradient(120deg,var(--a),var(--b) 55%,var(--c))}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden;line-height:1.55}
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;animation:float 18s ease-in-out infinite}
+.aurora i:nth-child(1){width:55vw;height:55vw;background:#2b5cff;top:-20vw;left:-10vw}
+.aurora i:nth-child(2){width:45vw;height:45vw;background:#8a3cff;top:10vw;right:-12vw;animation-delay:-6s}
+.aurora i:nth-child(3){width:40vw;height:40vw;background:#00d9b8;bottom:-18vw;left:25vw;animation-delay:-12s;opacity:.3}
+@keyframes float{50%{transform:translate(4vw,5vw) scale(1.12)}}
+.wrap{max-width:1120px;margin:auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-weight:800;letter-spacing:.14em;font-size:.95rem}
+.logo b{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{border:1px solid var(--line);background:var(--card);backdrop-filter:blur(10px);padding:7px 14px;border-radius:99px;font-size:.8rem;color:var(--mut)}
+.pill span{color:var(--c)}
+header{text-align:center;padding:50px 0 30px}
+.badge{display:inline-flex;gap:8px;align-items:center;font-size:.8rem;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.3}}
+h1{font-size:clamp(2.3rem,6.2vw,4.8rem);line-height:1.04;margin:22px 0 16px;font-weight:800;letter-spacing:-.03em}
+.grad{background:var(--g);background-size:200% 200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shift 6s ease infinite}
+@keyframes shift{50%{background-position:100% 50%}}
+header p{max-width:640px;margin:auto;color:var(--mut);font-size:1.08rem}
+.cta{display:inline-block;margin-top:28px;padding:14px 30px;border-radius:14px;background:var(--g);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 40px -8px var(--b);transition:.3s}
+.cta:hover{transform:translateY(-3px) scale(1.03)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:46px 0}
+.stat,.glass{background:var(--card);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(14px)}
+.stat{padding:20px;text-align:center}
+.stat b{display:block;font-size:1.7rem;font-weight:800}
+.stat small{color:var(--mut)}
+h2{font-size:clamp(1.5rem,3.4vw,2.2rem);text-align:center;margin:70px 0 8px;letter-spacing:-.02em}
+.sub{text-align:center;color:var(--mut);margin-bottom:34px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;perspective:1000px}
+.plan{position:relative;padding:30px 26px;transition:transform .25s,border-color .3s;transform-style:preserve-3d}
+.plan:hover{border-color:rgba(155,92,255,.7)}
+.plan.feat{background:linear-gradient(160deg,rgba(79,140,255,.22),rgba(155,92,255,.18));border-color:rgba(155,92,255,.6);box-shadow:0 20px 70px -20px var(--b)}
+.tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--g);padding:4px 14px;border-radius:99px;font-size:.72rem;font-weight:700;white-space:nowrap}
+.plan h3{color:var(--mut);font-weight:600;font-size:.95rem;text-transform:uppercase;letter-spacing:.12em}
+.amt{font-size:2.8rem;font-weight:800;margin:8px 0 2px;letter-spacing:-.03em}
+.amt sup{font-size:1.1rem;color:var(--mut);margin-right:4px}
+.per{color:var(--mut);font-size:.85rem;margin-bottom:18px}
+.plan ul{list-style:none;padding:0;margin:0 0 20px;font-size:.92rem}
+.plan li{padding:8px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.plan li span{color:var(--mut)}
+.sim{background:rgba(0,0,0,.25);border-radius:14px;padding:12px 14px;text-align:center;font-size:.85rem;color:var(--mut)}
+.sim b{display:block;font-size:1.3rem;margin-top:2px;transition:color .3s}
+.up{color:#35f2a6}.down{color:#ff6b81}
+.btn{display:block;margin-top:16px;text-align:center;padding:12px;border-radius:12px;border:1px solid var(--line);color:var(--txt);text-decoration:none;font-weight:600;transition:.3s}
+.btn:hover,.feat .btn{background:var(--g);border-color:transparent}
+.slider{padding:26px;margin-top:22px;text-align:center}
+.slider output{font-size:2rem;font-weight:800;display:block;margin:4px 0 10px}
+input[type=range]{width:100%;accent-color:var(--b);height:6px}
+.rng{display:flex;justify-content:space-between;color:var(--mut);font-size:.78rem;margin-top:6px}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.box{padding:28px}
+.box h3{margin-bottom:14px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fact{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);font-size:.88rem}
+.fact small{display:block;color:var(--mut);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+.tl{list-style:none;padding:0;position:relative;margin-left:8px}
+.tl:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--g)}
+.tl li{padding:0 0 22px 34px;position:relative}
+.tl li:before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--c)}
+.tl b{display:block}.tl span{color:var(--mut);font-size:.88rem}
+.broker{display:flex;gap:22px;align-items:center;padding:28px;margin-top:20px;flex-wrap:wrap}
+.avatar{width:76px;height:76px;border-radius:50%;background:var(--g);display:grid;place-items:center;font-weight:800;font-size:1.6rem;box-shadow:0 0 40px -6px var(--b)}
+.broker div:nth-child(2){flex:1;min-width:200px}
+.broker small{color:var(--mut)}
+.risk{margin:50px 0 30px;padding:22px;border:1px solid rgba(255,107,129,.4);border-radius:16px;background:rgba(255,107,129,.06);font-size:.84rem;color:#d7b9c0}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:10px 0 40px}
+.rv{opacity:0;transform:translateY(30px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:860px){.stats{grid-template-columns:1fr 1fr}.plans,.two{grid-template-columns:1fr}}
+.hero-art{max-width:780px;margin:0 auto 20px;position:relative}
+.jet{width:100%;filter:drop-shadow(0 25px 50px rgba(79,140,255,.45));animation:fly 7s ease-in-out infinite}
+@keyframes fly{50%{transform:translateY(-14px) rotate(-1.2deg)}}
+.trail{width:62%;margin:-26px 0 0 2%;opacity:.5}
+.trail line{stroke:#9fc0ff;stroke-width:2;stroke-linecap:round;stroke-dasharray:14 12;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-52}}
+.gal,.sites,.args{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gal figure{margin:0;overflow:hidden;padding:0}
+.gal figure svg,.gal figure img{display:block;width:100%;height:190px;object-fit:cover;padding:10px;background:radial-gradient(circle at 50% 120%,rgba(79,140,255,.25),transparent 70%)}
+.gal figure img{padding:0}
+.gal figcaption{padding:14px 18px;color:var(--mut);font-size:.86rem;border-top:1px solid var(--line)}
+.gal figcaption b{display:block;color:var(--txt);font-size:1rem}
+.sweep{animation:sw 3.5s ease-in-out infinite alternate}
+@keyframes sw{to{transform:translateX(400px)}}
+.sites{margin-top:18px}
+.sites .box{padding:22px}.sites h3{margin-bottom:6px;font-size:1.05rem}.sites p{color:var(--mut);font-size:.9rem}.sites b{color:var(--txt)}
+.steps{display:flex;gap:10px;margin:18px 0 0;flex-wrap:wrap;justify-content:center}
+.steps div{flex:1;min-width:130px;text-align:center;padding:14px 8px;border-radius:14px;background:var(--g);font-weight:800;font-size:1.4rem}
+.steps span{display:block;font-size:.8rem;font-weight:600;opacity:.92}
+.args{grid-template-columns:repeat(3,1fr)}
+.arg{padding:24px;transition:.3s}.arg:hover{transform:translateY(-6px);border-color:rgba(0,229,195,.6)}
+.arg i{font-style:normal;font-size:1.8rem;display:block;margin-bottom:8px}
+.arg b{display:block;margin-bottom:6px}.arg span{color:var(--mut);font-size:.88rem}
+.fine{margin-top:6px;font-size:.72rem;opacity:.7}
+@media(max-width:860px){.gal,.sites,.args{grid-template-columns:1fr}}
+/* ---- compact ---- */
+nav{padding:14px 0}
+header{padding:22px 0 8px}
+h1{font-size:clamp(1.9rem,4.6vw,3.2rem);margin:14px 0 10px}
+header p{font-size:.96rem}
+.cta{margin-top:16px;padding:10px 24px}
+.hero-art{max-width:500px;margin-bottom:4px}.trail{display:none}
+.stats{margin:22px 0;gap:10px}.stat{padding:11px}.stat b{font-size:1.25rem}
+h2{margin:40px 0 4px;font-size:clamp(1.3rem,3vw,1.75rem)}.sub{margin-bottom:18px;font-size:.9rem}
+.plan{padding:22px 20px}.amt{font-size:2.1rem}.per{margin-bottom:8px}
+.plan ul{margin-bottom:12px}.plan li{padding:5px 0;font-size:.84rem}
+.btn{margin-top:10px;padding:9px}
+.slider{padding:14px;margin-top:14px}.slider output{font-size:1.4rem;margin:0 0 4px}
+.box{padding:18px}.box h3{margin-bottom:8px}
+.fact{padding:7px 11px;font-size:.82rem}.facts{gap:8px}.tl li{padding-bottom:12px}
+.gal{gap:12px}.gal figure svg,.gal figure img{height:120px}
+.gal figcaption{padding:8px 14px;font-size:.76rem}.gal figcaption b{font-size:.9rem}
+.sites{margin-top:12px;gap:12px}.sites .box{padding:14px 16px}.sites p{font-size:.84rem}
+.steps{margin-top:12px}.steps div{padding:8px 6px;font-size:1rem;min-width:100px}
+.args{gap:12px}.arg{padding:16px}.arg i{font-size:1.3rem;margin-bottom:2px}.arg span{font-size:.8rem}
+.broker{padding:16px 20px;margin-top:14px}.avatar{width:54px;height:54px;font-size:1.15rem}
+footer{padding-bottom:20px}
+@media(max-width:860px){.gal{grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand"><span class="brand-badge">F</span>FinSim Pro</a>
-      <nav aria-label="Navigație principală">
-        <ul class="nav-links">
-          {nav("index.html", "Acasă", "home")}
-          {nav("simulator.html", "Simulator", "sim")}
-          {nav("insights.html", "Analize", "insights")}
-          {nav("contact.html", "Contact", "contact")}
-        </ul>
-      </nav>
-      <div class="toolbar">
-        <button class="btn" id="fontMinus" type="button" title="Micșorează textul">A-</button>
-        <button class="btn" id="fontPlus" type="button" title="Mărește textul">A+</button>
-        <button class="btn" id="contrastBtn" type="button" title="Contrast (T)">Contrast</button>
-        <button class="btn" id="helpBtn" type="button" title="Shortcut-uri (?)">?</button>
-      </div>
-    </div>
-  </header>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="jg" x1="0" x2="1"><stop offset="0" stop-color="#eaf0ff"/><stop offset=".55" stop-color="#8db6ff"/><stop offset="1" stop-color="#9b5cff"/></linearGradient>
+<linearGradient id="jg2" x1="0" x2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#9b5cff"/></linearGradient>
+<symbol id="jet" viewBox="0 0 600 200">
+<path d="M70 92 L28 22 L84 22 L140 84Z" fill="url(#jg2)"/>
+<path d="M300 112 L410 184 L452 184 L372 112Z" fill="url(#jg2)" opacity=".92"/>
+<ellipse cx="372" cy="152" rx="32" ry="15" fill="url(#jg2)"/><ellipse cx="400" cy="152" rx="5" ry="11" fill="#0b1226"/>
+<path d="M40 112 Q55 84 150 80 L470 80 Q555 84 585 108 Q555 130 470 134 L150 134 Q68 138 40 112Z" fill="url(#jg)"/>
+<path d="M522 92 Q550 91 572 104 L526 104Z" fill="#0b1226" opacity=".7"/>
+<line x1="140" y1="104" x2="500" y2="104" stroke="#0b1226" stroke-width="5" stroke-dasharray="3 11" stroke-linecap="round" opacity=".5"/>
+</symbol></defs></svg>
+<div class="aurora"><i></i><i></i><i></i></div>
+<div class="wrap">
+<nav><div class="logo">BOEING<b>·</b>INVEST</div><div class="pill"><span>●</span> NYSE: BA</div></nav>
 
-  <main class="container">{content}</main>
+<header class="rv">
+  <div class="badge"><i class="dot"></i> Ofertă deschisă · perioadă 3 luni</div>
+  <h1>Investește în <span class="grad">Boeing Co.</span><br>un gigant al aviației mondiale</h1>
+  <p>Trei pachete de intrare, o perioadă clară de 3 luni și îndrumare personalizată din partea brokerului <b>Radu Simion Bogdan</b>.</p>
+  <a class="cta" href="#planuri">Vezi pachetele →</a>
+</header>
+<div class="hero-art rv">
+  <svg viewBox="0 0 600 200" class="jet"><use href="#jet"/></svg>
+  <svg viewBox="0 0 600 40" class="trail"><line x1="0" y1="10" x2="440" y2="10"/><line x1="60" y1="22" x2="400" y2="22"/><line x1="120" y1="34" x2="360" y2="34"/></svg>
+</div>
 
-  <footer>
-    <div class="container footer-inner">
-      <span>FinSim Pro — Proiect educațional open-source pentru GitHub Pages (date fictive).</span>
-      <span>Navigare rapidă: <kbd>H</kbd> Acasă · <kbd>S</kbd> Simulator · <kbd>I</kbd> Analize · <kbd>C</kbd> Contact · <kbd>?</kbd> Ajutor</span>
-    </div>
-  </footer>
+<section class="stats rv">
+  <div class="stat"><b data-n="1916" data-f="raw">0</b><small>Anul înființării</small></div>
+  <div class="stat"><b>~170.000</b><small>Angajați la nivel global</small></div>
+  <div class="stat"><b>3</b><small>Divizii de business</small></div>
+  <div class="stat"><b data-n="3">0</b><small>Luni perioadă investiție</small></div>
+</section>
 
-  <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-      <h2 id="modalTitle">Shortcut-uri din tastatură</h2>
-      <ul>
-        <li><span>Mergi la Acasă</span><kbd>H</kbd></li>
-        <li><span>Mergi la Simulator</span><kbd>S</kbd></li>
-        <li><span>Mergi la Analize</span><kbd>I</kbd></li>
-        <li><span>Mergi la Contact</span><kbd>C</kbd></li>
-        <li><span>Comută High Contrast</span><kbd>T</kbd></li>
-        <li><span>Alege pachetul (în Simulator)</span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></li>
-        <li><span>Deschide / Închide meniul</span><kbd>?</kbd> / <kbd>Esc</kbd></li>
-      </ul>
-      <button class="btn btn-primary" id="closeModal" type="button" style="width:100%; justify-content:center;">Închide</button>
+<h2 id="planuri" class="rv">Alege pachetul tău</h2>
+<p class="sub rv">Trei sume de start. Aceeași companie. Aceeași perioadă de 3 luni.</p>
+<section class="plans" id="plans"></section>
+
+<div class="glass slider rv">
+  <div style="color:var(--mut)">Simulator ilustrativ · variația prețului acțiunii la finalul celor 3 luni</div>
+  <output id="pct">0%</output>
+  <input id="rng" type="range" min="-25" max="25" step="1" value="0">
+  <div class="rng"><span>−25%</span><span>0%</span><span>+25%</span></div>
+</div>
+
+<h2 class="rv">Despre companie</h2>
+<p class="sub rv">Date de context despre emitentul în care investești.</p>
+<section class="two rv">
+  <div class="glass box">
+    <h3>Boeing Co.</h3>
+    <div class="facts">
+      <div class="fact"><small>Ticker</small>NYSE: BA</div>
+      <div class="fact"><small>Fondată</small>1916, Seattle</div>
+      <div class="fact"><small>Sediu</small>Arlington, Virginia, SUA</div>
+      <div class="fact"><small>CEO</small>Kelly Ortberg (din 2024)</div>
+      <div class="fact"><small>Divizii</small>Commercial Airplanes · Defense, Space &amp; Security · Global Services</div>
+      <div class="fact"><small>Modele emblematice</small>737 · 777 · 787 Dreamliner</div>
+      <div class="fact"><small>Venituri 2024</small>~66,5 mld USD</div>
+      <div class="fact"><small>Indice</small>Componentă Dow Jones</div>
     </div>
   </div>
+  <div class="glass box">
+    <h3>Calendarul investiției</h3>
+    <ul class="tl">
+      <li><b>Luna 1 · Intrare</b><span>Deschiderea poziției și confirmarea sumei alese.</span></li>
+      <li><b>Luna 2 · Monitorizare</b><span>Raport intermediar: evoluția prețului și știri relevante.</span></li>
+      <li><b>Luna 3 · Evaluare</b><span>Raport final și decizia: ieșire sau prelungire.</span></li>
+    </ul>
+  </div>
+</section>
 
-  <script src="app.js"></script>
+<h2 class="rv">Din fabrică, în cer</h2>
+<p class="sub rv">Unde și cum se construiesc avioanele Boeing.</p>
+<section class="gal rv">
+  <figure class="glass" data-ph="737"><svg viewBox="0 0 600 200"><use href="#jet"/></svg><figcaption><b>737</b>Avionul cu fuselaj îngust, produs la Renton, Washington</figcaption></figure>
+  <figure class="glass" data-ph="787"><svg viewBox="0 0 600 200" style="filter:hue-rotate(150deg)"><use href="#jet"/></svg><figcaption><b>Linia 787, Everett</b>Fuselaje late din materiale compozite, pentru curse lungi</figcaption></figure>
+  <figure class="glass" data-ph="line">
+    <svg viewBox="0 0 600 200"><g fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"><path d="M20 170H580M20 182H580"/><path d="M60 40V170M540 40V170M60 40H540"/></g>
+    <g fill="url(#jg2)"><rect x="90" y="110" width="90" height="50" rx="25"/><rect x="195" y="110" width="90" height="50" rx="25" opacity=".85"/><rect x="300" y="110" width="90" height="50" rx="25" opacity=".65"/><rect x="405" y="110" width="90" height="50" rx="25" opacity=".4"/></g>
+    <rect class="sweep" x="90" y="40" width="6" height="130" fill="#00e5c3"/></svg>
+    <figcaption><b>Fabrica Everett</b>Hala în care se asamblează avioanele cu fuselaj lat</figcaption></figure>
+  <figure class="glass" data-ph="787f"><svg viewBox="0 0 600 200" style="filter:hue-rotate(60deg)"><use href="#jet"/></svg><figcaption><b>787 Dreamliner</b>Primul zbor, decembrie 2009</figcaption></figure>
+  <figure class="glass" data-ph="777a"><svg viewBox="0 0 600 200" style="filter:hue-rotate(200deg)"><use href="#jet"/></svg><figcaption><b>777-300ER</b>Cel mai vândut model de avion cu fuselaj lat</figcaption></figure>
+  <figure class="glass" data-ph="777b"><svg viewBox="0 0 600 200" style="filter:hue-rotate(300deg)"><use href="#jet"/></svg><figcaption><b>777-200ER</b>Avion de linie pentru rute transoceanice</figcaption></figure>
+</section>
+<section class="sites rv">
+  <div class="glass box"><h3>Renton, WA</h3><p>Casa modelului <b>737</b>, cel mai vândut avion comercial Boeing.</p></div>
+  <div class="glass box"><h3>Everett, WA</h3><p>Cea mai mare clădire din lume după volum. Aici se asamblează <b>777</b>, <b>767</b> și <b>787</b>.</p></div>
+  <div class="glass box"><h3>North Charleston, SC</h3><p>A doua linie de asamblare pentru <b>787 Dreamliner</b>.</p></div>
+</section>
+<div class="steps rv"><div>1<span>Fuselaj</span></div><div>2<span>Aripi</span></div><div>3<span>Asamblare finală</span></div><div>4<span>Teste în zbor</span></div><div>5<span>Livrare</span></div></div>
+
+<h2 class="rv">6 motive pentru care investitorii urmăresc Boeing</h2>
+<p class="sub rv">Argumentele pe care se construiește povestea de investiție.</p>
+<section class="args rv">
+  <div class="glass arg"><i>🛫</i><b>Duopol global</b><span>Împreună cu Airbus domină avioanele comerciale mari. Bariera de intrare pentru un competitor nou este uriașă.</span></div>
+  <div class="glass arg"><i>📦</i><b>Comenzi pe ani înainte</b><span>Portofoliu de comenzi de peste 5.000 de avioane comerciale (aprox.), ceea ce oferă vizibilitate asupra producției viitoare.</span></div>
+  <div class="glass arg"><i>🛡️</i><b>Afacere diversificată</b><span>Apărare, spațiu și servicii completează avioanele civile, deci veniturile nu depind de un singur segment.</span></div>
+  <div class="glass arg"><i>🔧</i><b>Servicii recurente</b><span>Piese, mentenanță și soluții digitale pentru flota existentă aduc venituri legate de zecile de mii de avioane în operare.</span></div>
+  <div class="glass arg"><i>🌍</i><b>Cerere pe termen lung</b><span>Trafic aerian în creștere, mai ales în Asia, și flote vechi care trebuie înlocuite cu avioane eficiente.</span></div>
+  <div class="glass arg"><i>🔄</i><b>Redresare operațională</b><span>Conducere nouă din 2024, concentrată pe calitate și stabilizarea producției. Aici se află și potențialul de revenire.</span></div>
+</section>
+
+<section class="glass broker rv" id="contact">
+  <div class="avatar">RB</div>
+  <div><h3>Radu Simion Bogdan</h3><small>Broker autorizat · comision: de completat</small></div>
+  <div><small>Persoană de contact<br><b>Nume Prenume</b><br>adresa@exemplu.ro</small></div>
+  <a class="cta" style="margin:0" href="mailto:adresa@exemplu.ro?subject=Ofertă Boeing">Scrie-ne</a>
+</section>
+
+
+<footer>© <span id="y"></span> Radu Simion Bogdan · Toate drepturile rezervate<div class="fine">Valoarea acțiunilor poate crește sau scădea. Cifrele din simulator sunt exemple ilustrative, nu estimări.</div><div class="fine">Foto: Boeing Dreamscape, Maurice King, Dave Sizer, Luis Argerich (CC BY 2.0), Jetstar Airways (CC BY-SA 2.0), Adrian Pingstone (domeniu public), prin Wikimedia Commons.</div></footer>
+</div>
+
+<script>
+const PLANS=[{"name": "Start", "amount": 10000, "tag": "Primul pas"}, {"name": "Growth", "amount": 15000, "tag": "Cel mai ales", "featured": true}, {"name": "Premium", "amount": 23000, "tag": "Poziție puternică"}], MONTHS=3;
+const fmt=n=>new Intl.NumberFormat('ro-RO').format(Math.round(n));
+const box=document.getElementById('plans');
+box.innerHTML=PLANS.map((p,i)=>`
+<article class="glass plan rv ${p.featured?'feat':''}" style="transition-delay:${i*.12}s">
+  ${p.tag?`<div class="tag">${p.tag}</div>`:''}
+  <h3>${p.name}</h3>
+  <div class="amt"><sup>$</sup><span data-n="${p.amount}">0</span></div>
+  <div class="per">USD · sumă de start · ${MONTHS} luni</div>
+  <ul>
+    <li><span>Companie</span>Boeing Co. (BA)</li>
+    <li><span>Perioadă</span>${MONTHS} luni</li>
+    <li><span>Tranșe lunare</span>~$${fmt(p.amount/MONTHS)}</li>
+    <li><span>Raportare</span>Lunară</li>
+  </ul>
+  <div class="sim">Rezultat ilustrativ<b class="res" data-a="${p.amount}">—</b></div>
+  <a class="btn" href="mailto:adresa@exemplu.ro?subject=Pachet ${p.name} - $${p.amount}">Alege ${p.name}</a>
+</article>`).join('');
+
+const rng=document.getElementById('rng'),pct=document.getElementById('pct');
+function sim(){
+  const v=+rng.value;pct.textContent=(v>0?'+':'')+v+'%';
+  pct.className=v>0?'up':v<0?'down':'';
+  document.querySelectorAll('.res').forEach(el=>{
+    const d=el.dataset.a*v/100;
+    el.textContent=(d>=0?'+':'−')+'$'+fmt(Math.abs(d));
+    el.className='res '+(d>0?'up':d<0?'down':'');
+  });
+}
+rng.oninput=sim;sim();
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;e.target.classList.add('in');
+  e.target.querySelectorAll('[data-n]').forEach(c=>{
+    const t=+c.dataset.n,raw=c.dataset.f==='raw',t0=performance.now();
+    (function s(n){const k=Math.min((n-t0)/1400,1),v=t*(1-Math.pow(1-k,4));
+      c.textContent=raw?Math.round(v):fmt(v);if(k<1)requestAnimationFrame(s)})(t0);
+  });io.unobserve(e.target);
+}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+document.querySelectorAll('.plan').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-6px)`});
+  c.addEventListener('mouseleave',()=>c.style.transform='');
+});
+const PHOTOS={"737": "https://commons.wikimedia.org/wiki/Special:FilePath/20090319_Air_China_YL921_2845_(BEJ)_737-800_Exteriors.jpg?width=900", "787": "https://commons.wikimedia.org/wiki/Special:FilePath/At_Boeing%27s_Everett_factory_near_Seattle_%289130160595%29.jpg?width=900", "line": "https://commons.wikimedia.org/wiki/Special:FilePath/Boeing_Everett_Plant.jpg?width=900", "787f": "https://commons.wikimedia.org/wiki/Special:FilePath/787_First_Flight.jpg?width=900", "777a": "https://commons.wikimedia.org/wiki/Special:FilePath/Emirates_b777-300er_a6-ebm_arp.jpg?width=900", "777b": "https://commons.wikimedia.org/wiki/Special:FilePath/American_Airlines.Boeing_777-223ER.2009.jpg?width=900"};
+Object.entries(PHOTOS).forEach(([k,v])=>{if(!v)return;const f=document.querySelector('[data-ph="'+k+'"]'),c=f&&f.querySelector('svg');if(!c)return;const o=c.outerHTML,i=new Image();i.alt='Boeing '+k;i.loading='lazy';i.onload=()=>{c.replaceWith(i)};i.src=v;});
+document.getElementById('y').textContent=new Date().getFullYear();
+</script>
 </body>
 </html>
-"""
-
-PAGES = {
-    "index.html": page_shell("Acasă", "home", """
-      <section class="hero">
-        <div>
-          <span class="eyebrow">Platformă educațională · v2.0</span>
-          <h1>Simulează scenarii financiare cu claritate și viteză.</h1>
-          <p>Un proiect web multi-pagină cu design modern, imagini de impact, accesibilitate avansată și navigare din tastatură — construit pentru portofoliul tău GitHub.</p>
-          <div class="hero-actions">
-            <a href="simulator.html" class="btn btn-primary">Deschide Simulatorul</a>
-            <a href="insights.html" class="btn">Vezi Analizele Demo</a>
-          </div>
-        </div>
-        <div class="hero-media">
-          <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1000&q=80" alt="Grafic financiar pe ecran modern" />
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="section-head">
-          <h2>Module incluse în platformă</h2>
-          <p>Fiecare pagină este optimizată pentru desktop și mobil, cu suport complet pentru contrast ridicat.</p>
-        </div>
-        <div class="grid-3">
-          <article class="card">
-            <img class="card-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Dashboard de analiză" />
-            <div class="card-body">
-              <h3>Simulator interactiv</h3>
-              <p>Testează sume presetate, randamente fictive și orizonturi de 1–12 luni cu grafic actualizat instant.</p>
-            </div>
-          </article>
-          <article class="card">
-            <img class="card-img" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Rapoarte și statistici" />
-            <div class="card-body">
-              <h3>Analize & Ghiduri</h3>
-              <p>Structură editorială curată pentru prezentarea conceptelor financiare de bază și gestionarea riscului.</p>
-            </div>
-          </article>
-          <article class="card">
-            <img class="card-img" src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=800&q=80" alt="Echipă lucrând pe laptop" />
-            <div class="card-body">
-              <h3>Accesibilitate nativă</h3>
-              <p>Mod High Contrast, scalare dinamică a fontului (A-/A+) și shortcut-uri rapide în fiecare pagină.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-    """),
-
-    "simulator.html": page_shell("Simulator", "sim", """
-      <section class="section">
-        <div class="section-head">
-          <h2>Simulator de portofoliu (Demo)</h2>
-          <p>Folosește tastele <kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd> pentru a schimba rapid suma de start.</p>
-        </div>
-        <div class="sim-grid">
-          <div class="card"><div class="card-body">
-            <h3>1. Configurare scenariu</h3>
-            <div class="tiers">
-              <button class="tier-btn active" type="button" data-amount="10000">
-                <span class="tier-amount">$10,000</span><span class="tier-label">Starter</span>
-              </button>
-              <button class="tier-btn" type="button" data-amount="15000">
-                <span class="tier-amount">$15,000</span><span class="tier-label">Standard</span>
-              </button>
-              <button class="tier-btn" type="button" data-amount="23000">
-                <span class="tier-amount">$23,000</span><span class="tier-label">Advanced</span>
-              </button>
-            </div>
-            <div class="control-group">
-              <div class="control-header">
-                <label for="rateRange">Rată anuală simulată (fictivă)</label>
-                <strong id="rateLabel">+8.0%</strong>
-              </div>
-              <input id="rateRange" type="range" min="-15" max="25" step="0.5" value="8" />
-            </div>
-            <div class="control-group">
-              <div class="control-header">
-                <label for="monthsRange">Durată simulare</label>
-                <strong id="monthsLabel">3 luni</strong>
-              </div>
-              <input id="monthsRange" type="range" min="1" max="12" step="1" value="3" />
-            </div>
-          </div></div>
-
-          <div class="card"><div class="card-body">
-            <h3>2. Rezultat estimat</h3>
-            <div class="stats">
-              <div class="stat-box">
-                <div class="stat-label">Valoare finală</div>
-                <div class="stat-value" id="finalValue">$10,201</div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-label">Variație netă</div>
-                <div class="stat-value positive" id="netChange">+$201</div>
-              </div>
-            </div>
-            <div class="chart-wrap" id="chart" role="img" aria-label="Grafic evoluție simulată"></div>
-          </div></div>
-        </div>
-      </section>
-    """),
-
-    "insights.html": page_shell("Analize", "insights", """
-      <section class="section">
-        <div class="section-head">
-          <h2>Analize și educație financiară</h2>
-          <p>Articole demonstrative pe care le poți personaliza direct în codul Python.</p>
-        </div>
-        <div class="grid-2">
-          <article class="card">
-            <img class="card-img" src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=900&q=80" alt="Evoluție bursieră" />
-            <div class="card-body">
-              <h3>Diversificarea pe termen scurt vs. lung</h3>
-              <p>Cum influențează volatilitatea portofoliul pe un orizont de 3 luni comparativ cu un plan multi-anual.</p>
-            </div>
-          </article>
-          <article class="card">
-            <img class="card-img" src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=900&q=80" alt="Economisire și planificare" />
-            <div class="card-body">
-              <h3>Gestionarea riscului și pragul de toleranță</h3>
-              <p>Definirea unor scenarii conservatoare, moderate și agresive înainte de a testa orice strategie.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-    """),
-
-    "contact.html": page_shell("Contact", "contact", """
-      <section class="section">
-        <div class="section-head">
-          <h2>Contact & Feedback</h2>
-          <p>Formular demonstrativ (nu trimite date către un server extern).</p>
-        </div>
-        <div class="grid-2">
-          <div class="card"><div class="card-body">
-            <form id="contactForm">
-              <div class="field">
-                <label for="name">Nume</label>
-                <input id="name" type="text" required placeholder="Numele tău" />
-              </div>
-              <div class="field">
-                <label for="email">Email</label>
-                <input id="email" type="email" required placeholder="exemplu@email.com" />
-              </div>
-              <div class="field">
-                <label for="msg">Mesaj</label>
-                <textarea id="msg" rows="4" required placeholder="Scrie un mesaj..."></textarea>
-              </div>
-              <button class="btn btn-primary" type="submit">Trimite mesaj (Demo)</button>
-              <p id="formStatus" style="margin-top:10px; color:var(--positive); font-size:0.85rem;"></p>
-            </form>
-          </div></div>
-          <div class="card">
-            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80" alt="Birou modern" style="width:100%; height:100%; min-height:300px; object-fit:cover; display:block;" />
-          </div>
-        </div>
-      </section>
-    """),
-}
-
-def main():
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    with open(os.path.join(OUTPUT_DIR, "style.css"), "w", encoding="utf-8") as f:
-        f.write(CSS)
-    with open(os.path.join(OUTPUT_DIR, "app.js"), "w", encoding="utf-8") as f:
-        f.write(JS)
-    for filename, html in PAGES.items():
-        with open(os.path.join(OUTPUT_DIR, filename), "w", encoding="utf-8") as f:
-            f.write(html)
-    print(f"Gata! Site-ul multi-pagină a fost generat în folderul: {os.path.abspath(OUTPUT_DIR)}")
-
-if __name__ == "__main__":
-    main()
