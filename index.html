@@ -4,152 +4,212 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quorum Invest | Platformă de prezentare</title>
-<meta name="description" content="Descoperă prezentările Quorum Invest despre NVIDIA și Microsoft.">
+<title>Quorum Invest | Lockheed Martin</title>
+<meta name="description" content="Prezentare informativă Lockheed Martin – NYSE: LMT.">
 <style>
 :root {
-  --bg: #070b10;
-  --panel: #111923;
-  --blue: #39a7ff;
-  --green: #76b900;
-  --white: #f5f7fa;
-  --muted: #a6b1bf;
-  --border: rgba(255,255,255,.1);
+  --bg:#070a10;
+  --panel:#101722;
+  --panel2:#151f2c;
+  --gold:#d8b46a;
+  --gold2:#f0d69b;
+  --blue:#79b9e8;
+  --white:#f5f5f3;
+  --muted:#a5afbd;
+  --border:rgba(216,180,106,.19);
 }
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--bg);
-  color: var(--white);
-  line-height: 1.6;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  line-height:1.65;
 }
-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: rgba(7,11,16,.95);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(12px);
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(7,10,16,.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
 }
-.nav {
-  max-width: 1150px;
-  margin: auto;
-  padding: 18px 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.nav{
+  max-width:1200px;margin:auto;padding:17px 25px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
 }
-.logo { font-size: 23px; font-weight: 800; letter-spacing: 1px; }
-.logo span { color: var(--blue); }
-nav { display: flex; gap: 25px; }
-nav a { color: var(--muted); text-decoration: none; font-size: 13px; }
-nav a:hover { color: var(--blue); }
-.hero {
-  min-height: 540px;
-  display: flex;
-  align-items: center;
+.logo{font-size:22px;font-weight:800;letter-spacing:2px}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:24px;flex-wrap:wrap}
+nav a{font-size:12px;color:var(--muted);transition:.2s}
+nav a:hover{color:var(--gold)}
+.hero{
+  min-height:690px;
+  position:relative;
+  display:flex;align-items:center;
   background:
-    linear-gradient(90deg,rgba(5,9,15,.97),rgba(5,9,15,.72),rgba(5,9,15,.45)),
-    url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1900&q=85") center/cover;
+  linear-gradient(90deg,rgba(5,8,14,.98) 0%,rgba(5,8,14,.78) 48%,rgba(5,8,14,.2) 100%),
+  linear-gradient(0deg,rgba(7,10,16,.8),transparent 40%),
+  url("https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=2200&q=90") center/cover;
 }
-.hero-content { max-width: 1150px; width: 100%; margin: auto; padding: 85px 24px; }
-.eyebrow {
-  color: var(--blue);
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  font-size: 12px;
-  font-weight: bold;
+.hero-content{max-width:1200px;width:100%;margin:auto;padding:100px 25px}
+.eyebrow{
+  color:var(--gold);font-size:11px;font-weight:bold;
+  letter-spacing:4px;text-transform:uppercase;
 }
-h1 { font-size: clamp(42px,7vw,72px); line-height: 1.1; margin: 20px 0; max-width: 800px; }
-h1 span { color: var(--blue); }
-.hero p { max-width: 650px; color: #c1cad5; font-size: 17px; }
-.btn {
-  display: inline-block;
-  padding: 13px 23px;
-  border-radius: 6px;
-  font-weight: bold;
-  font-size: 14px;
-  text-decoration: none;
-  transition: .2s;
+.hero h1{
+  max-width:800px;font-size:clamp(44px,7vw,82px);
+  line-height:1.04;margin:22px 0;letter-spacing:-2px;
 }
-.btn-blue { background: #0877d1; color: white; }
-.btn-blue:hover { background: #168de8; transform: translateY(-2px); }
-.btn-green { background: var(--green); color: #071000; }
-.btn-green:hover { background: #8bd400; transform: translateY(-2px); }
-.btn-outline { border: 1px solid rgba(255,255,255,.3); color: white; }
-.buttons { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
-section { padding: 85px 24px; }
-.container { max-width: 1150px; margin: auto; }
-.heading { text-align: center; max-width: 720px; margin: 0 auto 42px; }
-.heading h2 { font-size: clamp(30px,4vw,43px); margin: 12px 0; }
-.heading p { color: var(--muted); }
-.company-grid {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 25px;
+.hero h1 span{
+  color:var(--gold2);
+  font-family:Georgia,serif;font-weight:normal;font-style:italic;
 }
-.company {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  overflow: hidden;
-  transition: .3s;
+.hero p{max-width:610px;color:#c2c9d2;font-size:17px}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:14px 23px;border-radius:4px;font-size:12px;
+  font-weight:bold;letter-spacing:1px;text-transform:uppercase;
+  transition:.25s;cursor:pointer;border:1px solid transparent;
 }
-.company:hover { transform: translateY(-7px); border-color: #506477; }
-.company-image {
-  height: 245px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #101923;
-  padding: 25px;
+.btn-gold{background:var(--gold);color:#17130b}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-3px)}
+.btn-outline{border-color:rgba(255,255,255,.35);color:white}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-bottom{
+  position:absolute;bottom:25px;left:0;right:0;
+  display:flex;justify-content:center;gap:35px;
+  color:#d5d9df;font-size:10px;letter-spacing:2px;
+  text-transform:uppercase;
 }
-.company-image img {
-  max-width: 85%;
-  max-height: 150px;
-  object-fit: contain;
+section{padding:95px 25px}
+.container{max-width:1200px;margin:auto}
+.section-head{max-width:720px;margin-bottom:45px}
+.section-head h2{
+  font-size:clamp(31px,4vw,48px);
+  line-height:1.15;margin:13px 0;
 }
-.company-content { padding: 28px; }
-.company-content h3 { font-size: 27px; margin: 10px 0 3px; }
-.company-content p { color: var(--muted); font-size: 14px; margin: 13px 0 23px; }
-.ticker { color: var(--muted); font-size: 12px; letter-spacing: 2px; }
-.nvidia .ticker { color: var(--green); }
-.microsoft .ticker { color: var(--blue); }
-.company .btn { min-width: 180px; text-align: center; }
-.about { background: #0c121a; }
-.about-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 18px;
+.section-head h2 span{color:var(--gold)}
+.section-head p{color:var(--muted)}
+.intro-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:55px;align-items:center;
 }
-.info-card {
-  background: var(--panel);
-  padding: 26px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
+.intro-copy p{color:var(--muted);margin:16px 0}
+.intro-image{
+  min-height:440px;border-radius:8px;
+  background:
+  linear-gradient(0deg,rgba(7,10,16,.2),transparent),
+  url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=85") center/cover;
+  border:1px solid var(--border);
+  position:relative;overflow:hidden;
 }
-.info-card .icon { font-size: 28px; margin-bottom: 12px; }
-.info-card h3 { margin-bottom: 9px; }
-.info-card p { color: var(--muted); font-size: 14px; }
-.contact {
-  text-align: center;
-  background: linear-gradient(180deg,#0b1420,#070b10);
+.image-label{
+  position:absolute;bottom:20px;left:20px;
+  background:rgba(7,10,16,.8);padding:12px 16px;
+  border-left:2px solid var(--gold);
+  font-size:11px;letter-spacing:2px;
 }
-.contact h2 { font-size: 36px; margin: 12px 0; }
-.contact p { color: var(--muted); max-width: 620px; margin: 0 auto 25px; }
-footer {
-  padding: 35px 24px;
-  text-align: center;
-  border-top: 1px solid var(--border);
-  background: #05080c;
+.dark-section{background:#0b111a}
+.cards{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:17px;
 }
-footer p { color: var(--muted); font-size: 12px; margin: 8px auto; max-width: 850px; }
-@media(max-width:750px) {
-  .company-grid, .about-grid { grid-template-columns: 1fr; }
-  .nav { flex-direction: column; gap: 12px; }
-  nav { gap: 15px; flex-wrap: wrap; justify-content: center; }
-  .hero { min-height: 500px; }
+.card{
+  background:linear-gradient(145deg,#141e2a,#0d141e);
+  border:1px solid var(--border);border-radius:7px;
+  padding:26px 23px;transition:.3s;
+}
+.card:hover{transform:translateY(-6px);border-color:var(--gold)}
+.card-icon{font-size:28px;margin-bottom:19px}
+.card h3{font-size:17px;margin-bottom:10px}
+.card p{font-size:13px;color:var(--muted)}
+.segment-image{
+  height:180px;border-radius:7px 7px 0 0;
+  background-size:cover;background-position:center;
+}
+.segment-card{padding:0;overflow:hidden}
+.segment-card .card-body{padding:22px}
+.segment-card .eyebrow{font-size:9px;letter-spacing:2px}
+.segment-card h3{margin:8px 0}
+.stats{
+  background:
+  linear-gradient(rgba(7,10,16,.92),rgba(7,10,16,.96)),
+  url("https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.stat{
+  padding:30px 20px;text-align:center;
+  background:rgba(16,23,34,.82);
+  border:1px solid var(--border);border-radius:7px;
+}
+.stat strong{display:block;color:var(--gold2);font-size:clamp(25px,4vw,39px)}
+.stat span{font-size:12px;color:var(--muted)}
+.source-note{font-size:11px;color:var(--muted);margin-top:20px}
+.capital-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.capital{
+  text-align:center;padding:32px 20px;
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:7px;transition:.25s;
+}
+.capital:hover{border-color:var(--gold);transform:translateY(-4px)}
+.capital h3{font-size:14px;color:#dce1e8}
+.amount{font-family:Georgia,serif;color:var(--gold2);font-size:35px;margin:12px 0}
+.capital small{color:var(--muted);font-size:11px}
+.calculator{
+  max-width:760px;margin:45px auto 0;padding:32px;
+  background:linear-gradient(145deg,#151f2c,#0d141d);
+  border:1px solid var(--border);border-radius:8px;
+}
+.calculator h3{font-family:Georgia,serif;font-size:27px;margin:9px 0 22px}
+label{display:block;color:var(--muted);font-size:12px;margin:17px 0 7px}
+input,select,textarea{
+  width:100%;padding:14px;background:#080e16;
+  border:1px solid #344252;border-radius:4px;color:white;
+}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--gold)}
+.result{
+  margin-top:23px;padding:22px;
+  background:rgba(216,180,106,.08);
+  border:1px solid var(--border);border-radius:5px;
+}
+.result span{font-size:11px;color:var(--muted)}
+.result strong{display:block;font-size:32px;color:var(--gold2);margin:5px 0}
+.result p{font-size:12px;color:var(--muted)}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:25px}
+.contact-panel,.contact-form{
+  padding:30px;background:var(--panel);
+  border:1px solid var(--border);border-radius:7px;
+}
+.contact-panel h3{font-family:Georgia,serif;font-size:28px;margin:12px 0}
+.contact-panel p{color:var(--muted);font-size:14px;margin:12px 0}
+.contact-form button{width:100%;margin-top:20px}
+.form-note{font-size:11px;color:var(--muted);margin-top:12px}
+footer{
+  background:#04070b;padding:40px 25px;
+  border-top:1px solid var(--border);text-align:center;
+}
+footer .logo{margin-bottom:15px}
+footer p{max-width:900px;margin:9px auto;color:#8994a2;font-size:11px}
+footer a{color:var(--gold)}
+.reveal{animation:rise .9s ease both}
+@keyframes rise{
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:900px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .intro-grid{grid-template-columns:1fr}
+  .intro-image{min-height:320px}
+}
+@media(max-width:650px){
+  .nav{flex-direction:column}
+  nav{justify-content:center;gap:13px}
+  .hero{min-height:620px}
+  .hero-bottom{gap:12px;flex-wrap:wrap;padding:0 12px}
+  .cards,.stat-grid,.capital-grid,.contact-grid{grid-template-columns:1fr}
+  section{padding:70px 19px}
+  .calculator{padding:22px}
 }
 </style>
 </head>
@@ -157,120 +217,265 @@ footer p { color: var(--muted); font-size: 12px; margin: 8px auto; max-width: 85
 
 <header>
   <div class="nav">
-    <a href="#home" class="logo">QUORUM <span>INVEST</span></a>
+    <a class="logo" href="#home">QUORUM <span>INVEST</span></a>
     <nav>
-      <a href="#home">Acasă</a>
-      <a href="#companii">Companii</a>
-      <a href="#despre">Despre noi</a>
-      <a href="#contact">Contact</a>
+      <a href="#despre">COMPANIE</a>
+      <a href="#segmente">ACTIVITATE</a>
+      <a href="#rezultate">REZULTATE</a>
+      <a href="#capital">CAPITAL</a>
+      <a href="#contact">CONTACT</a>
     </nav>
   </div>
 </header>
 
 <main>
 <section class="hero" id="home">
-  <div class="hero-content">
-    <div class="eyebrow">QUORUM INVEST · PREZENTĂRI DE COMPANII</div>
-    <h1>Descoperă companiile care <span>modelează viitorul.</span></h1>
+  <div class="hero-content reveal">
+    <div class="eyebrow">Quorum Invest · Company Profile</div>
+    <h1>Inginerie la scară globală. <span>Viziune dincolo de orizont.</span></h1>
     <p>
-      Explorează prezentările noastre informative despre două dintre
-      cele mai importante companii din industria tehnologiei:
-      NVIDIA și Microsoft.
+      Descoperă Lockheed Martin, companie internațională din industria
+      aerospațială și de securitate, cu activități în aeronautică,
+      sisteme integrate și tehnologie spațială.
     </p>
-    <div class="buttons">
-      <a href="#companii" class="btn btn-blue">Explorează companiile</a>
-      <a href="#despre" class="btn btn-outline">Află mai multe</a>
+    <div class="actions">
+      <a href="#despre" class="btn btn-gold">Explorează compania</a>
+      <a href="#capital" class="btn btn-outline">Simulează capitalul</a>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <span>NYSE: LMT</span>
+    <span>Aerospace</span>
+    <span>Technology</span>
+    <span>Space</span>
+  </div>
+</section>
+
+<section id="despre">
+  <div class="container intro-grid">
+    <div class="intro-copy">
+      <div class="eyebrow">01 / Profilul companiei</div>
+      <div class="section-head">
+        <h2>O perspectivă asupra <span>industriei aerospațiale</span></h2>
+      </div>
+      <p>
+        Lockheed Martin Corporation este o companie globală din
+        domeniul aerospațial și al tehnologiilor de apărare,
+        cu sediul în Bethesda, Maryland, Statele Unite.
+      </p>
+      <p>
+        Activitatea sa include proiectarea, dezvoltarea, producția,
+        integrarea și susținerea unor sisteme tehnologice complexe,
+        precum și servicii pentru domeniul spațial și securitate.
+      </p>
+      <p>
+        Compania este organizată în patru segmente principale:
+        Aeronautics, Missiles and Fire Control, Rotary and Mission Systems
+        și Space.
+      </p>
+      <a class="btn btn-gold" href="https://www.lockheedmartin.com/" target="_blank" rel="noopener">
+        Website oficial
+      </a>
+    </div>
+    <div class="intro-image">
+      <div class="image-label">AEROSPACE · ENGINEERING · SPACE</div>
     </div>
   </div>
 </section>
 
-<section id="companii">
+<section class="dark-section" id="segmente">
   <div class="container">
-    <div class="heading">
-      <div class="eyebrow">Companii prezentate</div>
-      <h2>Alege compania pe care vrei să o <span style="color:#39a7ff">descoperi</span></h2>
+    <div class="section-head">
+      <div class="eyebrow">02 / Domenii de activitate</div>
+      <h2>Patru direcții. <span>O platformă tehnologică.</span></h2>
       <p>
-        Accesează paginile individuale pentru a consulta informații,
-        domenii de activitate, date financiare și simulatoare orientative.
+        Portofoliul Lockheed Martin acoperă mai multe arii ale industriei
+        aerospațiale, de la aviație la sisteme maritime și spațiale.
       </p>
     </div>
 
-    <div class="company-grid">
-
-      <article class="company nvidia">
-        <div class="company-image">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Nvidia_logo.svg" alt="Logo NVIDIA">
-        </div>
-        <div class="company-content">
-          <div class="ticker">NASDAQ: NVDA</div>
-          <h3>NVIDIA</h3>
+    <div class="cards">
+      <article class="card segment-card">
+        <div class="segment-image" style="background-image:url('https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=900&q=85')"></div>
+        <div class="card-body">
+          <div class="eyebrow">01 / Aeronautics</div>
+          <h3>Aeronautică</h3>
           <p>
-            Descoperă compania cunoscută pentru procesoarele grafice,
-            infrastructura de inteligență artificială și platformele
-            de calcul de înaltă performanță.
+            Proiectare, dezvoltare, producție și mentenanță
+            pentru aeronave și tehnologii aeronautice avansate.
           </p>
-          <a href="/nvidia/" class="btn btn-green">Explorează NVIDIA →</a>
         </div>
       </article>
 
-      <article class="company microsoft">
-        <div class="company-image">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Logo Microsoft">
-        </div>
-        <div class="company-content">
-          <div class="ticker">NASDAQ: MSFT</div>
-          <h3>Microsoft</h3>
+      <article class="card segment-card">
+        <div class="segment-image" style="background-image:url('https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=900&q=85')"></div>
+        <div class="card-body">
+          <div class="eyebrow">02 / Missiles & Fire Control</div>
+          <h3>Sisteme și control</h3>
           <p>
-            Explorează ecosistemul Microsoft: Azure, inteligență
-            artificială, Windows, Microsoft 365, Xbox și servicii digitale.
+            Tehnologii de control, integrare de sisteme,
+            senzori și soluții complexe pentru clienți instituționali.
           </p>
-          <a href="/microsoft/" class="btn btn-blue">Explorează Microsoft →</a>
         </div>
       </article>
 
+      <article class="card segment-card">
+        <div class="segment-image" style="background-image:url('https://images.unsplash.com/photo-1516849841032-87cbac4d88f7?auto=format&fit=crop&w=900&q=85')"></div>
+        <div class="card-body">
+          <div class="eyebrow">03 / Rotary & Mission Systems</div>
+          <h3>Sisteme integrate</h3>
+          <p>
+            Echipamente, soluții de comunicații, tehnologii
+            maritime și servicii de misiune.
+          </p>
+        </div>
+      </article>
+
+      <article class="card segment-card">
+        <div class="segment-image" style="background-image:url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=900&q=85')"></div>
+        <div class="card-body">
+          <div class="eyebrow">04 / Space</div>
+          <h3>Tehnologie spațială</h3>
+          <p>
+            Sateliți, sisteme spațiale, infrastructură orbitală
+            și tehnologii pentru explorare și comunicații.
+          </p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="about" id="despre">
+<section class="stats" id="rezultate">
   <div class="container">
-    <div class="heading">
-      <div class="eyebrow">Quorum Invest</div>
-      <h2>Informații. Analiză. <span style="color:#39a7ff">Perspectivă.</span></h2>
+    <div class="section-head">
+      <div class="eyebrow">03 / Repere financiare</div>
+      <h2>Dimensiunea <span>Lockheed Martin</span></h2>
       <p>
-        O platformă de prezentare informativă dedicată explorării
-        companiilor listate la bursă și înțelegerii activității acestora.
+        Câteva repere din raportarea financiară publică a companiei.
       </p>
     </div>
-    <div class="about-grid">
-      <div class="info-card">
-        <div class="icon">📊</div>
-        <h3>Date și informații</h3>
-        <p>Prezentări despre companii, activități, rezultate și evoluții financiare.</p>
+    <div class="stat-grid">
+      <div class="stat">
+        <strong>75,0 mld. $</strong>
+        <span>Vânzări în anul 2025</span>
       </div>
-      <div class="info-card">
-        <div class="icon">💡</div>
-        <h3>Tehnologie</h3>
-        <p>Descoperă companii care activează în domenii tehnologice importante.</p>
+      <div class="stat">
+        <strong>5,0 mld. $</strong>
+        <span>Profit net în anul 2025</span>
       </div>
-      <div class="info-card">
-        <div class="icon">🧮</div>
-        <h3>Simulări orientative</h3>
-        <p>Instrumente matematice pentru explorarea unor scenarii ipotetice de capital.</p>
+      <div class="stat">
+        <strong>194 mld. $</strong>
+        <span>Backlog la finalul anului 2025</span>
       </div>
+    </div>
+    <p class="source-note">
+      Sursa: Lockheed Martin, comunicatul privind rezultatele financiare
+      pentru trimestrul IV și întregul an 2025, publicat la 29 ianuarie 2026.
+      Backlog reprezintă valoarea comenzilor contractate care urmează
+      să fie executate; nu este echivalent cu venit sau profit.
+      Date istorice, fără garanția performanței viitoare.
+    </p>
+    <p class="source-note">
+      <a href="https://investors.lockheedmartin.com/news-releases/news-release-details/lockheed-martin-reports-fourth-quarter-and-full-year-2025" target="_blank" rel="noopener">Rezultate financiare oficiale</a>
+      &nbsp;·&nbsp;
+      <a href="https://investors.lockheedmartin.com/" target="_blank" rel="noopener">Relații cu investitorii</a>
+    </p>
+  </div>
+</section>
+
+<section id="capital">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">04 / Planificare orientativă</div>
+      <h2>Exemple de <span>capital</span></h2>
+      <p>
+        Trei valori de referință pentru simularea unui buget ipotetic.
+        Acestea nu reprezintă pachete de investiții sau oferte comerciale.
+      </p>
+    </div>
+
+    <div class="capital-grid">
+      <div class="capital">
+        <h3>PLAN DE ÎNCEPUT</h3>
+        <div class="amount">7.500 $</div>
+        <small>Exemplu de capital</small>
+      </div>
+      <div class="capital">
+        <h3>PLAN INTERMEDIAR</h3>
+        <div class="amount">10.000 $</div>
+        <small>Exemplu de capital</small>
+      </div>
+      <div class="capital">
+        <h3>PLAN EXTINS</h3>
+        <div class="amount">15.000 $</div>
+        <small>Exemplu de capital</small>
+      </div>
+    </div>
+
+    <div class="calculator">
+      <div class="eyebrow">Calculator interactiv</div>
+      <h3>Simulează un scenariu ipotetic</h3>
+      <label for="capital">Selectează capitalul inițial</label>
+      <select id="capital">
+        <option value="7500">7.500 USD</option>
+        <option value="10000">10.000 USD</option>
+        <option value="15000">15.000 USD</option>
+      </select>
+      <label for="variation">Variație ipotetică (%)</label>
+      <input id="variation" type="number" value="10" min="-100" max="500" step="1">
+      <div class="result">
+        <span>Valoare matematică rezultată</span>
+        <strong id="total">$8,250.00</strong>
+        <p id="change">Diferență ipotetică: +$750.00</p>
+      </div>
+      <p class="source-note">
+        Calculatorul efectuează doar un calcul matematic pe baza procentului
+        introdus de utilizator. Nu reprezintă o prognoză, recomandare,
+        randament estimat sau promisiune de câștig. Valoarea unei investiții
+        poate scădea, iar capitalul poate fi pierdut.
+      </p>
     </div>
   </div>
 </section>
 
-<section class="contact" id="contact">
+<section class="dark-section" id="contact">
   <div class="container">
-    <div class="eyebrow">Quorum Invest</div>
-    <h2>Ai nevoie de informații suplimentare?</h2>
-    <p>
-      Pentru întrebări referitoare la prezentările disponibile,
-      poți lua legătura cu persoana de contact.
-    </p>
-    <a href="mailto:ADRESA_TA_DE_EMAIL" class="btn btn-blue">Contactează-ne</a>
+    <div class="section-head">
+      <div class="eyebrow">05 / Contact</div>
+      <h2>Intră în <span>legătură cu noi.</span></h2>
+      <p>
+        Pentru întrebări despre această prezentare informativă,
+        poți transmite o solicitare folosind formularul.
+      </p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-panel">
+        <div class="eyebrow">Persoană de contact</div>
+        <h3>Radu Simion Bogdan</h3>
+        <p>Reprezentant de contact – Quorum Invest</p>
+        <p>Subiect: Prezentare Lockheed Martin (NYSE: LMT)</p>
+        <p>Trimite o solicitare prin formularul alăturat.</p>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <h3>Trimite o solicitare</h3>
+        <label for="firstName">Prenume</label>
+        <input id="firstName" type="text" placeholder="Prenumele tău" required>
+        <label for="lastName">Nume</label>
+        <input id="lastName" type="text" placeholder="Numele tău" required>
+        <label for="email">Adresă de email</label>
+        <input id="email" type="email" placeholder="nume@email.com" required>
+        <label for="message">Mesaj</label>
+        <textarea id="message" rows="4" placeholder="Scrie mesajul tău..."></textarea>
+        <button class="btn btn-gold" type="submit">Trimite mesajul</button>
+        <p class="form-note">
+          Formularul deschide aplicația de email a vizitatorului.
+          Datele nu sunt stocate automat pe acest site.
+        </p>
+      </form>
+    </div>
   </div>
 </section>
 </main>
@@ -278,18 +483,87 @@ footer p { color: var(--muted); font-size: 12px; margin: 8px auto; max-width: 85
 <footer>
   <div class="logo">QUORUM <span>INVEST</span></div>
   <p>
-    Platformă independentă de prezentare informativă.
-    Quorum Invest nu este afiliat, sponsorizat sau aprobat de NVIDIA Corporation
-    ori Microsoft Corporation.
+    Prezentare independentă cu scop informativ. Quorum Invest nu este
+    afiliat, sponsorizat sau aprobat de Lockheed Martin Corporation.
   </p>
   <p>
-    NVIDIA și Microsoft sunt mărci ale companiilor respective.
-    Acest site nu reprezintă o ofertă de investiții și nu constituie
-    consultanță financiară. Investițiile implică riscuri, inclusiv
-    posibilitatea pierderii capitalului.
+    Lockheed Martin și mărcile sale sunt proprietatea deținătorilor respectivi.
+    Acest site nu reprezintă o ofertă de cumpărare sau vânzare de instrumente
+    financiare și nu constituie consultanță de investiții.
+  </p>
+  <p>
+    Investițiile în acțiuni implică riscuri, inclusiv posibilitatea
+    pierderii parțiale sau totale a capitalului.
   </p>
   <p>© 2026 Quorum Invest. Toate drepturile rezervate.</p>
 </footer>
+
+<script>
+const capital = document.getElementById("capital");
+const variation = document.getElementById("variation");
+const total = document.getElementById("total");
+const change = document.getElementById("change");
+
+function updateCalculator() {
+  const initial = Number(capital.value);
+  const percent = Number(variation.value);
+
+  if (!Number.isFinite(percent) || percent < -100 || percent > 500) {
+    total.textContent = "Valoare invalidă";
+    change.textContent = "Introdu o variație între -100% și 500%.";
+    return;
+  }
+
+  const result = initial * (1 + percent / 100);
+  const difference = result - initial;
+
+  total.textContent = result.toLocaleString("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 2
+  });
+
+  change.textContent = "Diferență ipotetică: " +
+    (difference >= 0 ? "+" : "") +
+    difference.toLocaleString("en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 2
+    });
+}
+
+capital.addEventListener("change", updateCalculator);
+variation.addEventListener("input", updateCalculator);
+updateCalculator();
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  // Înlocuiește cu adresa ta reală de email.
+  const recipient = "ADRESA_TA_DE_EMAIL";
+
+  if (recipient === "ADRESA_TA_DE_EMAIL") {
+    alert("Înlocuiește ADRESA_TA_DE_EMAIL cu adresa ta reală în cod.");
+    return;
+  }
+
+  const first = document.getElementById("firstName").value.trim();
+  const last = document.getElementById("lastName").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  const subject = encodeURIComponent("Solicitare Quorum Invest - Lockheed Martin");
+  const body = encodeURIComponent(
+    "Prenume: " + first +
+    "\nNume: " + last +
+    "\nEmail: " + email +
+    "\nMesaj: " + message
+  );
+
+  window.location.href =
+    "mailto:" + recipient + "?subject=" + subject + "&body=" + body;
+});
+</script>
 
 </body>
 </html>
